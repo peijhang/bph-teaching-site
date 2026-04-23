@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>良性攝護腺肥大 BPH — 實習醫師教學</title>
+<style>
+:root{
+  --coral:#D97757;
+  --coral-dark:#BC5E3F;
+  --coral-soft:#F2D4C2;
+  --cream:#FAF9F5;
+  --cream-warm:#F5F0E8;
+  --paper:#FFFFFF;
+  --ink:#1F1E1D;
+  --slate:#3D3D3A;
+  --muted:#87867F;
+  --stone:#B8B7B0;
+  --hair:#E6E4DB;
+  --highlight:#F7E9CC;
+  --success:#708F5A;
+  --success-bg:#E5EBDA;
+  --error:#BF4D43;
+  --error-bg:#F3D9D5;
+  --info:#5B7A8C;
+  --info-bg:#DCE5EA;
+  --shadow:0 1px 2px rgba(31,30,29,.04),0 4px 12px rgba(31,30,29,.04);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--coral-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:"SF Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92em;background:var(--cream-warm);padding:1px 6px;border-radius:4px}
+
+/* Progress bar */
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--coral);width:0%;z-index:100;transition:width .15s}
+
+/* Header */
+header.hero{
+  background:linear-gradient(135deg,#1F1E1D 0%,#2C2A27 60%,#3D3531 100%);
+  color:var(--cream);
+  padding:70px 24px 54px;
+  position:relative;
+  overflow:hidden;
+}
+header.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 85% 20%,rgba(217,119,87,.28),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;
+  background:rgba(217,119,87,.16);
+  color:var(--coral-soft);
+  padding:5px 14px;
+  border-radius:999px;
+  font-size:.82rem;
+  letter-spacing:.08em;
+  font-weight:600;
+  margin-bottom:18px;
+  border:1px solid rgba(217,119,87,.35);
+}
+.hero h1{
+  font-size:2.6rem;
+  margin:0 0 12px;
+  font-weight:700;
+  letter-spacing:-.02em;
+  line-height:1.2;
+}
+.hero h1 .accent{color:var(--coral)}
+.hero .subtitle{font-size:1.1rem;color:#D6D3C9;max-width:720px;margin:0 0 20px}
+.meta{display:flex;gap:22px;flex-wrap:wrap;color:#B8B4A8;font-size:.9rem;margin-top:16px}
+.meta span::before{content:"▸ ";color:var(--coral)}
+
+/* Layout */
+.layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:220px 1fr;gap:36px;padding:30px 24px 80px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:20px 16px 60px}.toc{display:none}}
+
+/* TOC */
+.toc{
+  position:sticky;top:24px;align-self:start;
+  background:var(--paper);
+  border:1px solid var(--hair);
+  border-radius:14px;
+  padding:18px 14px;
+  max-height:calc(100vh - 48px);
+  overflow:auto;
+  box-shadow:var(--shadow);
+}
+.toc h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;padding-left:6px}
+.toc ol{list-style:none;padding:0;margin:0;counter-reset:sec}
+.toc li{counter-increment:sec;margin:0}
+.toc a{
+  display:block;
+  padding:7px 10px 7px 34px;
+  font-size:.88rem;
+  color:var(--slate);
+  border-radius:8px;
+  position:relative;
+  transition:all .15s;
+}
+.toc a::before{
+  content:counter(sec,decimal-leading-zero);
+  position:absolute;left:10px;top:7px;
+  font-size:.72rem;color:var(--stone);font-weight:600;
+  font-family:"SF Mono",monospace;
+}
+.toc a:hover{background:var(--cream-warm);color:var(--coral-dark);text-decoration:none}
+.toc a.active{background:var(--coral);color:#fff}
+.toc a.active::before{color:#fff}
+
+/* Sections */
+main{min-width:0}
+section{
+  background:var(--paper);
+  border:1px solid var(--hair);
+  border-radius:16px;
+  padding:32px 36px;
+  margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+@media (max-width:600px){section{padding:24px 20px}}
+section h2{
+  font-size:1.55rem;
+  margin:0 0 6px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  letter-spacing:-.01em;
+}
+section h2 .num{
+  background:var(--coral);color:#fff;
+  font-size:.8rem;font-weight:700;
+  padding:3px 10px;border-radius:6px;
+  font-family:"SF Mono",monospace;
+}
+section h2 .en{font-size:.95rem;color:var(--muted);font-weight:500}
+section .lede{color:var(--muted);margin:4px 0 22px;font-size:.98rem}
+h3{font-size:1.12rem;margin:24px 0 10px;color:var(--ink)}
+h4{font-size:1rem;margin:18px 0 8px;color:var(--slate)}
+
+/* Callout */
+.callout{
+  border-left:3px solid var(--coral);
+  background:var(--cream-warm);
+  padding:14px 18px;
+  border-radius:0 8px 8px 0;
+  margin:16px 0;
+  font-size:.96rem;
+}
+.callout.warn{border-color:var(--error);background:var(--error-bg)}
+.callout.tip{border-color:var(--success);background:var(--success-bg)}
+.callout.info{border-color:var(--info);background:var(--info-bg)}
+.callout strong:first-child{color:var(--coral-dark)}
+.callout.warn strong:first-child{color:var(--error)}
+.callout.tip strong:first-child{color:var(--success)}
+.callout.info strong:first-child{color:var(--info)}
+
+/* Tables */
+table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  margin:14px 0;font-size:.94rem;
+  border:1px solid var(--hair);border-radius:10px;overflow:hidden;
+}
+th{background:var(--cream-warm);padding:10px 12px;text-align:left;font-weight:600;color:var(--slate);border-bottom:1px solid var(--hair)}
+td{padding:10px 12px;border-bottom:1px solid var(--hair)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FCFBF7}
+.highlight-row td{background:var(--highlight)!important;font-weight:500}
+
+/* Stats grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:18px 0}
+.stat{
+  background:linear-gradient(135deg,var(--cream-warm) 0%,#EBE4D3 100%);
+  padding:16px 18px;border-radius:12px;border:1px solid var(--hair);
+}
+.stat .k{font-size:1.7rem;font-weight:700;color:var(--coral-dark);line-height:1.1}
+.stat .k .unit{font-size:.75em;color:var(--muted);font-weight:500;margin-left:2px}
+.stat .l{font-size:.82rem;color:var(--slate);margin-top:6px}
+
+/* Two-col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+@media (max-width:700px){.two-col{grid-template-columns:1fr}}
+
+/* Toggles */
+details{border:1px solid var(--hair);border-radius:10px;margin:10px 0;overflow:hidden;transition:all .2s}
+details[open]{box-shadow:var(--shadow)}
+summary{
+  padding:12px 16px;cursor:pointer;font-weight:600;
+  background:var(--cream-warm);
+  list-style:none;position:relative;padding-right:40px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"＋";position:absolute;right:16px;top:50%;transform:translateY(-50%);
+  color:var(--coral);font-weight:700;font-size:1.2rem;transition:transform .2s;
+}
+details[open] summary::after{content:"−"}
+details .content{padding:16px 18px}
+
+/* SVG wrapper */
+.svg-wrap{
+  background:var(--cream-warm);
+  padding:20px;
+  border-radius:12px;
+  display:flex;
+  justify-content:center;
+  margin:14px 0;
+}
+.svg-wrap svg{max-width:100%;height:auto}
+
+/* IPSS calculator */
+.ipss-calc{background:var(--cream-warm);border-radius:14px;padding:22px;margin:16px 0;border:1px solid var(--hair)}
+.ipss-row{display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--hair)}
+.ipss-row:last-of-type{border-bottom:none}
+.ipss-row .q{font-size:.93rem}
+.ipss-row select{
+  padding:7px 10px;border:1px solid var(--stone);border-radius:7px;
+  font-size:.9rem;background:#fff;font-family:inherit;
+  cursor:pointer;
+}
+.ipss-row select:focus{outline:2px solid var(--coral);border-color:var(--coral)}
+.ipss-result{
+  margin-top:18px;padding:18px;background:#fff;border-radius:10px;
+  border:2px solid var(--coral);text-align:center;
+}
+.ipss-score{font-size:2.2rem;font-weight:700;color:var(--ink)}
+.ipss-score .total{color:var(--coral-dark)}
+.ipss-grade{display:inline-block;padding:4px 14px;border-radius:20px;font-size:.95rem;font-weight:600;margin-top:8px}
+.ipss-grade.mild{background:var(--success-bg);color:var(--success)}
+.ipss-grade.mod{background:var(--highlight);color:#8B6914}
+.ipss-grade.sev{background:var(--error-bg);color:var(--error)}
+
+/* Symptom classifier */
+.sym-game{background:var(--cream-warm);padding:20px;border-radius:14px;border:1px solid var(--hair);margin:14px 0}
+.sym-score{font-weight:600;color:var(--coral-dark);margin-bottom:12px}
+.sym-list{display:grid;grid-template-columns:1fr;gap:10px}
+.sym-item{
+  background:#fff;padding:12px 16px;border-radius:10px;border:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.sym-item .label{font-weight:500}
+.sym-btns{display:flex;gap:6px}
+.sym-btn{
+  padding:6px 14px;border:1px solid var(--stone);background:#fff;
+  border-radius:7px;cursor:pointer;font-size:.85rem;font-family:inherit;
+  transition:all .15s;
+}
+.sym-btn:hover{background:var(--cream-warm)}
+.sym-btn.picked-correct{background:var(--success);color:#fff;border-color:var(--success)}
+.sym-btn.picked-wrong{background:var(--error);color:#fff;border-color:var(--error)}
+
+/* Tabs (surgery comparison) */
+.tabs{border:1px solid var(--hair);border-radius:14px;overflow:hidden;margin:14px 0;background:#fff}
+.tab-nav{display:flex;background:var(--cream-warm);border-bottom:1px solid var(--hair)}
+.tab-btn{
+  flex:1;padding:14px 8px;border:none;background:transparent;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:.92rem;color:var(--slate);
+  border-bottom:3px solid transparent;transition:all .15s;
+}
+.tab-btn:hover{background:rgba(217,119,87,.08);color:var(--coral-dark)}
+.tab-btn.active{color:var(--coral-dark);border-bottom-color:var(--coral);background:#fff}
+.tab-panel{padding:22px;display:none;animation:fadein .2s}
+.tab-panel.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tab-panel h4{margin-top:0;color:var(--coral-dark)}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:600px){.pros-cons{grid-template-columns:1fr}}
+.pros,.cons{padding:12px 14px;border-radius:8px}
+.pros{background:var(--success-bg);border-left:3px solid var(--success)}
+.cons{background:var(--error-bg);border-left:3px solid var(--error)}
+.pros h5,.cons h5{margin:0 0 6px;font-size:.9rem}
+.pros h5{color:var(--success)}.cons h5{color:var(--error)}
+.pros ul,.cons ul{margin:0;padding-left:18px;font-size:.9rem}
+
+/* Drug decision tool */
+.drug-tool{background:var(--cream-warm);padding:20px;border-radius:14px;border:1px solid var(--hair);margin:14px 0}
+.drug-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.drug-inputs label{display:block;font-size:.9rem;color:var(--slate);margin-bottom:4px;font-weight:600}
+.drug-inputs select{
+  width:100%;padding:8px 10px;border:1px solid var(--stone);border-radius:7px;
+  background:#fff;font-family:inherit;font-size:.9rem;
+}
+.drug-output{
+  background:#fff;padding:16px;border-radius:10px;border-left:4px solid var(--coral);
+  font-size:.94rem;
+}
+.drug-output .rec{font-weight:700;color:var(--coral-dark);font-size:1.05rem;margin-bottom:6px}
+
+/* EAU Decision Tree (新版藥物決策器) */
+.decision-tool{
+  background:var(--cream-warm);
+  padding:24px;border-radius:14px;
+  border:1px solid var(--hair);
+  margin:14px 0;
+}
+.decision-path{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-bottom:18px;min-height:32px;align-items:center;
+}
+.path-chip{
+  background:#fff;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:.78rem;
+  color:var(--slate);
+  border:1px solid var(--hair);
+}
+.path-chip .v{color:var(--coral-dark);font-weight:700}
+.path-chip.prompt{background:transparent;border:1px dashed var(--stone);color:var(--muted)}
+.path-arrow{color:var(--stone);font-size:.8rem}
+.decision-card{
+  background:#fff;
+  padding:22px 24px;
+  border-radius:12px;
+  border-left:4px solid var(--coral);
+  box-shadow:var(--shadow);
+  animation:fadein .25s;
+}
+.decision-q{
+  font-size:1.1rem;font-weight:700;color:var(--ink);
+  margin-bottom:4px;
+}
+.decision-qen{
+  font-size:.85rem;color:var(--muted);
+  margin-bottom:16px;font-style:italic;
+}
+.decision-opts{display:flex;gap:12px;flex-wrap:wrap}
+.dec-btn{
+  padding:10px 24px;
+  border:1.5px solid var(--stone);
+  background:#fff;
+  border-radius:9px;
+  font-family:inherit;
+  font-weight:600;font-size:.95rem;
+  cursor:pointer;
+  transition:all .15s;
+  min-width:120px;color:var(--slate);
+}
+.dec-btn:hover{
+  border-color:var(--coral);
+  background:var(--cream-warm);
+  color:var(--coral-dark);
+  transform:translateY(-1px);
+}
+.decision-result{
+  background:#fff;border-radius:12px;
+  border:2px solid var(--coral);
+  padding:22px 24px;
+  box-shadow:var(--shadow);
+  animation:fadein .25s;
+}
+.result-badge{
+  display:inline-block;
+  background:var(--coral);color:#fff;
+  padding:4px 12px;border-radius:6px;
+  font-size:.74rem;font-weight:700;
+  letter-spacing:.06em;margin-bottom:12px;
+}
+.result-title{
+  font-size:1.35rem;font-weight:700;
+  color:var(--ink);margin-bottom:10px;
+  line-height:1.3;
+}
+.result-body{
+  font-size:.95rem;color:var(--slate);
+  line-height:1.7;margin-bottom:14px;
+}
+.result-drugs{
+  background:var(--cream-warm);
+  padding:14px 16px;border-radius:8px;
+  font-size:.9rem;line-height:1.7;
+}
+.result-drugs b{color:var(--coral-dark)}
+.decision-reset{
+  margin-top:16px;padding:8px 18px;
+  background:transparent;
+  border:1.5px solid var(--stone);
+  border-radius:8px;color:var(--slate);
+  font-family:inherit;font-weight:600;
+  font-size:.88rem;cursor:pointer;
+  transition:all .15s;
+}
+.decision-reset:hover{
+  border-color:var(--coral);
+  color:var(--coral-dark);
+  background:var(--cream-warm);
+}
+
+/* Video poster cards (click to play on YouTube) */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;margin-top:16px}
+.video-item{
+  display:block;
+  color:inherit;
+  text-decoration:none!important;
+  background:var(--paper);
+  border:1px solid var(--hair);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .15s,box-shadow .15s;
+  cursor:pointer;
+}
+.video-item:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(31,30,29,.14);border-color:var(--coral-soft)}
+.video-item:hover .play-overlay{transform:translate(-50%,-50%) scale(1.08);background:var(--coral)}
+.video-item:hover .video-thumb img{transform:scale(1.03)}
+.video-thumb{
+  position:relative;
+  padding-bottom:56.25%; /* 16:9 */
+  height:0;
+  background:#0A0A0A;
+  overflow:hidden;
+}
+.video-thumb img{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+.play-overlay{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:74px;height:52px;
+  background:rgba(217,119,87,.92);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s,background .2s;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  pointer-events:none;
+}
+.play-overlay svg{width:28px;height:28px;fill:#fff;margin-left:3px}
+.duration-badge{
+  position:absolute;
+  bottom:10px;right:10px;
+  background:rgba(0,0,0,.82);
+  color:#fff;
+  padding:2px 8px;
+  border-radius:4px;
+  font-size:.76rem;
+  font-weight:600;
+  font-family:"SF Mono",ui-monospace,monospace;
+  letter-spacing:.02em;
+  pointer-events:none;
+}
+.video-meta{padding:14px 16px}
+.video-meta .vtag{
+  display:inline-block;
+  font-size:.7rem;letter-spacing:.08em;
+  color:var(--coral-dark);
+  font-weight:700;
+  background:var(--cream-warm);
+  padding:2px 8px;border-radius:4px;
+  margin-bottom:6px;
+}
+.video-meta .vt{font-weight:700;font-size:1rem;color:var(--ink);margin-bottom:4px}
+.video-meta .vd{font-size:.85rem;color:var(--muted);line-height:1.5}
+.video-meta .vyt{
+  display:inline-flex;align-items:center;gap:4px;
+  margin-top:8px;font-size:.78rem;color:var(--muted);
+}
+
+/* Opening featured video (at top of §1) */
+.opening-video{
+  display:grid;
+  grid-template-columns:minmax(240px,45%) 1fr;
+  gap:0;
+  background:linear-gradient(135deg,#1F1E1D 0%,#2C2A27 100%);
+  color:var(--cream);
+  border-radius:14px;
+  overflow:hidden;
+  text-decoration:none!important;
+  margin:8px 0 22px;
+  box-shadow:0 6px 20px rgba(31,30,29,.12);
+  transition:transform .15s,box-shadow .15s;
+  border:1px solid transparent;
+}
+.opening-video:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(31,30,29,.2);border-color:var(--coral)}
+.opening-video:hover .play-overlay{transform:translate(-50%,-50%) scale(1.08);background:var(--coral)}
+.opening-video:hover .ov-thumb img{transform:scale(1.03)}
+@media (max-width:680px){.opening-video{grid-template-columns:1fr}}
+.ov-thumb{
+  position:relative;
+  padding-bottom:56.25%;
+  height:0;
+  background:#000;
+  overflow:hidden;
+}
+.ov-thumb img{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+.ov-meta{padding:22px 26px;display:flex;flex-direction:column;justify-content:center}
+.ov-tag{
+  display:inline-block;
+  background:rgba(217,119,87,.18);
+  color:var(--coral-soft);
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:.76rem;
+  letter-spacing:.08em;
+  font-weight:700;
+  border:1px solid rgba(217,119,87,.4);
+  margin-bottom:10px;
+  width:fit-content;
+}
+.ov-title{font-size:1.25rem;font-weight:700;color:var(--cream);margin-bottom:6px}
+.ov-desc{font-size:.88rem;color:#B8B4A8;line-height:1.6}
+.ov-link{font-size:.78rem;color:var(--coral-soft);margin-top:10px}
+
+/* Figures (static teaching images) */
+figure.fig{
+  margin:18px 0;
+  background:var(--cream-warm);
+  border:1px solid var(--hair);
+  border-radius:12px;
+  overflow:hidden;
+}
+figure.fig img{
+  display:block;
+  width:100%;
+  height:auto;
+  background:#fff;
+}
+figure.fig figcaption{
+  padding:10px 16px;
+  font-size:.85rem;
+  color:var(--slate);
+  border-top:1px solid var(--hair);
+  background:#fff;
+}
+figure.fig figcaption .ftag{
+  display:inline-block;
+  font-size:.7rem;letter-spacing:.08em;
+  color:var(--coral-dark);font-weight:700;
+  background:var(--cream-warm);padding:2px 8px;border-radius:4px;
+  margin-right:8px;
+}
+
+/* Quiz */
+.quiz-item{
+  background:var(--cream-warm);padding:20px;border-radius:12px;
+  margin-bottom:14px;border:1px solid var(--hair);
+}
+.quiz-item .qn{font-size:.8rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
+.quiz-item .qt{font-weight:600;margin:4px 0 12px;font-size:1rem}
+.quiz-item .qtype{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:.72rem;background:var(--coral-soft);color:var(--coral-dark);
+  font-weight:600;margin-left:6px;
+}
+.quiz-item .qsrc{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:.72rem;background:var(--info-bg);color:var(--info);
+  font-weight:600;margin-left:6px;
+}
+
+/* ===== McNeal 互動分區圖 ===== */
+.mcneal-interactive{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0;align-items:start}
+@media (max-width:720px){.mcneal-interactive{grid-template-columns:1fr}}
+.mcneal-svg-wrap{background:var(--cream-warm);padding:18px;border-radius:12px;border:1px solid var(--hair)}
+.mcneal-svg-wrap svg{width:100%;height:auto;cursor:default}
+.mcneal-svg-wrap .zone{cursor:pointer;transition:all .2s}
+.mcneal-svg-wrap .zone:hover{opacity:.78;filter:brightness(1.1)}
+.mcneal-svg-wrap .zone.active{stroke-width:4px!important;filter:drop-shadow(0 2px 4px rgba(217,119,87,.5))}
+.zone-info{
+  background:#fff;border:1px solid var(--hair);
+  border-radius:12px;padding:18px 20px;
+  min-height:240px;box-shadow:var(--shadow);
+  transition:all .25s;
+}
+.zone-info .zi-head{
+  display:flex;align-items:center;gap:10px;margin-bottom:10px;
+}
+.zone-info .zi-swatch{
+  width:18px;height:18px;border-radius:4px;border:2px solid rgba(0,0,0,.1);
+}
+.zone-info .zi-title{font-weight:700;font-size:1.1rem;color:var(--ink)}
+.zone-info .zi-sub{font-size:.82rem;color:var(--muted)}
+.zone-info .zi-body{font-size:.92rem;color:var(--slate);line-height:1.7}
+.zone-info .zi-body b{color:var(--coral-dark)}
+.zone-info.placeholder .zi-body{color:var(--muted);font-style:italic}
+
+/* ===== AUR 風險預測器 ===== */
+.risk-calc{background:var(--cream-warm);border-radius:14px;padding:22px;border:1px solid var(--hair);margin:14px 0}
+.risk-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:18px}
+.risk-inputs .ri-group{background:#fff;padding:14px;border-radius:10px;border:1px solid var(--hair)}
+.risk-inputs label{display:block;font-size:.9rem;color:var(--slate);font-weight:600;margin-bottom:8px}
+.risk-inputs label .val{color:var(--coral-dark);font-family:"SF Mono",monospace;float:right}
+.risk-inputs input[type="range"]{
+  width:100%;height:6px;-webkit-appearance:none;appearance:none;
+  background:var(--hair);border-radius:3px;outline:none;
+}
+.risk-inputs input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:18px;height:18px;border-radius:50%;
+  background:var(--coral);cursor:pointer;border:2px solid #fff;
+  box-shadow:0 2px 4px rgba(0,0,0,.15);
+}
+.risk-inputs input[type="range"]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;border:2px solid #fff;
+  background:var(--coral);cursor:pointer;
+}
+.risk-output{
+  padding:18px 22px;background:#fff;border-radius:12px;
+  border:2px solid var(--coral);text-align:center;
+}
+.risk-value{font-size:2.4rem;font-weight:700;line-height:1.1}
+.risk-value.low{color:var(--success)}
+.risk-value.mid{color:#C28A1E}
+.risk-value.high{color:var(--error)}
+.risk-label{display:inline-block;padding:4px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-top:8px}
+.risk-label.low{background:var(--success-bg);color:var(--success)}
+.risk-label.mid{background:var(--highlight);color:#8B6914}
+.risk-label.high{background:var(--error-bg);color:var(--error)}
+.risk-rec{margin-top:10px;font-size:.88rem;color:var(--slate);line-height:1.6}
+
+/* ===== 併發症配對 mini-quiz ===== */
+.match-game{background:var(--cream-warm);border-radius:14px;padding:20px;border:1px solid var(--hair);margin:14px 0}
+.match-score{font-weight:600;color:var(--coral-dark);margin-bottom:12px;font-size:.92rem}
+.match-list{display:grid;grid-template-columns:1fr;gap:10px}
+.match-item{
+  background:#fff;padding:12px 16px;border-radius:10px;border:1px solid var(--hair);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.match-item .mt-text{flex:1;min-width:180px;font-size:.93rem}
+.match-item select{
+  padding:8px 10px;border:1px solid var(--stone);border-radius:7px;
+  font-family:inherit;font-size:.88rem;min-width:200px;background:#fff;cursor:pointer;
+}
+.match-item select:focus{outline:2px solid var(--coral);border-color:var(--coral)}
+.match-item.correct{background:var(--success-bg);border-color:var(--success)}
+.match-item.wrong{background:var(--error-bg);border-color:var(--error)}
+.match-item.correct::before,.match-item.wrong::before{
+  content:"";width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;color:#fff;font-size:.8rem;
+}
+.match-item.correct::before{content:"✓";background:var(--success)}
+.match-item.wrong::before{content:"✗";background:var(--error)}
+
+/* ===== Flashcard 翻卡模式 ===== */
+.flash-controls{
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  margin-bottom:14px;padding:12px 14px;
+  background:var(--cream-warm);border-radius:10px;border:1px solid var(--hair);
+}
+.flash-tag-btn{
+  padding:6px 12px;border:1px solid var(--stone);background:#fff;
+  border-radius:7px;cursor:pointer;font-family:inherit;font-weight:600;
+  font-size:.82rem;color:var(--slate);transition:all .15s;
+}
+.flash-tag-btn:hover{border-color:var(--coral);color:var(--coral-dark)}
+.flash-tag-btn.active{background:var(--coral);color:#fff;border-color:var(--coral)}
+.flash-nav{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.85rem}
+.flash-nav button{
+  padding:5px 12px;border:1px solid var(--stone);background:#fff;border-radius:6px;
+  cursor:pointer;font-family:inherit;font-weight:700;color:var(--slate);
+}
+.flash-nav button:hover{border-color:var(--coral);color:var(--coral-dark)}
+.flashcard{
+  background:linear-gradient(135deg,var(--cream-warm) 0%,#EDE5D2 100%);
+  border-radius:14px;padding:42px 32px;
+  min-height:220px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;box-shadow:var(--shadow);
+  cursor:pointer;user-select:none;
+  border-left:4px solid var(--coral);position:relative;
+  transition:transform .2s,box-shadow .2s;
+}
+.flashcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,30,29,.12)}
+.flashcard .fc-badge{
+  position:absolute;top:12px;left:16px;
+  font-size:.72rem;letter-spacing:.06em;font-weight:700;
+  padding:2px 10px;border-radius:999px;
+}
+.flashcard .fc-badge.tua{background:var(--info-bg);color:var(--info)}
+.flashcard .fc-badge.hy{background:var(--coral-soft);color:var(--coral-dark)}
+.flashcard .fc-front{font-size:1.35rem;font-weight:700;color:var(--ink);line-height:1.5}
+.flashcard .fc-back{font-size:1.1rem;color:var(--coral-dark);line-height:1.7;font-weight:500}
+.flashcard .fc-hint{
+  position:absolute;bottom:14px;font-size:.78rem;color:var(--muted);
+}
+
+/* ===== 段落內 mini-quiz ===== */
+.mini-quiz{
+  background:linear-gradient(135deg,#FFF8F0,var(--cream-warm));
+  border-left:4px solid var(--coral);
+  border-radius:0 12px 12px 0;
+  padding:16px 20px;margin:18px 0;
+}
+.mini-quiz .mq-head{
+  font-size:.72rem;letter-spacing:.1em;font-weight:700;
+  color:var(--coral-dark);margin-bottom:4px;text-transform:uppercase;
+}
+.mini-quiz .mq-q{font-weight:600;font-size:.96rem;margin-bottom:10px;line-height:1.55}
+.mini-quiz .mq-q .mq-src{
+  display:inline-block;padding:1px 7px;border-radius:4px;
+  font-size:.72rem;background:var(--info-bg);color:var(--info);
+  font-weight:600;margin-left:6px;vertical-align:middle;
+}
+.mini-quiz .mq-opts label{
+  display:block;background:#fff;padding:8px 12px;border-radius:7px;
+  border:1px solid var(--hair);margin:5px 0;cursor:pointer;
+  font-size:.9rem;transition:all .12s;
+}
+.mini-quiz .mq-opts label:hover{background:var(--cream-warm);border-color:var(--coral-soft)}
+.mini-quiz .mq-opts label.correct{background:var(--success-bg);border-color:var(--success)}
+.mini-quiz .mq-opts label.wrong{background:var(--error-bg);border-color:var(--error)}
+.mini-quiz .mq-opts input{margin-right:8px}
+.mini-quiz .mq-check{
+  padding:6px 14px;background:var(--coral);color:#fff;
+  border:none;border-radius:6px;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:.82rem;margin-top:6px;
+}
+.mini-quiz .mq-check:hover{background:var(--coral-dark)}
+.mini-quiz .mq-explain{
+  display:none;margin-top:10px;padding:10px 12px;
+  background:#fff;border-left:3px solid var(--coral);
+  border-radius:0 6px 6px 0;font-size:.86rem;line-height:1.6;
+}
+.mini-quiz .mq-explain.show{display:block}
+.mini-quiz .mq-explain .vd{font-weight:700;margin-bottom:4px}
+.mini-quiz .mq-explain .vd.ok{color:var(--success)}
+.mini-quiz .mq-explain .vd.no{color:var(--error)}
+.quiz-opts label{
+  display:block;background:#fff;padding:10px 14px;border-radius:8px;
+  border:1px solid var(--hair);margin:6px 0;cursor:pointer;
+  transition:all .15s;font-size:.93rem;
+}
+.quiz-opts label:hover{background:var(--cream-warm);border-color:var(--coral-soft)}
+.quiz-opts input{margin-right:8px}
+.quiz-opts label.correct{background:var(--success-bg);border-color:var(--success)}
+.quiz-opts label.wrong{background:var(--error-bg);border-color:var(--error)}
+.quiz-check{
+  padding:8px 18px;background:var(--coral);color:#fff;border:none;
+  border-radius:7px;cursor:pointer;font-family:inherit;font-weight:600;
+  margin-top:10px;font-size:.9rem;
+}
+.quiz-check:hover{background:var(--coral-dark)}
+.quiz-explain{
+  display:none;margin-top:12px;padding:12px 14px;background:#fff;
+  border-left:3px solid var(--coral);border-radius:0 8px 8px 0;font-size:.9rem;
+}
+.quiz-explain.show{display:block}
+.quiz-explain .verdict{font-weight:700;margin-bottom:4px}
+.quiz-explain .verdict.ok{color:var(--success)}
+.quiz-explain .verdict.no{color:var(--error)}
+
+/* Footer */
+footer{
+  background:var(--ink);color:#D6D3C9;padding:34px 24px;text-align:center;font-size:.85rem;
+}
+footer .disclaimer{color:var(--stone);max-width:700px;margin:0 auto 14px}
+footer a{color:var(--coral-soft)}
+
+/* Utility */
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:600}
+.pill-strong{background:var(--success-bg);color:var(--success)}
+.pill-weak{background:var(--info-bg);color:var(--info)}
+.pill-warn{background:var(--error-bg);color:var(--error)}
+.kw{color:var(--coral-dark);font-weight:600}
+ul.clean{padding-left:20px}
+ul.clean li{margin:4px 0}
+
+/* Summary cards */
+.summary-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.summary-card{
+  background:linear-gradient(135deg,var(--cream-warm),#EDE5D2);
+  padding:14px 16px;border-radius:10px;border-left:3px solid var(--coral);
+}
+.summary-card .h{font-weight:700;color:var(--coral-dark);font-size:.88rem;margin-bottom:4px}
+.summary-card .b{font-size:.88rem;color:var(--slate)}
+
+/* ==================================================
+   手機 / 平板響應式優化 (Mobile First)
+================================================== */
+
+/* 平板 768px 以下 */
+@media (max-width:768px){
+  html{scroll-padding-top:60px}
+  body{font-size:15px}
+  /* Hero 緊縮 */
+  header.hero{padding:44px 20px 36px}
+  .hero h1{font-size:2rem;line-height:1.25}
+  .hero .subtitle{font-size:.98rem}
+  .meta{gap:14px;font-size:.82rem}
+  /* Layout */
+  .layout{padding:20px 14px 60px}
+  /* Section */
+  section{padding:24px 20px;margin-bottom:16px;border-radius:14px}
+  section h2{font-size:1.35rem;flex-wrap:wrap;gap:8px}
+  section h2 .en{font-size:.85rem}
+  section .lede{font-size:.94rem}
+  h3{font-size:1.06rem;margin:18px 0 8px}
+  h4{font-size:.98rem;margin:14px 0 6px}
+  /* Tables：水平捲動容器 */
+  table{font-size:.88rem;min-width:100%}
+  td,th{padding:8px 10px}
+  section > table,.tab-panel > table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:normal}
+  /* Two-col 已是自動 fallback */
+  /* Stats */
+  .stats{gap:10px}
+  .stat{padding:14px 16px}
+  .stat .k{font-size:1.5rem}
+  /* Surgery tabs 按鈕文字縮小 */
+  .tab-btn{font-size:.82rem;padding:12px 4px}
+  .tab-panel{padding:18px 16px}
+  .pros-cons{grid-template-columns:1fr;gap:10px}
+  /* Video grid 已單欄 */
+}
+
+/* 手機 640px 以下 — 重度優化 */
+@media (max-width:640px){
+  html{scroll-padding-top:56px}
+  body{font-size:14.5px;line-height:1.7}
+  /* Hero */
+  header.hero{padding:36px 16px 28px}
+  .hero h1{font-size:1.6rem}
+  .hero h1 br{display:none}
+  .hero h1 .accent{display:inline}
+  .hero .subtitle{font-size:.9rem}
+  .eyebrow{font-size:.72rem;padding:3px 10px}
+  .meta{flex-direction:column;gap:6px;font-size:.78rem;margin-top:12px}
+  /* Layout */
+  .layout{padding:14px 10px 50px;gap:14px}
+  /* Section */
+  section{padding:20px 16px;margin-bottom:12px;border-radius:12px}
+  section h2{font-size:1.18rem;gap:6px;margin-bottom:4px}
+  section h2 .num{font-size:.72rem;padding:2px 7px}
+  section h2 .en{font-size:.78rem;width:100%;margin-top:2px}
+  section .lede{font-size:.9rem;margin-bottom:14px}
+  h3{font-size:1rem;margin:16px 0 6px}
+  h4{font-size:.92rem}
+  p,ul.clean li{font-size:.93rem}
+  /* Callouts */
+  .callout{padding:11px 14px;font-size:.9rem;margin:12px 0}
+  /* Tables 包住水平捲動（對所有 table 生效）*/
+  section table,.tab-panel table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;font-size:.82rem}
+  th,td{padding:7px 8px;min-width:80px}
+  /* Stats：2欄 */
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat{padding:12px 12px}
+  .stat .k{font-size:1.3rem}
+  .stat .l{font-size:.76rem}
+  /* IPSS */
+  .ipss-calc{padding:16px 14px}
+  .ipss-row{grid-template-columns:1fr;gap:4px;padding:8px 0}
+  .ipss-row .q{font-size:.88rem}
+  .ipss-row select{width:100%}
+  .ipss-score{font-size:1.7rem}
+  .ipss-result{padding:14px 16px}
+  /* Symptom game */
+  .sym-item{flex-direction:column;align-items:stretch;gap:8px}
+  .sym-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  .sym-btn{width:100%;padding:8px 10px;font-size:.85rem}
+  /* Tabs */
+  .tab-nav{overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap}
+  .tab-btn{flex:0 0 auto;min-width:100px;font-size:.8rem;padding:12px 12px}
+  .tab-panel{padding:16px 14px}
+  .tab-panel h4{font-size:1rem}
+  .tab-panel ul{padding-left:18px}
+  .tab-panel li{font-size:.88rem;margin-bottom:4px}
+  /* Pros-cons */
+  .pros,.cons{padding:10px 12px;font-size:.87rem}
+  /* Opening video */
+  .opening-video{grid-template-columns:1fr}
+  .ov-meta{padding:16px 18px}
+  .ov-title{font-size:1.05rem}
+  .ov-desc{font-size:.84rem}
+  /* Video cards */
+  .video-grid{grid-template-columns:1fr;gap:14px}
+  .video-meta{padding:12px 14px}
+  .video-meta .vt{font-size:.95rem}
+  .video-meta .vd{font-size:.82rem}
+  /* Quiz */
+  .quiz-item{padding:16px 14px}
+  .quiz-item .qt{font-size:.95rem}
+  .quiz-opts label{padding:9px 12px;font-size:.88rem;margin:5px 0}
+  .quiz-item .qn{font-size:.78rem}
+  .quiz-item .qtype,.quiz-item .qsrc{font-size:.7rem;padding:2px 7px}
+  /* Mini-quiz */
+  .mini-quiz{padding:14px 16px;margin:14px 0}
+  .mini-quiz .mq-q{font-size:.92rem}
+  .mini-quiz .mq-opts label{padding:7px 11px;font-size:.86rem}
+  /* Decision tree */
+  .decision-tool{padding:18px 16px}
+  .decision-card{padding:18px 20px}
+  .decision-q{font-size:1rem}
+  .decision-qen{font-size:.78rem}
+  .decision-opts{flex-direction:column;gap:8px}
+  .dec-btn{width:100%;padding:12px 16px;min-width:0;font-size:.92rem}
+  .decision-result{padding:18px 20px}
+  .result-title{font-size:1.15rem}
+  .result-body{font-size:.9rem}
+  .result-drugs{font-size:.85rem;padding:12px 14px}
+  .path-chip{font-size:.74rem;padding:3px 9px}
+  /* McNeal */
+  .mcneal-interactive{grid-template-columns:1fr;gap:14px}
+  .zone-info{min-height:auto;padding:14px 16px}
+  .zone-info .zi-title{font-size:1rem}
+  .zone-info .zi-body{font-size:.88rem}
+  /* Risk calculator */
+  .risk-calc{padding:16px 14px}
+  .risk-inputs{grid-template-columns:1fr;gap:10px}
+  .risk-inputs .ri-group{padding:12px 14px}
+  .risk-inputs label{font-size:.85rem}
+  .risk-value{font-size:1.9rem}
+  .risk-label{font-size:.8rem}
+  .risk-rec{font-size:.83rem}
+  /* Match game */
+  .match-game{padding:16px 14px}
+  .match-item{padding:10px 12px;gap:8px;flex-direction:column;align-items:stretch}
+  .match-item .mt-text{font-size:.88rem;width:100%;min-width:0}
+  .match-item select{width:100%;min-width:0;font-size:.85rem}
+  .match-score{font-size:.85rem}
+  /* Flashcards */
+  .flash-controls{flex-wrap:wrap;padding:10px 12px;gap:6px}
+  .flash-tag-btn{font-size:.76rem;padding:6px 10px;flex:1;min-width:0;text-align:center}
+  #toggle-mode{margin-left:0!important;width:100%;margin-top:4px;flex:1 1 100%}
+  .flashcard{padding:30px 18px;min-height:180px}
+  .flashcard .fc-front{font-size:1.15rem}
+  .flashcard .fc-back{font-size:.95rem}
+  .flashcard .fc-badge{top:8px;left:10px;font-size:.68rem;padding:2px 8px}
+  .flashcard .fc-hint{font-size:.74rem;bottom:10px}
+  .flash-nav{flex-wrap:wrap;gap:6px;justify-content:center!important;margin-left:0!important;width:100%}
+  .flash-nav button{padding:7px 10px;font-size:.82rem;flex:1;min-width:90px}
+  /* Summary cards */
+  .summary-cards{grid-template-columns:1fr;gap:10px}
+  .summary-card{padding:12px 14px}
+  /* Toggles */
+  details summary{padding:11px 14px;font-size:.92rem;padding-right:36px}
+  details .content{padding:14px 16px;font-size:.9rem}
+  /* Figures */
+  figure.fig{margin:14px 0;border-radius:10px}
+  figure.fig figcaption{padding:10px 14px;font-size:.82rem}
+  /* SVG wrap (pathology) */
+  .svg-wrap{padding:14px 10px}
+  /* Footer */
+  footer{padding:24px 16px;font-size:.8rem}
+  footer .disclaimer{font-size:.78rem}
+}
+
+/* 極小螢幕 400px 以下 */
+@media (max-width:400px){
+  .hero h1{font-size:1.4rem}
+  .hero .subtitle{font-size:.86rem}
+  section{padding:18px 14px}
+  section h2{font-size:1.08rem}
+  .stats{grid-template-columns:1fr}
+  .stat .k{font-size:1.2rem}
+  .flashcard .fc-front{font-size:1.05rem}
+  .ov-title{font-size:1rem}
+}
+
+/* 減少 motion （無障礙/節能）*/
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">UROLOGY · INTERN TEACHING MODULE</span>
+    <h1>良性攝護腺肥大 <span class="accent">BPH</span><br>完整互動教學</h1>
+    <p class="subtitle">Benign Prostatic Hyperplasia — 從組織病理學到手術選擇，整合 TUA 2024 指引、EAU／AUA 最新建議與近五年專科考題，為實習醫師打造的縱貫式學習模組。</p>
+    <div class="meta">
+      <span>三軍總醫院 泌尿科 Urology</span>
+      <span>整理：Chiang Pei-Jhang</span>
+      <span>更新：2026-04-23</span>
+      <span>完成時間約 45 分鐘</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="toc">
+  <h3>Table of Contents</h3>
+  <ol>
+    <li><a href="#objectives">學習目標</a></li>
+    <li><a href="#definition">定義三層次</a></li>
+    <li><a href="#epidemiology">流行病學</a></li>
+    <li><a href="#anatomy">McNeal 分區</a></li>
+    <li><a href="#pathophysiology">病理生理</a></li>
+    <li><a href="#history">自然病程</a></li>
+    <li><a href="#complications-untreated">未治療併發症</a></li>
+    <li><a href="#symptoms">LUTS 症狀分類</a></li>
+    <li><a href="#ipss">IPSS 計算器</a></li>
+    <li><a href="#diagnosis">診斷評估</a></li>
+    <li><a href="#treatment">藥物治療</a></li>
+    <li><a href="#surgery">手術治療</a></li>
+    <li><a href="#complications-postop">術後併發症</a></li>
+    <li><a href="#videos">教學影片</a></li>
+    <li><a href="#quiz">互動題庫</a></li>
+    <li><a href="#summary">速記 + 指引卡</a></li>
+  </ol>
+</aside>
+
+<main>
+
+<!-- §1 Objectives -->
+<section id="objectives">
+  <h2><span class="num">01</span>學習目標 <span class="en">Learning Objectives</span></h2>
+
+  <a class="opening-video" href="https://youtu.be/ExLrO84Ojtw" target="_blank" rel="noopener">
+    <div class="ov-thumb">
+      <img src="https://i.ytimg.com/vi/ExLrO84Ojtw/maxresdefault.jpg" alt="BPH 概論影片封面" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ExLrO84Ojtw/hqdefault.jpg'">
+      <div class="play-overlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+    <div class="ov-meta">
+      <div class="ov-tag">🎬 OPENING · 先看這支</div>
+      <div class="ov-title">BPE / BPH 臨床概論影片</div>
+      <div class="ov-desc">建議從這支影片開始，建立完整的疾病框架（定義、解剖、症狀、治療光譜）後，再往下讀圖文教材效果最佳。</div>
+      <div class="ov-link">▶ youtu.be/ExLrO84Ojtw</div>
+    </div>
+  </a>
+
+  <p class="lede">完成本模組後，你應該能夠：</p>
+  <ul class="clean">
+    <li>區分 <span class="kw">BPH / BPE / BOO</span> 三個看似相同卻意涵不同的診斷層次</li>
+    <li>說明 McNeal 分區中 <span class="kw">transition zone</span> 與 <span class="kw">peripheral zone</span> 的臨床意義差別</li>
+    <li>從荷爾蒙、間質-上皮交互作用、發炎三個層次解釋 BPH 的發生機轉</li>
+    <li>使用 <span class="kw">IPSS</span> 對病患症狀嚴重度做分級，並正確解讀 QoL 分數</li>
+    <li>根據攝護腺體積、症狀、合併症挑選合適的藥物組合</li>
+    <li>依攝護腺大小、中葉與否、保留射精功能需求決定手術術式（TURP / ThuLEP / Rezūm / UroLift）</li>
+    <li>辨識需要緊急手術的絕對適應症（AUR、反覆 UTI、肉眼血尿、膀胱結石、腎水腫合併腎功能缺損）</li>
+  </ul>
+</section>
+
+<!-- §2 Definition -->
+<section id="definition">
+  <h2><span class="num">02</span>定義三層次 <span class="en">BPH vs BPE vs BOO</span></h2>
+  <p class="lede">BPH、BPE、BOO 是三個常被混用卻各有精確定義的術語。診斷層次清楚才能避免過度或不足治療。</p>
+
+  <table>
+    <thead>
+      <tr><th>層次</th><th>全名</th><th>診斷方法</th><th>本質</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="kw">BPH</span></td><td>Benign Prostatic <b>Hyperplasia</b></td><td>組織病理學</td><td>攝護腺腺體與間質細胞「數量」增加</td></tr>
+      <tr><td><span class="kw">BPE</span></td><td>Benign Prostatic <b>Enlargement</b></td><td>臨床解剖（DRE／影像）</td><td>攝護腺「體積」變大</td></tr>
+      <tr><td><span class="kw">BOO</span></td><td>Bladder Outlet <b>Obstruction</b></td><td>尿動力學（壓力-流量）</td><td>膀胱出口「功能性」阻塞</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <strong>臨床關鍵</strong>：三者可並存也可單獨存在。病理 BPH 不一定有 BPE，BPE 不一定導致 BOO，BOO 也未必來自 BPH。討論病患時，確認你在哪一層次做診斷。
+  </div>
+</section>
+
+<!-- §3 Epidemiology -->
+<section id="epidemiology">
+  <h2><span class="num">03</span>流行病學 <span class="en">Epidemiology</span></h2>
+  <p class="lede">BPH 盛行率與年齡高度正相關，是 50 歲以上男性最常見的泌尿外科疾病。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">148<span class="unit">萬</span></div><div class="l">台灣 50–79 歲潛在族群</div></div>
+    <div class="stat"><div class="k">25<span class="unit">%</span></div><div class="l">實際就診率（衛教需求極大）</div></div>
+    <div class="stat"><div class="k">90<span class="unit">%+</span></div><div class="l">80 歲以上屍解盛行率</div></div>
+    <div class="stat"><div class="k">2.7<span class="unit">%</span></div><div class="l">4 年累積 AUR 風險（Olmsted）</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>年齡層</th><th>組織學盛行率（屍解）</th><th>臨床症狀盛行率</th></tr></thead>
+    <tbody>
+      <tr><td>40–49 歲</td><td>~10%</td><td>10–20%</td></tr>
+      <tr><td>50–59 歲</td><td>~50–60%</td><td>約 50%</td></tr>
+      <tr><td>60–69 歲</td><td>~70%</td><td>60–70%</td></tr>
+      <tr><td>70–79 歲</td><td>~80%</td><td>約 70%</td></tr>
+      <tr class="highlight-row"><td>≥ 80 歲</td><td>80–90%</td><td>&gt; 90%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- §4 Anatomy -->
+<section id="anatomy">
+  <h2><span class="num">04</span>McNeal 分區 <span class="en">Zonal Anatomy</span></h2>
+  <p class="lede">McNeal（1981）以尿道為中心將攝護腺分為四個解剖區，這是 BPH vs 攝護腺癌區分的解剖基礎。</p>
+
+  <h3>🖱️ 互動：點擊分區了解詳情</h3>
+  <div class="mcneal-interactive">
+    <div class="mcneal-svg-wrap">
+      <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+        <rect width="420" height="320" fill="transparent"/>
+        <ellipse class="zone" data-zone="pz" cx="210" cy="175" rx="150" ry="115" fill="#D97757" opacity=".35" stroke="#BC5E3F" stroke-width="2"/>
+        <ellipse class="zone" data-zone="cz" cx="210" cy="150" rx="85" ry="75" fill="#708F5A" opacity=".4" stroke="#4F6B3E" stroke-width="1.5"/>
+        <ellipse class="zone" data-zone="tz" cx="210" cy="170" rx="40" ry="50" fill="#D97757" opacity=".75" stroke="#BC5E3F" stroke-width="2"/>
+        <path class="zone" data-zone="afs" d="M 130 120 Q 210 90 290 120 L 290 100 Q 210 70 130 100 Z" fill="#87867F" opacity=".5" stroke="#3D3D3A" stroke-width="1.5"/>
+        <path d="M 210 85 L 210 290" stroke="#1F1E1D" stroke-width="3" stroke-dasharray="4 3" pointer-events="none"/>
+        <path d="M 180 125 L 210 165" stroke="#4F6B3E" stroke-width="2" pointer-events="none"/>
+        <text x="210" y="275" text-anchor="middle" font-size="11" fill="#1F1E1D" font-weight="600" pointer-events="none">Peripheral Zone ~70%</text>
+        <text x="285" y="150" font-size="10" fill="#1F1E1D" font-weight="600" pointer-events="none">Central Zone</text>
+        <text x="285" y="163" font-size="9" fill="#87867F" pointer-events="none">(CZ) ~25%</text>
+        <text x="210" y="175" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" pointer-events="none">Transition</text>
+        <text x="210" y="188" text-anchor="middle" font-size="10" fill="#fff" font-weight="700" pointer-events="none">Zone ~5%</text>
+        <text x="210" y="95" text-anchor="middle" font-size="9" fill="#3D3D3A" font-weight="600" pointer-events="none">AFMS</text>
+        <text x="95" y="40" font-size="9" fill="#1F1E1D" pointer-events="none">尿道 Urethra →</text>
+        <line x1="155" y1="45" x2="206" y2="88" stroke="#1F1E1D" stroke-width="1" pointer-events="none"/>
+      </svg>
+      <p style="color:var(--muted);font-size:.82rem;text-align:center;margin:8px 0 0">💡 點擊色塊了解該分區的臨床意義</p>
+    </div>
+    <div class="zone-info placeholder" id="zone-info">
+      <div class="zi-head">
+        <div class="zi-swatch" style="background:transparent;border-style:dashed"></div>
+        <div>
+          <div class="zi-title">請點選任一分區</div>
+          <div class="zi-sub">Click a zone to see details</div>
+        </div>
+      </div>
+      <div class="zi-body">點左側 SVG 任一彩色區域，此處將顯示該分區的占比、臨床意義、好發病變與記憶錨點。</div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>分區</th><th>占腺體比例</th><th>臨床關鍵</th></tr></thead>
+    <tbody>
+      <tr><td><span class="kw">Peripheral Zone (PZ)</span></td><td>~70%</td><td>攝護腺癌好發（~70% PCa 源於此）；DRE 可摸到</td></tr>
+      <tr><td><span class="kw">Central Zone (CZ)</span></td><td>~25%</td><td>射精管通過；相對少見 BPH 或 PCa</td></tr>
+      <tr class="highlight-row"><td><span class="kw">Transition Zone (TZ)</span></td><td>~5%（年輕時）</td><td><b>BPH 專屬發生部位</b>；壓迫尿道導致 BOO</td></tr>
+      <tr><td>Anterior Fibromuscular Stroma</td><td>—</td><td>無腺體，結構支撐</td></tr>
+    </tbody>
+  </table>
+
+  <figure class="fig">
+    <img src="images/zonal-anatomy.png" alt="Zonal Anatomy of the Prostate (Jerusha Ellis)" loading="lazy">
+    <figcaption><span class="ftag">FIGURE · ANATOMY</span>McNeal 四分區立體圖：Peripheral Zone、Central Zone、Transition Zone、Anterior Fibromuscular Stroma。尿道與射精管位置清楚標示。</figcaption>
+  </figure>
+
+  <div class="callout">
+    <strong>記憶錨點</strong>：BPH ⟶ TZ（中央壓迫尿道）；PCa ⟶ PZ（邊緣 DRE 可觸）。這是為什麼 DRE 對攝護腺癌篩檢有意義，但摸到「腫大」不代表是癌。
+  </div>
+</section>
+
+<!-- §5 Pathophysiology -->
+<section id="pathophysiology">
+  <h2><span class="num">05</span>病理生理 <span class="en">Pathophysiology</span></h2>
+  <p class="lede">BPH 的發生需要兩個必要條件：<span class="kw">老化</span>＋<span class="kw">功能性睪丸</span>。核心機轉分三層。</p>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- T → DHT → AR → growth -->
+      <rect x="20" y="80" width="110" height="60" rx="10" fill="#F5F0E8" stroke="#D97757" stroke-width="2"/>
+      <text x="75" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1F1E1D">Testosterone</text>
+      <text x="75" y="125" text-anchor="middle" font-size="10" fill="#87867F">睪固酮</text>
+
+      <!-- arrow w/ label -->
+      <path d="M 130 110 L 200 110" stroke="#D97757" stroke-width="2.5" marker-end="url(#arr2)"/>
+      <text x="165" y="100" text-anchor="middle" font-size="10" fill="#BC5E3F" font-weight="600">5α-reductase</text>
+      <text x="165" y="128" text-anchor="middle" font-size="9" fill="#87867F">(type 2, 間質細胞)</text>
+
+      <rect x="200" y="80" width="110" height="60" rx="10" fill="#D97757" stroke="#BC5E3F" stroke-width="2"/>
+      <text x="255" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">DHT</text>
+      <text x="255" y="125" text-anchor="middle" font-size="10" fill="#F5E6DB">二氫睪固酮</text>
+
+      <path d="M 310 110 L 375 110" stroke="#D97757" stroke-width="2.5" marker-end="url(#arr2)"/>
+      <text x="342" y="100" text-anchor="middle" font-size="10" fill="#BC5E3F" font-weight="600">AR 結合</text>
+
+      <rect x="375" y="80" width="115" height="60" rx="10" fill="#708F5A" stroke="#4F6B3E" stroke-width="2"/>
+      <text x="432" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">細胞增生</text>
+      <text x="432" y="125" text-anchor="middle" font-size="10" fill="#E8F0D9">Proliferation</text>
+
+      <!-- Block icon for 5ARI -->
+      <text x="165" y="160" text-anchor="middle" font-size="10" fill="#BF4D43" font-weight="700">↑ Finasteride / Dutasteride 抑制</text>
+
+      <!-- Second row: stromal-epithelial + inflammation -->
+      <rect x="20" y="180" width="560" height="30" rx="8" fill="#F7E9CC" stroke="#E6D6A8" stroke-width="1"/>
+      <text x="300" y="200" text-anchor="middle" font-size="11" fill="#8B6914" font-weight="600">並行：間質-上皮交互作用（FGF-7、IGF-1、TGF-β）＋ 雌激素比例上升 ＋ 慢性發炎 ＋ 氧化壓力</text>
+
+      <defs>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#D97757"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <details>
+    <summary>5.1 荷爾蒙機轉（DHT 核心角色）</summary>
+    <div class="content">
+      <ul class="clean">
+        <li><b>Testosterone</b> 在攝護腺間質細胞中由 <span class="kw">5α-reductase (type 2)</span> 轉化為 <span class="kw">DHT</span>；DHT 與 <b>androgen receptor 結合親和力約為 T 的 2–5 倍</b>、解離速率慢 → 持續活化基因表現</li>
+        <li>DHT ↔ androgen receptor 結合 → 刺激上皮與間質細胞增生</li>
+        <li>雖血清睪固酮隨年齡下降，組織內累積的 DHT 仍足以持續驅動</li>
+        <li>這就是 <span class="kw">Finasteride（type 2）</span>與 <span class="kw">Dutasteride（type 1+2）</span>的作用位點</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>5.2 間質-上皮交互作用（Stromal-Epithelial Interaction）</summary>
+    <div class="content">
+      <ul class="clean">
+        <li>間質細胞分泌 <b>FGF-7、IGF-1、TGF-β</b> 作用於鄰近上皮細胞，形成旁分泌（paracrine）增生迴路</li>
+        <li><b>TGF-β</b>：早期促進間質細胞增生；後期抑制上皮細胞凋亡 → 增生 / 凋亡失衡</li>
+        <li><b>「Reawakening 假說」</b>：老化使間質細胞重新獲得類似胚胎發育期誘導上皮增生的能力</li>
+        <li>老化後 <b>雌/雄激素比值（E2/T ratio）上升</b> → E2 可增強 <b>androgen receptor 表現</b>，間接放大 DHT 驅動效應</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>5.3 氧化壓力、發炎與代謝症候群</summary>
+    <div class="content">
+      <ul class="clean">
+        <li>慢性前列腺發炎、氧化壓力、pyroptosis、autophagy 失調均會促進 BPH 進展</li>
+        <li><b>代謝症候群</b>（肥胖、高血糖、高胰島素血症）已被確認為 BPH 獨立危險因子</li>
+        <li>T 細胞衍生的細胞因子會導致老年攝護腺上皮細胞發炎反應與基質增長</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="mini-quiz" data-mq="mq-path"></div>
+</section>
+
+<!-- §6 Natural history -->
+<section id="history">
+  <h2><span class="num">06</span>自然病程 <span class="en">Natural History</span></h2>
+  <p class="lede">BPH 是「進行性但緩慢」的疾病。<b>Olmsted County 研究</b>（2,115 名 40–79 歲男性，追蹤 12 年）提供最重要的長期數據。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">+0.18<span class="unit">/yr</span></div><div class="l">IPSS 年增幅（平均）</div></div>
+    <div class="stat"><div class="k">−2<span class="unit">%/yr</span></div><div class="l">Qmax 年下降率<br><span style="font-size:.78rem;color:var(--muted)">(約 0.2 mL/s/yr)</span></div></div>
+    <div class="stat"><div class="k">+1.9<span class="unit">%/yr</span></div><div class="l">攝護腺體積增長中位數</div></div>
+    <div class="stat"><div class="k">2.7<span class="unit">%</span></div><div class="l">4 年累積 AUR 風險</div></div>
+  </div>
+
+  <h3>疾病進展危險因子</h3>
+  <ul class="clean">
+    <li>年齡 ≥ 60 歲</li>
+    <li><span class="kw">PSA &gt; 1.4 ng/mL</span>（反映攝護腺體積）</li>
+    <li>攝護腺體積 &gt; 30–40 mL</li>
+    <li>IPSS ≥ 20（中重度症狀）</li>
+    <li>糖尿病、吸菸</li>
+    <li>Qmax &lt; 10–12 mL/s</li>
+  </ul>
+
+  <h3>🧮 互動：AUR 4 年風險預測器</h3>
+  <p style="color:var(--muted);font-size:.9rem">拖曳 4 個滑桿評估病患 4 年累積 AUR 風險。分層依 MTOPS／CombAT 試驗數據。臨床決策輔助，非取代指引。</p>
+  <div class="risk-calc">
+    <div class="risk-inputs">
+      <div class="ri-group">
+        <label>年齡 <span class="val" id="ri-age-val">60 歲</span></label>
+        <input type="range" id="ri-age" min="40" max="85" value="60">
+      </div>
+      <div class="ri-group">
+        <label>PSA <span class="val" id="ri-psa-val">1.0 ng/mL</span></label>
+        <input type="range" id="ri-psa" min="0" max="10" step="0.1" value="1.0">
+      </div>
+      <div class="ri-group">
+        <label>IPSS <span class="val" id="ri-ipss-val">10 分</span></label>
+        <input type="range" id="ri-ipss" min="0" max="35" value="10">
+      </div>
+      <div class="ri-group">
+        <label>攝護腺體積 <span class="val" id="ri-vol-val">30 mL</span></label>
+        <input type="range" id="ri-vol" min="20" max="120" value="30">
+      </div>
+    </div>
+    <div class="risk-output">
+      <div style="font-size:.88rem;color:var(--slate)">預估 4 年 AUR 累積風險</div>
+      <div class="risk-value" id="ri-pct">—</div>
+      <div id="ri-label" class="risk-label low">—</div>
+      <div class="risk-rec" id="ri-rec">請調整滑桿</div>
+    </div>
+  </div>
+</section>
+
+<!-- §7 Complications of Untreated BPH (moved from §13) -->
+<section id="complications-untreated">
+  <h2><span class="num">07</span>未治療 BPH 的併發症 <span class="en">Complications of Untreated BPH</span></h2>
+  <p class="lede">BPH 若長期未處理，可由單純症狀惡化進展成系統性傷害。<b>急性尿滯留</b>最常見、<b>腎衰竭</b>最嚴重。理解這些併發症是判斷「何時該積極介入」的關鍵。</p>
+
+  <table>
+    <thead><tr><th>併發症</th><th>機轉 / 處置</th></tr></thead>
+    <tbody>
+      <tr><td><b>急性尿滯留 AUR</b></td><td>突發無法排尿 + 下腹脹痛 → <span class="kw">立即導尿減壓</span>；試撤管（TWOC）成功率單純約 23–40%，<b>合併 α-blocker 48 小時</b>可升至 ~50%；失敗者多需手術</td></tr>
+      <tr><td>慢性尿滯留</td><td>PVR 長期 &gt; 300 mL；可能無症狀（「無痛性」）；膀胱過度擴張致逼尿肌纖維化</td></tr>
+      <tr><td><b>阻塞性腎病變 → 腎衰竭</b></td><td>高壓殘尿致 UVJ 功能性阻塞 → 水腎；術後腎功能可能部分恢復</td></tr>
+      <tr><td>反覆 UTI / urosepsis</td><td>殘尿為細菌溫床</td></tr>
+      <tr><td>膀胱結石</td><td>殘尿中尿酸鹽 / 磷酸鹽沉積</td></tr>
+      <tr><td>逼尿肌失代償</td><td>長期阻塞 → 膀胱肌肥厚（trabeculae）→ 後期收縮力下降 → 術後恢復不良</td></tr>
+    </tbody>
+  </table>
+
+  <h3>🧩 互動練習：症狀 → 併發症 配對</h3>
+  <p style="color:var(--muted);font-size:.9rem">從下拉選單選出最相符的併發症。全對後按「檢查」看正解。</p>
+  <div class="match-game">
+    <div class="match-score" id="match-score">進度 0 / 6 · 尚未檢查</div>
+    <div class="match-list" id="match-list"></div>
+    <button class="quiz-check" id="match-check" style="margin-top:12px">檢查答案</button>
+  </div>
+</section>
+
+<!-- §8 LUTS Symptoms -->
+<section id="symptoms">
+  <h2><span class="num">08</span>LUTS 症狀分類 <span class="en">Obstructive vs Irritative</span></h2>
+  <p class="lede">BPH 引發的下泌尿道症狀分為兩大類 — 能不能正確分類，是藥物選擇的基礎。</p>
+
+  <div class="two-col">
+    <div class="callout info">
+      <strong>🚧 阻塞性 / 排尿期 Voiding</strong><br>
+      出口阻塞直接引起
+      <ul class="clean" style="margin-top:6px">
+        <li>排尿起始困難 hesitancy</li>
+        <li>尿流細弱 weak stream</li>
+        <li>間斷性排尿 intermittency</li>
+        <li>排尿需用力 straining</li>
+        <li>餘尿感 incomplete emptying</li>
+        <li>排尿後滴尿 terminal dribbling</li>
+      </ul>
+    </div>
+    <div class="callout warn">
+      <strong>⚡ 刺激性 / 儲尿期 Storage</strong><br>
+      膀胱繼發改變（逼尿肌不穩定）
+      <ul class="clean" style="margin-top:6px">
+        <li>頻尿 frequency</li>
+        <li>夜尿 nocturia</li>
+        <li>尿急 urgency</li>
+        <li>急迫性尿失禁 urge incontinence</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <strong>臨床提醒</strong>：<b>刺激性症狀（尤其夜尿）對 QoL 影響通常大於阻塞性</b>。病患最常抱怨的反而是「半夜起來好幾次」。
+  </div>
+
+  <h3>🔍 容易混淆的術語釐清 <span style="font-size:.85rem;font-weight:500;color:var(--muted)">Confusing Terminology</span></h3>
+  <p style="color:var(--slate);font-size:.95rem">「頻尿」「夜尿」「多尿」「夜間多尿」「尿崩」— 這些中文字面相似，卻對應完全不同的病生理機轉。問診與寫病歷前必須分清楚，否則治療策略完全走偏。</p>
+
+  <h4>📐 二維分類矩陣：時段 × 性質</h4>
+  <table style="max-width:680px">
+    <thead>
+      <tr>
+        <th></th>
+        <th>白天 Daytime</th>
+        <th>夜間 Nighttime</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th style="background:var(--cream-warm)">算<b>次數</b> Frequency</th>
+        <td><span class="kw">頻尿</span><br>(frequency)</td>
+        <td><span class="kw">夜尿</span><br>(nocturia)</td>
+      </tr>
+      <tr>
+        <th style="background:var(--cream-warm)">算<b>尿量</b> Volume</th>
+        <td><span class="kw">多尿</span><br>(polyuria · 24-hr)</td>
+        <td><span class="kw">夜間多尿</span><br>(nocturnal polyuria)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:.88rem;margin-top:4px">「次數」與「尿量」是兩條獨立軸線，交叉後產生四個術語 — 它們可以單獨出現也可以並存。</p>
+
+  <h4>📋 完整定義對照表</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>中文</th>
+        <th>英文</th>
+        <th>核心定義</th>
+        <th>判斷切點</th>
+        <th>主要機轉／成因</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="kw">頻尿</span></td>
+        <td>Frequency</td>
+        <td>白天<b>排尿次數</b>過多</td>
+        <td>一般 &gt; 8 次/日</td>
+        <td>膀胱儲尿量下降（OAB、BPH 刺激性）、飲水過多</td>
+      </tr>
+      <tr>
+        <td><span class="kw">夜尿</span></td>
+        <td>Nocturia</td>
+        <td>夜間因需排尿而<b>中斷睡眠</b>（ICS：前後均有睡眠）</td>
+        <td>≥ 1 次（ICS 定義）<br>臨床擾人門檻 ≥ 2 次</td>
+        <td>多因混合：儲尿量 ↓、夜間多尿、睡眠障礙</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><span class="kw">夜間多尿</span></td>
+        <td>Nocturnal Polyuria</td>
+        <td>夜間<b>尿量</b>過多（尿次可能不多）</td>
+        <td>&lt; 65 歲：&gt; 20% 日總量<br>≥ 65 歲：&gt; 33% 日總量<br>TUA：&gt; 800 mL 或 &gt; 1/3 總量</td>
+        <td>ADH 日夜分泌失調、循環重分布（CHF、腎功能異常）、利尿劑服用時間不當、OSA</td>
+      </tr>
+      <tr>
+        <td><span class="kw">多尿</span></td>
+        <td>Polyuria</td>
+        <td>24 小時<b>總尿量</b>過多</td>
+        <td>&gt; 40 mL/kg/24h 或 &gt; 2.8 L/day</td>
+        <td>尿崩症（DI）、糖尿病（DM）、原發性多飲、利尿劑</td>
+      </tr>
+      <tr>
+        <td><span class="kw">尿崩症</span></td>
+        <td>Diabetes Insipidus (DI)</td>
+        <td>ADH 缺乏或腎不反應 → 大量稀薄尿</td>
+        <td>尿量 &gt; 3 L/day<br>尿比重 &lt; 1.005<br>尿滲透壓 &lt; 300 mOsm/kg</td>
+        <td><b>中樞型</b>：腦下垂體／下視丘病變<br><b>腎因性</b>：鋰鹽、高血鈣、遺傳</td>
+      </tr>
+      <tr>
+        <td><span class="kw">糖尿病多尿</span></td>
+        <td>DM Polyuria</td>
+        <td>高血糖致<b>滲透性利尿</b>（osmotic diuresis）</td>
+        <td>血糖 &gt; 180 mg/dL（腎閾值）<br>＋ 尿糖陽性</td>
+        <td>三多症狀：多尿、多飲、多食（polydipsia/polyphagia）</td>
+      </tr>
+      <tr>
+        <td><span class="kw">尿急</span></td>
+        <td>Urgency</td>
+        <td>突發強烈尿意、難以延遲（主觀感受）</td>
+        <td>IPSS Q4 評分</td>
+        <td>逼尿肌過度活動（OAB 核心）、膀胱壁過度敏感</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout tip">
+    <strong>🎯 臨床鑑別三個訣竅</strong>
+    <ol class="clean" style="margin-top:6px;padding-left:22px">
+      <li><b>「次數」vs「尿量」是兩個完全獨立的維度</b>。頻尿/夜尿算次數、多尿/夜間多尿算尿量；病患可能只有其中一個，也可能並存。</li>
+      <li><b>夜尿 ≠ 夜間多尿</b>。夜尿是「<b>結果症狀</b>」、夜間多尿是「<b>其中一個原因</b>」。夜間多尿會造成夜尿，但夜尿不一定源於夜間多尿（也可能是儲尿量下降、OAB、失眠）。這也是為什麼 EAU 演算法第二題先問「夜間多尿為主」— 它決定是否用 desmopressin。</li>
+      <li><b>排尿日誌（voiding diary）是唯一鑑別工具</b>。同步記錄每次時間＋尿量 → 可算出頻率、夜間尿量、24 小時總量。這就是 TUA 2024 強建議排尿日誌 ≥ 3 天的理由。</li>
+    </ol>
+  </div>
+
+  <details>
+    <summary>📌 延伸：多尿的病因鑑別流程（DI vs DM vs 原發性多飲）</summary>
+    <div class="content">
+      <ol class="clean">
+        <li><b>血糖 ↑ + 尿糖陽性</b> → <span class="kw">糖尿病（DM）</span>（最常見原因，先排除）</li>
+        <li><b>血糖正常 + 尿比重 &lt; 1.005</b>（稀薄尿）→ 懷疑 <span class="kw">尿崩症（DI）</span>或原發性多飲</li>
+        <li><b>水剝奪試驗（water deprivation test）+ Desmopressin 挑戰</b>：
+          <ul>
+            <li>水剝奪後仍無法濃縮，desmopressin 後尿滲透壓 ↑ ≥ 50% → <b>中樞型 DI</b></li>
+            <li>水剝奪後仍無法濃縮，desmopressin 後無反應 → <b>腎因性 DI</b></li>
+            <li>水剝奪後可正常濃縮 → <b>原發性多飲</b>（psychogenic polydipsia）</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>🎮 互動練習：症狀分類</h3>
+  <p style="color:var(--muted);font-size:.9rem">點選每個症狀屬於哪一類。即時回饋，試試能全對嗎？</p>
+  <div class="sym-game">
+    <div class="sym-score" id="sym-score">進度 0 / 8 · 正確率 — %</div>
+    <div class="sym-list" id="sym-list"></div>
+  </div>
+</section>
+
+<!-- §8 IPSS -->
+<section id="ipss">
+  <h2><span class="num">09</span>IPSS 計算器 <span class="en">International Prostate Symptom Score</span></h2>
+  <p class="lede">IPSS 是標準化的症狀量化工具（7 題症狀 + 1 題 QoL）。<b>IPSS 無法診斷 BOO</b>，但為治療決策核心依據。</p>
+
+  <div class="ipss-calc">
+    <h4 style="margin-top:0">過去一個月，您的狀況是⋯⋯</h4>
+    <div id="ipss-questions"></div>
+    <h4 style="margin-top:18px">目前症狀對您生活的影響（QoL）</h4>
+    <div class="ipss-row">
+      <span class="q">如果餘生的排尿狀況都像現在，您會覺得⋯⋯</span>
+      <select class="ipss-qol">
+        <option value="0">0 · 愉快</option>
+        <option value="1">1 · 喜悅</option>
+        <option value="2">2 · 大部份滿意</option>
+        <option value="3">3 · 苦樂參半</option>
+        <option value="4">4 · 大部份不滿意</option>
+        <option value="5">5 · 不快樂</option>
+        <option value="6">6 · 非常悲慘</option>
+      </select>
+    </div>
+
+    <div class="ipss-result">
+      <div class="ipss-score">症狀總分：<span class="total" id="ipss-total">0</span> / 35</div>
+      <div id="ipss-grade" class="ipss-grade mild">輕度 Mild</div>
+      <div style="margin-top:8px;font-size:.88rem;color:var(--muted)">QoL 分數：<span id="ipss-qol-val">0</span> / 6</div>
+      <div id="ipss-rec" style="margin-top:10px;font-size:.9rem;color:var(--slate)"></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>IPSS 總分</th><th>分級</th><th>一般建議</th></tr></thead>
+    <tbody>
+      <tr><td>0–7</td><td><span class="pill pill-strong">輕度 Mild</span></td><td>觀察追蹤、生活型態改善</td></tr>
+      <tr><td>8–19</td><td><span class="pill pill-weak">中度 Moderate</span></td><td>藥物治療為主</td></tr>
+      <tr><td>20–35</td><td><span class="pill pill-warn">重度 Severe</span></td><td>積極介入（藥物合併或手術評估）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- §9 Diagnosis -->
+<section id="diagnosis">
+  <h2><span class="num">10</span>診斷評估 <span class="en">Diagnostic Work-up</span></h2>
+  <p class="lede">分為 <b>必要（Mandatory）</b>／<b>建議（Recommended）</b>／<b>選擇性（Optional）</b>三個層次（依 TUA 2024 指引）。</p>
+
+  <h3>必要評估</h3>
+  <ul class="clean">
+    <li><b>病史詢問</b> — 症狀、持續時間、藥物史（抗膽鹼藥、擬交感神經藥會加重 LUTS）、性功能</li>
+    <li><b>IPSS + QoL 問卷</b>（§8 已示範）</li>
+    <li><b>排尿日誌</b> — 以儲尿或夜尿為主時必做，<span class="kw">至少 3 天</span></li>
+    <li><b>身體檢查</b>（含 <span class="kw">DRE</span>）— 健康攝護腺 15–25 mL ≈ 高爾夫球大小</li>
+    <li><b>尿液檢查</b> — 排除 UTI、血尿</li>
+    <li><b>PSA</b> — 當診斷攝護腺癌會改變治療決策；或需評估 BPH 惡化風險時</li>
+    <li><b>腎功能</b> — 有腎受損跡象、腎水腫、或考慮手術時</li>
+  </ul>
+
+  <figure class="fig">
+    <img src="images/dre-illustration.png" alt="Digital Rectal Examination illustration" loading="lazy">
+    <figcaption><span class="ftag">FIGURE · DRE</span>肛門指診（Digital Rectal Examination）操作示意：病患側臥或彎腰，食指經直腸觸診攝護腺後葉（屬 Peripheral Zone）。評估大小、對稱性、硬度與結節。DRE 是 BPH 與 PCa 初步鑑別的必要檢查。</figcaption>
+  </figure>
+
+  <h3>建議評估</h3>
+  <ul class="clean">
+    <li><b>PVR</b>（post-void residual）— 常規檢查；PVR 無絕對切點：<b>&gt; 150 mL</b> 為 antimuscarinic 禁忌（TUA 2024）；<b>&gt; 200 mL</b> 建議進一步評估；<b>持續 &gt; 300 mL</b> 為慢性尿滯留高風險（AUA/SUFU 2017 共識），與腎功能惡化相關</li>
+    <li><b>Qmax / 尿流速</b> — 需排尿量 &gt; 150 mL 才具參考；<span class="kw">Qmax &lt; 10 mL/s 提示 BOO 可能</span>；<b>任何侵入性治療前強烈建議</b></li>
+    <li><b>上泌尿道超音波</b>、<b>攝護腺影像（TRUS）</b></li>
+    <li><b>尿道膀胱鏡</b> — 當結果會改變治療方針</li>
+  </ul>
+
+  <h3>選擇性評估（尿動力學 UDS）</h3>
+  <div class="callout">
+    <strong>UDS 是確診 BOO 的唯一方法</strong>。使用 Pressure-Flow Study 搭配 Abrams-Griffiths 諾模圖：<br>
+    <code>BOOI = pdet,Qmax − 2 × Qmax</code>　　<b>BOOI &gt; 40</b> = 阻塞；<b>&lt; 20</b> = 未阻塞
+  </div>
+
+  <h4>TUA 建議 UDS 的 6 大情境（手術前）</h4>
+  <ol class="clean">
+    <li>特殊考量、需評估機轉</li>
+    <li>治療後無改善</li>
+    <li>Qmax &lt; 10 ml/s（以排尿為主症狀）</li>
+    <li>解尿量 ≤ 150 mL</li>
+    <li>PVR &gt; 300 mL</li>
+    <li>年齡 &gt; 80 歲 或 &lt; 50 歲</li>
+  </ol>
+
+  <h3>🔍 鑑別診斷</h3>
+  <table>
+    <thead><tr><th>疾病</th><th>關鍵鑑別點</th></tr></thead>
+    <tbody>
+      <tr><td>攝護腺癌 PCa</td><td>DRE 硬結/不對稱；PSA 異常；病理確診</td></tr>
+      <tr><td>神經性膀胱</td><td>神經學病史（SCI、MS、Parkinson）；UDS 特徵性表現</td></tr>
+      <tr><td>OAB 膀胱過動症</td><td>儲尿期症狀為主；Qmax 正常；UDS 見 detrusor overactivity</td></tr>
+      <tr><td>尿道狹窄</td><td>年輕男性；外傷/感染史；尿道攝影確診</td></tr>
+      <tr><td>膀胱癌</td><td>血尿；膀胱鏡/尿液細胞學</td></tr>
+      <tr><td>UTI</td><td>發燒、排尿灼熱；尿液分析/培養</td></tr>
+    </tbody>
+  </table>
+
+  <div class="mini-quiz" data-mq="mq-dx"></div>
+</section>
+
+<!-- §10 Drug treatment -->
+<section id="treatment">
+  <h2><span class="num">11</span>藥物治療 <span class="en">Medical Therapy</span></h2>
+  <p class="lede">五大類藥物 + 四種合併方案。<b>起手式是 α-blocker</b>；大腺體要加 5ARI；儲尿症狀加 antimuscarinic 或 β3；合併 ED 用 PDE5i。</p>
+
+  <figure class="fig">
+    <img src="images/luts-efferent-pathway.jpg" alt="Efferent pathways of the lower urinary tract" loading="lazy">
+    <figcaption><span class="ftag">FIGURE · NEUROANATOMY</span>下泌尿道的傳出神經路徑與神經傳導物質受體分布。<b>(a)</b> 脊髓段落：交感（T9–L2，HGN）、副交感（S2–S4，pelvic n.）、體神經（S2–S4，pudendal n.）。<b>(b)</b> 受體分布：逼尿肌 M3（+，收縮）、β3（−，鬆弛）；尿道 α1（+，收縮）；外括約肌尼古丁受體（+）。此圖解釋了為何 <b>α-blocker 鬆弛尿道</b>、<b>antimuscarinic 抑制 M3</b>、<b>β3-agonist 鬆弛逼尿肌</b>各自作用在不同位點。</figcaption>
+  </figure>
+
+  <table>
+    <thead><tr><th>藥物類別</th><th>代表藥</th><th>機轉</th><th>適用</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="kw">α1-blocker</span></td>
+        <td>Tamsulosin, Silodosin, Doxazosin, Alfuzosin</td>
+        <td>鬆弛攝護腺/膀胱頸平滑肌</td>
+        <td>中重度 LUTS 起手式；起效數天</td>
+        <td>姿態性低血壓；白內障手術前停藥（IFIS）</td>
+      </tr>
+      <tr>
+        <td><span class="kw">5α-RI</span></td>
+        <td>Finasteride, Dutasteride</td>
+        <td>抑制 DHT 生成，攝護腺縮小 ~25%</td>
+        <td>攝護腺 <b>&gt; 30–40 mL</b></td>
+        <td>起效 <b>3–6 個月</b>；PSA ↓ 50%；性功能副作用</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Antimuscarinic</span></td>
+        <td>Solifenacin, Tolterodine</td>
+        <td>抑制膀胱逼尿肌收縮</td>
+        <td>儲尿症狀為主</td>
+        <td><b>PVR &gt; 150 mL 禁用</b>；口乾、便秘</td>
+      </tr>
+      <tr>
+        <td><span class="kw">β3-agonist</span></td>
+        <td>Mirabegron</td>
+        <td>鬆弛逼尿肌，儲尿容量 ↑</td>
+        <td>OAB 症狀；不能耐受 antimuscarinic</td>
+        <td>血壓升高</td>
+      </tr>
+      <tr>
+        <td><span class="kw">PDE5i</span></td>
+        <td>Tadalafil 5 mg/day</td>
+        <td>鬆弛攝護腺/膀胱頸/尿道平滑肌</td>
+        <td>LUTS ± ED 皆可</td>
+        <td>與 α-blocker 併用需監測血壓</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>表：α₁-Adrenergic Receptor Blockers — 受體選擇性比較</h4>
+  <table>
+    <thead>
+      <tr><th>Drug</th><th>Dose</th><th>Receptor Selectivity</th></tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="3" style="background:var(--cream-warm);font-weight:700">Non-Selective</td></tr>
+      <tr><td><span class="kw">Prazosin</span></td><td>2–20 mg</td><td>α1A = α1B = α1D</td></tr>
+      <tr><td><span class="kw">Doxazosin</span></td><td>1–8 mg</td><td>α1A = α1B = α1D</td></tr>
+      <tr><td><span class="kw">Terazosin</span></td><td>1–20 mg</td><td>α1B = α1D &gt; α1A</td></tr>
+      <tr><td><span class="kw">Alfuzosin</span></td><td>10 mg</td><td>α1A = α1B = α1D</td></tr>
+      <tr><td colspan="3" style="background:var(--cream-warm);font-weight:700">Selective α1A</td></tr>
+      <tr class="highlight-row"><td><span class="kw">Tamsulosin</span></td><td>0.4–0.8 mg</td><td>α1A = α1D &gt; α1B</td></tr>
+      <tr class="highlight-row"><td><span class="kw">Silodosin</span></td><td>8 mg</td><td>α1A &gt; α1D ≫ α1B</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:.88rem;margin-top:4px"><b>臨床意義</b>：<b>非選擇性</b>對三個亞型都作用 → 血壓副作用（姿態性低血壓）明顯。<b>選擇性 α1A</b>主要作用於攝護腺 α1A → 血壓副作用較少，但射精異常相對常見（尤其 Silodosin，選擇性最高 → 逆行性射精率最高）。</p>
+
+  <h4>表：BPH 藥物分類 × 劑量 × 副作用（依 TUA 2024）</h4>
+  <table>
+    <thead>
+      <tr><th>分類</th><th>藥物</th><th>每日建議劑量</th><th>一般副作用（5–10%）</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3"><b>非選擇性 α1-阻斷劑</b></td>
+        <td><span class="kw">Doxazosin</span></td>
+        <td>每日一次，2–8 mg</td>
+        <td>頭暈、全身乏力、疲倦、頭痛</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Terazosin</span></td>
+        <td>每日一次，2–10 mg</td>
+        <td>頭暈、肌無力</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Alfuzosin</span></td>
+        <td>每日一次，10 mg</td>
+        <td>頭暈</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><b>選擇性 α1A-阻斷劑</b></td>
+        <td><span class="kw">Tamsulosin</span></td>
+        <td>每日一次，0.2–0.8 mg</td>
+        <td>射精異常、頭暈、頭痛、感染、鼻炎</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Silodosin</span></td>
+        <td>每日 2 次，4 mg</td>
+        <td>逆行性射精</td>
+      </tr>
+      <tr>
+        <td rowspan="2"><b>5α-還原酶抑制劑</b></td>
+        <td><span class="kw">Dutasteride</span></td>
+        <td>每日一次，0.5 mg</td>
+        <td>射精或勃起功能障礙</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Finasteride</span></td>
+        <td>每日一次，5 mg</td>
+        <td>性慾減退、射精或勃起功能障礙</td>
+      </tr>
+      <tr>
+        <td><b>PDE-5 抑制劑</b></td>
+        <td><span class="kw">Tadalafil</span></td>
+        <td>每日一次，5 mg</td>
+        <td>頭痛、消化不良、噁心、背痛、肌痛、呼吸道感染、鼻咽炎</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>合併療法</h3>
+  <table>
+    <thead><tr><th>組合</th><th>適應</th><th>實證</th><th>強度</th></tr></thead>
+    <tbody>
+      <tr><td><b>α-blocker + 5ARI</b></td><td>攝護腺 &gt; 30 mL + 中重度 LUTS</td><td><b>CombAT / MTOPS</b> — 同時降低 AUR 與手術風險</td><td><span class="pill pill-strong">強</span></td></tr>
+      <tr><td><b>α-blocker + Antimuscarinic</b></td><td>單藥對儲尿症狀不足</td><td>改善急迫症狀；注意 PVR &gt; 150 禁用</td><td><span class="pill pill-strong">強</span></td></tr>
+      <tr><td><b>α-blocker + β3-agonist</b></td><td>儲尿症狀優於單藥</td><td>SYMPHONY 等試驗</td><td><span class="pill pill-weak">弱</span></td></tr>
+      <tr><td><b>α-blocker + PDE5i</b></td><td>單藥療效不足、合併 ED</td><td>雙效合一</td><td><span class="pill pill-weak">弱</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="mini-quiz" data-mq="mq-drug"></div>
+
+  <h3>OAB 合併用藥詳表</h3>
+  <table>
+    <thead>
+      <tr><th>藥名</th><th>機轉</th><th>建議劑量</th><th>常見副作用</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="kw">Oxybutynin</span><br><span style="color:var(--muted);font-size:.85em">Ditropan、Oxbu E.R.</span></td>
+        <td>Antimuscarinic</td>
+        <td>IR: 2.5–5 mg, Bid–Tid<br>ER: 5–10 mg, Qd<br>(MAX: 30 mg/day)</td>
+        <td>口乾 (34.9–72.4%)、便秘 (8.7–15.1%)、頭暈頭痛 (5–16.6%)、視力模糊 (4.3–9.6%)</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Oxybutynin transdermal</span><br><span style="color:var(--muted);font-size:.85em">Oablok patch</span></td>
+        <td>Antimuscarinic</td>
+        <td>73.5 mg / Qd</td>
+        <td>口乾 (1.9–7.5%)、便秘 (1.3–3%)、頭暈頭痛 (1.5–2.8%)、皮膚紅疹搔癢 (3–17%)</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Propiverine</span><br><span style="color:var(--muted);font-size:.85em">Urotrol</span></td>
+        <td>Antimuscarinic + CCB</td>
+        <td>15 mg, Qd–Tid</td>
+        <td>口乾 (≥1%)、便秘 (1–5%)、視力模糊 (1–5%)</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Tolterodine</span><br><span style="color:var(--muted);font-size:.85em">Detrusitol、Detrusitol SR</span></td>
+        <td>Antimuscarinic</td>
+        <td>IR: 1–2 mg, Bid<br>SR: 2–4 mg, Qd</td>
+        <td>口乾 (23–35%)、便秘 (6–7%)、頭暈頭痛 (6–7%)</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Solifenacin</span><br><span style="color:var(--muted);font-size:.85em">Vesicare</span></td>
+        <td>Antimuscarinic (M3)</td>
+        <td>5–10 mg, Qd</td>
+        <td>口乾 (10.9–27.6%)、便秘 (5.4–13.4%)、視力模糊 (3.8–4.8%)</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Darifenacin</span><br><span style="color:var(--muted);font-size:.85em">Enablex</span></td>
+        <td>Antimuscarinic (M3)</td>
+        <td>7.5–15 mg, Qd</td>
+        <td>口乾 (18.7–35.3%)、便秘 (14.8–21.3%)、頭痛 (≥6.7%)</td>
+      </tr>
+      <tr>
+        <td><span class="kw">Fesoterodine</span><br><span style="color:var(--muted);font-size:.85em">Toviaz</span></td>
+        <td>Antimuscarinic (prodrug)</td>
+        <td>4–8 mg, Qd</td>
+        <td>口乾 (18.8–34.5%)、便秘 (4.2–6%)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><span class="kw">Mirabegron</span><br><span style="color:var(--muted);font-size:.85em">Betmiga</span></td>
+        <td>β3 adrenoceptor agonist</td>
+        <td>25–50 mg, Qd</td>
+        <td>高血壓 (7.5–11.3%)、鼻咽發炎 (3.5–3.9%)、頭痛 (1.6–4.1%)、泌尿道感染 (2.9–8.4%)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><span class="kw">Vibegron</span><br><span style="color:var(--muted);font-size:.85em">Gemtesa</span></td>
+        <td>β3 adrenoceptor agonist</td>
+        <td>75 mg, Qd</td>
+        <td>鼻咽發炎 (2.8%)、頭痛 (4%)、泌尿道感染 (6.6%)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:.82rem;margin-top:4px">
+    <b>縮寫</b>：IR = immediate release（速效型）；ER = extended release（緩釋型）；SR = sustained release（持續釋放型）。Qd = 每日一次；Bid = 每日兩次；Tid = 每日三次；Qid = 每日四次。<br>
+    <b>⚠️ 警告</b>：合併 BPH 使用 antimuscarinic 時，<span class="kw">PVR &gt; 150 mL 為禁忌</span>（TUA 2024 強建議）。PVR 安全時才考慮 Solifenacin / Tolterodine 等；無法使用或失敗時改 β3-agonist（Mirabegron、Vibegron）。
+  </p>
+
+  <h3>🧪 互動：LUTS 治療決策器（EAU 演算法）</h3>
+  <p style="color:var(--muted);font-size:.9rem">依 EAU Figure 3 逐題回答，即時顯示治療建議與代表藥物。</p>
+
+  <figure class="fig">
+    <img src="images/eau-luts-algorithm.jpg" alt="EAU Male LUTS Treatment Algorithm" loading="lazy">
+    <figcaption><span class="ftag">FIGURE · EAU ALGORITHM</span>EAU Figure 3：無手術適應症的男性 LUTS 治療演算法，依序分流：<b>有無困擾 → 夜間多尿 → 儲尿症狀 → 攝護腺 &gt; 40 mL → 是否長期治療</b>。下方互動決策器完全依此演算法設計。</figcaption>
+  </figure>
+
+  <div class="decision-tool">
+    <div class="decision-path" id="d-path"></div>
+    <div id="d-body"></div>
+  </div>
+</section>
+
+<!-- §11 Surgery -->
+<section id="surgery">
+  <h2><span class="num">12</span>手術治療 <span class="en">Surgical Management</span></h2>
+  <p class="lede">藥物失敗或出現絕對適應症時考慮手術。<b>攝護腺體積 × 中葉 × 射精保留需求</b>是三大選術依據。</p>
+
+  <h3>手術絕對適應症</h3>
+  <ul class="clean">
+    <li><b>反覆急性尿滯留（AUR）</b>，試撤除導尿管失敗</li>
+    <li>反覆泌尿道感染 UTI</li>
+    <li>反覆肉眼血尿（藥物治療無效）</li>
+    <li>膀胱結石形成</li>
+    <li>腎功能惡化（阻塞性腎病變）</li>
+    <li>大量殘尿（PVR &gt; 300 mL）且保守治療失敗</li>
+  </ul>
+
+  <div class="mini-quiz" data-mq="mq-surg"></div>
+
+  <h3>術式比較（四大主流）</h3>
+  <div class="tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="turp">TURP</button>
+      <button class="tab-btn" data-tab="thulep">ThuLEP</button>
+      <button class="tab-btn" data-tab="rezum">Rezūm</button>
+      <button class="tab-btn" data-tab="urolift">UroLift</button>
+    </div>
+
+    <div class="tab-panel active" id="p-turp">
+      <h4>TURP — 經尿道攝護腺切除術（Transurethral Resection）</h4>
+      <p>金標準。以電刀環形刀片切除增生組織，分為單極（蒸餾水灌洗，1–2% TUR syndrome 風險）與<span class="kw">雙極（生理食鹽水灌洗，無 TUR syndrome，已取代單極成為主流）</span>。</p>
+      <ul class="clean">
+        <li><b>適用體積</b>：30–80 mL</li>
+        <li><b>麻醉</b>：脊椎 / 全身；<b>住院 2–4 天</b>；導尿管 2–3 天</li>
+        <li><b>IPSS 改善</b>：−14 ~ −17 分；<b>Qmax +9–12 mL/s</b></li>
+        <li><b>逆行射精率</b>：60–90%</li>
+        <li><b>5 年再手術率</b>：5–15%</li>
+      </ul>
+      <div class="pros-cons">
+        <div class="pros"><h5>✓ 優點</h5><ul><li>長期療效黃金標準</li><li>雙極 TURP 已大幅降低 TUR syndrome</li><li>對中葉增生有效</li></ul></div>
+        <div class="cons"><h5>✗ 缺點/風險</h5><ul><li>高逆行射精率</li><li>尿道狹窄 4–7%</li><li>住院時間較長</li></ul></div>
+      </div>
+
+      <h5 style="margin:16px 0 8px;color:var(--coral-dark)">TUR Syndrome — Clinical Features by System</h5>
+      <table>
+        <thead>
+          <tr><th>System</th><th>Signs and Symptoms</th><th>Cause</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Neurologic</b></td>
+            <td>Nausea, restlessness, visual disturbances, confusion, somnolence, seizures, coma, death</td>
+            <td>Hyponatremia & hypoosmolality<br>Hyperglycinemia<br>Hyperammonemia</td>
+          </tr>
+          <tr>
+            <td><b>Cardiovascular</b></td>
+            <td>Hypertension, reflex bradycardia, pulmonary edema, CVS collapse, hypotension, ECG changes (wide QRS, elevated ST, vent arrhythmia)</td>
+            <td>Rapid fluid absorption<br>Third spacing<br>Hyponatremia</td>
+          </tr>
+          <tr>
+            <td><b>Respiratory</b></td>
+            <td>Tachypnea, oxygen desaturation, Cheyne-Stokes breathing</td>
+            <td>Pulmonary edema</td>
+          </tr>
+          <tr>
+            <td><b>Hematologic</b></td>
+            <td>Disseminated intravascular hemolysis</td>
+            <td>Hyponatremia & hypoosmolality</td>
+          </tr>
+          <tr>
+            <td><b>Renal</b></td>
+            <td>Renal failure</td>
+            <td>Hypotension, hemolysis, hyperoxaluria</td>
+          </tr>
+          <tr>
+            <td><b>Metabolic</b></td>
+            <td>Acidosis</td>
+            <td>Deamination of glycine</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:4px"><b>核心機轉</b>：低鈉血症（hyponatremia）+ 低滲透壓 + 快速體液吸收。<b>單極 TURP</b> 使用甘胺酸（glycine）灌洗液時風險最高（~1–2%），甘胺酸代謝生成氨（ammonia）與草酸（oxalate）造成多系統毒性。<b>雙極 TURP 用生理食鹽水</b>（NS）灌洗 → 幾乎可完全避免 TUR syndrome（TUA 2024 主流選擇）。</p>
+
+      <figure class="fig">
+        <img src="images/foley-traction.jpg" alt="Postoperative bleeding — Foley catheter traction" loading="lazy">
+        <figcaption><span class="ftag">FIGURE · POSTOP</span>術後出血處置：三叉 Foley catheter 氣球於膀胱內以 <b>30–50 mL</b> 生理食鹽水充氣後，向下牽引使氣球楔於<b>膀胱頸／攝護腺窩接合處</b>壓迫止血，短時間牽引（通常過夜）。Catheter 須妥善固定於大腿前側。</figcaption>
+      </figure>
+    </div>
+
+    <div class="tab-panel" id="p-thulep">
+      <h4>ThuLEP — 鉈雷射攝護腺剜除術（Thulium Laser Enucleation）</h4>
+      <p>波長 1940/2013 nm 雷射沿外科包膜層面將腺體整塊剜除，以 morcellator 粉碎取出。原理與 HoLEP 同。</p>
+      <ul class="clean">
+        <li><b>適用體積</b>：<span class="kw">無上限</span>，特別適合 &gt; 80 mL</li>
+        <li><b>麻醉</b>：脊椎 / 全身；住院 1–2 天</li>
+        <li><b>IPSS 改善</b>：&gt; 95%（28.7 → 1.3）；<b>Qmax: 2.7 → 23.1 mL/s</b> <span style="color:var(--muted);font-size:.82em">(2025 單篇前瞻研究 n=92；大型 meta-analysis 平均改善幅度約 70–80%)</span></li>
+        <li><b>攝護腺體積</b>縮小 &gt; 50%</li>
+        <li><b>學習曲線</b>陡峭；需 morcellator 設備</li>
+      </ul>
+      <div class="pros-cons">
+        <div class="pros"><h5>✓ 優點</h5><ul><li>大體積也能做（取代開放手術）</li><li>療效最持久</li><li>出血少</li></ul></div>
+        <div class="cons"><h5>✗ 缺點</h5><ul><li>學習曲線陡</li><li>術後 dysuria 較 TURP 常見（~65%）</li><li>逆行射精仍高</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="p-rezum">
+      <h4>Rezūm — 水蒸氣熱消融（Water Vapor Thermal Therapy）</h4>
+      <p>射頻能量將水轉成 104°C 水蒸氣，以 23G 針注入攝護腺，蒸氣冷凝釋熱→凝固性壞死→4–8 週被吸收、體積縮小。</p>
+      <ul class="clean">
+        <li><b>適用體積</b>：30–80 mL（&gt; 80 mL 亦有研究支持）；<span class="kw">有中葉可做</span></li>
+        <li><b>麻醉</b>：局部 + 口服鎮靜；<b>門診手術</b></li>
+        <li><b>術後導尿管</b>：<span class="kw">7–14 天（主要缺點）</span></li>
+        <li><b>IPSS 改善</b>：≥ 50%；<b>5 年再手術率 4–5%</b></li>
+        <li>性功能保留優於 TURP/ThuLEP</li>
+      </ul>
+      <div class="pros-cons">
+        <div class="pros"><h5>✓ 優點</h5><ul><li>門診、局麻可行</li><li>保留射精功能</li><li>5 年再手術率最低</li><li>有中葉可用（勝 UroLift）</li></ul></div>
+        <div class="cons"><h5>✗ 缺點</h5><ul><li>術後導尿管 7–14 天</li><li>術後 UTI ~31%</li><li>症狀改善幅度不如 TURP/ThuLEP</li></ul></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="p-urolift">
+      <h4>UroLift — 攝護腺尿道拉提（Prostatic Urethral Lift）</h4>
+      <p>純機械撐開：以鎳鈦合金（nitinol）錨定器穿越側葉以縫線拉開，<b>不破壞任何組織</b>，製造更大尿道腔。每次放 2–6 顆。</p>
+      <ul class="clean">
+        <li><b>適用體積</b>：30–80 mL；<span class="kw">無中葉者最理想</span>（有中葉屬相對禁忌，新世代技術如 <b>MedLift / Advanced Tissue Control</b> 已可處理特定中葉，但需經驗豐富術者謹慎評估）</li>
+        <li><b>麻醉</b>：局部；門診 30 分鐘內完成</li>
+        <li><b>術後導尿管</b>：無或極短</li>
+        <li><b>IPSS 改善</b>：~44–48%（低於其他三者）</li>
+        <li><b>射精功能 100% 保留</b> — 四術式中最佳</li>
+        <li><b>5 年再手術率 6–13%</b>（較 Rezūm 高）</li>
+      </ul>
+      <div class="pros-cons">
+        <div class="pros"><h5>✓ 優點</h5><ul><li>完全保留射精功能</li><li>恢復最快</li><li>局麻、門診、無需導尿管</li><li>不影響未來其他手術</li></ul></div>
+        <div class="cons"><h5>✗ 缺點</h5><ul><li>中葉增生屬<b>相對禁忌</b>（傳統 UroLift 不佳；新技術 MedLift 可處理特定中葉，需謹慎評估）</li><li>症狀改善幅度最小</li><li>再手術率相對高</li><li>植入物永久留存</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>依攝護腺體積選術（TUA 2024）</h3>
+  <table>
+    <thead><tr><th>體積</th><th>建議術式</th></tr></thead>
+    <tbody>
+      <tr><td>&lt; 30 mL</td><td><b>TUIP</b>（經尿道攝護腺切開），無中葉時</td></tr>
+      <tr><td>30–80 mL</td><td><b>TURP（雙極）</b>、雙極氣化、Rezūm、HoLEP/ThuLEP、UroLift（無中葉）</td></tr>
+      <tr><td>&gt; 80 mL</td><td><b>HoLEP / ThuLEP（首選）</b>、Robotic/Open simple prostatectomy</td></tr>
+      <tr><td>30–150 mL</td><td>Aquablation（水刀）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong>禁忌</strong>：TUA 2024 明確建議「<b>勿使用肉毒桿菌素注射攝護腺治療 LUTS</b>」（強建議）。
+  </div>
+</section>
+
+<!-- §13 Post-surgical complications (was §13) -->
+<section id="complications-postop">
+  <h2><span class="num">13</span>術後併發症 <span class="en">Post-Surgical Complications</span></h2>
+  <p class="lede">不同內視鏡術式的併發症按時序比較。未治療 BPH 的併發症已移至 §7。</p>
+
+  <h3>術後併發症（Endoscopic Procedures 比較）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>術式</th>
+        <th>Perioperative 術中</th>
+        <th>Early Postoperative 早期</th>
+        <th>Late Complications 晚期</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>M-TURP</b></td>
+        <td><b>TURP Syndrome</b><br>Bleeding</td>
+        <td><b>Bleeding</b>、UTIs<br>Dysuria<br>AUR, clot retention</td>
+        <td><b>Ejaculation (60%)</b><br>Stenosis/strictures<br>BPO recurrence (long term)</td>
+      </tr>
+      <tr>
+        <td><b>B-TURP</b></td>
+        <td>Bleeding (rare)<br>Technical issues (enucleation)</td>
+        <td><b>Bleeding</b>、UTIs<br>Dysuria<br>AUR, clot retention</td>
+        <td><b>Ejaculation (60%)</b><br>Stenosis/strictures<br>BPO recurrence (long term)</td>
+      </tr>
+      <tr>
+        <td><b>PVP</b><br><span style="color:var(--muted);font-size:.85em">雷射氣化</span></td>
+        <td>Capsular perforation<br>Bleeding (rare)</td>
+        <td><b>Secondary bleeding</b><br><b>Dysuria</b>、UTIs<br><b>AUR</b>, clot retention</td>
+        <td>Ejaculation (30%)<br>Stenosis/strictures<br>BPO recurrence (medium–long term)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><b>HoLEP / ThuLEP</b><br><span style="color:var(--muted);font-size:.85em">雷射剜除</span></td>
+        <td>Technical issues (learning curve)</td>
+        <td><b>Transient Incontinence</b><br>UTIs, AUR, dysuria</td>
+        <td><b>Ejaculation &gt; 80%</b><br>Stenosis/strictures<br>Incontinence (rare)</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="color:var(--muted);font-size:.88rem;margin-top:4px"><b>重點</b>：HoLEP 逆行射精率最高（&gt; 80%），因為整塊剜除膀胱頸組織最徹底。PVP 因只氣化不切除，射精副作用相對低（~30%）。<b>B-TURP 已取代 M-TURP</b> — 生理食鹽水灌洗消除了 TUR Syndrome 風險。</p>
+
+  <h3>逆行性射精（Retrograde Ejaculation）</h3>
+  <figure class="fig">
+    <img src="images/retrograde-ejaculation.png" alt="Retrograde ejaculation — before and after TURP" loading="lazy">
+    <figcaption><span class="ftag">FIGURE · RETROGRADE EJACULATION</span>左：正常攝護腺，射精時膀胱頸收縮、精液經尿道射出。右：TURP 術後膀胱頸結構改變，精液逆流進入膀胱。TURP/TULEP 發生率 60–90%，UroLift 則 0%（側葉拉提不破壞膀胱頸）。</figcaption>
+  </figure>
+</section>
+
+<!-- §14 Videos -->
+<section id="videos">
+  <h2><span class="num">14</span>教學影片 <span class="en">Surgical Video Library</span></h2>
+  <p class="lede">四支手術示範影片（來自臨床筆記 Notion 頁面）。概論影片已置於 §1 最上方。手術影片建議順序：TURP → TULEP → UroLift → Rezūm。</p>
+
+  <div class="video-grid">
+
+    <a class="video-item" href="https://youtu.be/F8g-NeNJ3sA?t=38" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="https://i.ytimg.com/vi/F8g-NeNJ3sA/maxresdefault.jpg" alt="TURP 手術影片封面" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/F8g-NeNJ3sA/hqdefault.jpg'">
+        <div class="play-overlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="duration-badge">@ 0:38</div>
+      </div>
+      <div class="video-meta">
+        <div class="vtag">SURGERY · TURP</div>
+        <div class="vt">TURP 經尿道攝護腺切除術</div>
+        <div class="vd">搭配 §11 TURP 分頁：雙極電刀、切除層面、外科包膜辨識、止血要領。</div>
+        <div class="vyt">▶ youtu.be/F8g-NeNJ3sA?t=38</div>
+      </div>
+    </a>
+
+    <a class="video-item" href="https://youtu.be/vmRyB0RYHjI?t=633" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="https://i.ytimg.com/vi/vmRyB0RYHjI/maxresdefault.jpg" alt="TULEP 鉈雷射剜除影片封面" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/vmRyB0RYHjI/hqdefault.jpg'">
+        <div class="play-overlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="duration-badge">@ 10:33</div>
+      </div>
+      <div class="video-meta">
+        <div class="vtag">SURGERY · TULEP</div>
+        <div class="vt">TULEP 鉈雷射攝護腺剜除術</div>
+        <div class="vd">搭配 §11 ThuLEP 分頁：1940/2013 nm 鉈雷射沿外科包膜層面整塊剜除腺體、morcellator 粉碎取出。無體積上限，特別適合 &gt; 80 mL 大體積攝護腺。</div>
+        <div class="vyt">▶ youtu.be/vmRyB0RYHjI?t=633</div>
+      </div>
+    </a>
+
+    <a class="video-item" href="https://youtu.be/e20Ak49YD6E?t=12" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="https://i.ytimg.com/vi/e20Ak49YD6E/maxresdefault.jpg" alt="UroLift 拉提術影片封面" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/e20Ak49YD6E/hqdefault.jpg'">
+        <div class="play-overlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="duration-badge">@ 0:12</div>
+      </div>
+      <div class="video-meta">
+        <div class="vtag">MIST · UROLIFT</div>
+        <div class="vt">UroLift 攝護腺尿道拉提</div>
+        <div class="vd">搭配 §11 UroLift 分頁：Nitinol anchor 穿越側葉、縫線拉提「撐開」尿道、不破壞組織。<b>100% 保留射精功能</b>；中葉增生須謹慎評估（新技術 MedLift 擴大適應範圍）。</div>
+        <div class="vyt">▶ youtu.be/e20Ak49YD6E?t=12</div>
+      </div>
+    </a>
+
+    <a class="video-item" href="https://youtu.be/bJsBjaV_3yk?t=5" target="_blank" rel="noopener">
+      <div class="video-thumb">
+        <img src="https://i.ytimg.com/vi/bJsBjaV_3yk/maxresdefault.jpg" alt="Rezum 水蒸氣療法影片封面" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/bJsBjaV_3yk/hqdefault.jpg'">
+        <div class="play-overlay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="duration-badge">@ 0:05</div>
+      </div>
+      <div class="video-meta">
+        <div class="vtag">MIST · REZŪM</div>
+        <div class="vt">Rezūm 水蒸氣熱消融</div>
+        <div class="vd">搭配 §11 Rezūm 分頁：射頻能量轉化為 104°C 水蒸氣、23G 針頭注射、每次 9 秒 / 0.5 mL 蒸氣。門診局麻可行、保留射精功能、5 年再手術率僅 4–5%。</div>
+        <div class="vyt">▶ youtu.be/bJsBjaV_3yk?t=5</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="callout info" style="margin-top:20px">
+    <strong>使用建議</strong>：點擊封面開啟新分頁至 YouTube 播放（部分影片因擁有者設定禁止直接 embed，改用官方縮圖 + 跳轉模式）。連結已含開始時間參數。若要看 Aquablation、PAE、iTind 等其他新術式影片，請參考 Notion 原始筆記的 <b>New Surgical Treatments</b> 章節。
+  </div>
+</section>
+
+<!-- §15 Quiz -->
+<section id="quiz">
+  <h2><span class="num">15</span>互動題庫 <span class="en">Self-Assessment</span></h2>
+  <p class="lede">15 題 BPH 相關考題：<b>10 題</b>來自近五年外科專科醫師考題（Q1–Q10），<b>5 題</b>來自近五年醫師國考泌尿科（Q11–Q15，右側藍色標籤標示年度題號）。選完按「檢查」即時看到正解與解析。</p>
+  <div id="quiz-container"></div>
+  <div id="quiz-summary" style="margin-top:20px;padding:18px;background:var(--cream-warm);border-radius:10px;display:none;text-align:center">
+    <div style="font-size:.88rem;color:var(--muted)">總成績</div>
+    <div style="font-size:2rem;font-weight:700;color:var(--coral-dark)" id="quiz-total">— / 10</div>
+  </div>
+</section>
+
+<!-- §16 Summary -->
+<section id="summary">
+  <h2><span class="num">16</span>速記 & 指引卡片 <span class="en">Guidelines + High-Yield Review</span></h2>
+  <p class="lede">30 張卡片整合 <b>TUA 2024 指引</b>（藍標）與 <b>高頻考點</b>（橘標）。切換「翻卡模式」可逐張記憶測試：先看題目，<b>點擊卡片</b>才顯示答案，強迫主動回想。</p>
+
+  <div class="flash-controls">
+    <button class="flash-tag-btn active" data-tag="all">全部 (30)</button>
+    <button class="flash-tag-btn" data-tag="tua">TUA 指引 (15)</button>
+    <button class="flash-tag-btn" data-tag="hy">高頻考點 (15)</button>
+    <button class="flash-tag-btn" id="toggle-mode" data-mode="cards" style="margin-left:auto">🎴 切到翻卡模式</button>
+  </div>
+
+  <!-- Mode A：靜態卡片檢視 -->
+  <div class="summary-cards" id="sum-cards" data-filter="all">
+    <!-- TUA 指引 15 張 -->
+    <div class="summary-card" data-tag="tua"><div class="h">DRE ＋ 尿液 ＋ 病史</div><div class="b">首次評估三項必做 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">排尿日誌 ≥ 3 天</div><div class="b">儲尿/夜尿為主者必做 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">PSA</div><div class="b">診斷會改變治療時測 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Qmax</div><div class="b">任何侵入性治療前 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">5ARI &gt; 30 mL</div><div class="b">作用起始 3–6 個月 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Antimuscarinic + PVR</div><div class="b">PVR &gt; 150 mL 勿使用 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">PDE5i 低劑量</div><div class="b">不論有無 ED 皆可 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">α + 5ARI</div><div class="b">&gt; 30 mL 風險等級 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">UroLift</div><div class="b">&lt; 80 mL 無中葉保射精 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Rezūm</div><div class="b">30–80 mL 強建議 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Aquablation</div><div class="b">30–150 mL 強建議 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">攝護腺肉毒桿菌</div><div class="b">勿使用 <span class="pill pill-warn">TUA 強（反對）</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Desmopressin 年齡 65 分水嶺</div><div class="b">&lt; 65 需多尿證據；&gt; 65 低劑量 <span class="pill pill-weak">TUA 弱</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Na 監測</div><div class="b">Desmopressin 第 7 天 / 1 月 / 3 月 <span class="pill pill-strong">TUA 強</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">5ARI 後 PSA 新基準</div><div class="b">以服藥 6 個月後 PSA 為新基線 <span class="pill pill-strong">TUA 強</span></div></div>
+
+    <!-- 高頻考點 15 張 -->
+    <div class="summary-card" data-tag="hy"><div class="h">BPH 起源</div><div class="b">Transition Zone（TZ）</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">PCa 起源</div><div class="b">Peripheral Zone（PZ）</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">必要條件</div><div class="b">老化 + 功能性睪丸</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">核心荷爾蒙</div><div class="b">DHT（T → 5α-reductase）</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">5ARI 對 PSA</div><div class="b">下降 ~50%，6 個月後當新基準</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">IPSS 分級</div><div class="b">0–7 輕／8–19 中／20–35 重</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">BOO 金標準</div><div class="b">Pressure-Flow Study（UDS）</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">AUR 處置</div><div class="b">立即導尿</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">TURP 最常見性副作用</div><div class="b">逆行性射精 60–90%</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">保留射精術式</div><div class="b">UroLift、Rezūm、Aquablation</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">大腺體黃金組合</div><div class="b">α-blocker + 5ARI（CombAT）</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">UDS 手術前門檻</div><div class="b">Qmax&lt;10、解尿≤150、PVR&gt;300、年齡&gt;80 或 &lt;50</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">Antimuscarinic 禁忌</div><div class="b">PVR &gt; 150 mL</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">UroLift 首選條件</div><div class="b">&lt; 80 mL 無中葉（有中葉為相對禁忌，MedLift 新技術例外）</div></div>
+    <div class="summary-card" data-tag="hy"><div class="h">TURP 解剖地標</div><div class="b">精阜 verumontanum = 切除遠端界線</div></div>
+  </div>
+
+  <!-- Mode B：翻卡模式 -->
+  <div id="flash-mode" style="display:none">
+    <div class="flashcard" id="flashcard"></div>
+    <div class="fc-progress" id="fc-progress">—</div>
+    <div class="flash-nav" style="margin:12px auto 0;justify-content:center">
+      <button id="fc-prev">← 上一張</button>
+      <button id="fc-shuffle">🔀 洗牌</button>
+      <button id="fc-next">下一張 →</button>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="disclaimer">本教學內容整合 2024 TUA Guideline、EAU、AUA Guideline 及近五年台灣外科專科醫師考題。內容僅供醫學教育使用，實際臨床決策請依現行指引與個案情況判斷。</div>
+  <div>三軍總醫院 泌尿科 Urology · Chiang Pei-Jhang · 2026-04-23</div>
+</footer>
+
+<script>
+/* ========== Progress bar ========== */
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=p+'%';
+});
+
+/* ========== TOC active state ========== */
+const secs=document.querySelectorAll('section');
+const tocLinks=document.querySelectorAll('.toc a');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      tocLinks.forEach(a=>a.classList.remove('active'));
+      const link=document.querySelector('.toc a[href="#'+e.target.id+'"]');
+      if(link)link.classList.add('active');
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* ========== IPSS Calculator ========== */
+const ipssQuestions=[
+  '膀胱不能完全排盡尿液的次數',
+  '排尿完兩小時內又頻頻想小便的次數',
+  '小便斷斷續續的次數',
+  '無法憋尿的次數（尿急）',
+  '排尿無力尿流甚弱的次數',
+  '必須用力逼尿才能排出的次數',
+  '夜尿次數（由上床至起床）'
+];
+const ipssLabels=[
+  ['沒有','五次少於一次','少於半數','大約有半數','半數以上','差不多經常'],
+  ['沒有','五次少於一次','少於半數','大約有半數','半數以上','差不多經常'],
+  ['沒有','五次少於一次','少於半數','大約有半數','半數以上','差不多經常'],
+  ['沒有','五次少於一次','少於半數','大約有半數','半數以上','差不多經常'],
+  ['沒有','五次少於一次','少於半數','大約有半數','半數以上','差不多經常'],
+  ['沒有','五次少於一次','少於半數','大約有半數','半數以上','差不多經常'],
+  ['沒有(0)','1 次','2 次','3 次','4 次','5 次以上']
+];
+const qDiv=document.getElementById('ipss-questions');
+ipssQuestions.forEach((q,i)=>{
+  const row=document.createElement('div');
+  row.className='ipss-row';
+  row.innerHTML=`<span class="q">${i+1}. ${q}</span>
+    <select class="ipss-q" data-i="${i}">
+      ${ipssLabels[i].map((l,v)=>`<option value="${v}">${v} · ${l}</option>`).join('')}
+    </select>`;
+  qDiv.appendChild(row);
+});
+function updIPSS(){
+  let t=0;
+  document.querySelectorAll('.ipss-q').forEach(s=>t+=parseInt(s.value));
+  document.getElementById('ipss-total').textContent=t;
+  const g=document.getElementById('ipss-grade');
+  const r=document.getElementById('ipss-rec');
+  if(t<=7){g.className='ipss-grade mild';g.textContent='輕度 Mild';r.textContent='建議：觀察追蹤 + 生活型態改善（限夜間液體、減咖啡因/酒精、膀胱訓練）。';}
+  else if(t<=19){g.className='ipss-grade mod';g.textContent='中度 Moderate';r.textContent='建議：藥物治療為主。α-blocker 起手式；攝護腺 >30 mL 合併 5ARI。';}
+  else{g.className='ipss-grade sev';g.textContent='重度 Severe';r.textContent='建議：積極介入。藥物合併療法或評估手術介入；需完整輔助檢查（PVR、Qmax、影像）。';}
+  document.getElementById('ipss-qol-val').textContent=document.querySelector('.ipss-qol').value;
+}
+document.getElementById('ipss-questions').addEventListener('change',updIPSS);
+document.querySelector('.ipss-qol').addEventListener('change',updIPSS);
+updIPSS();
+
+/* ========== Symptom Classifier ========== */
+const symptoms=[
+  {t:'半夜需起床小便 3 次',a:'storage'},
+  {t:'尿流細弱無力',a:'voiding'},
+  {t:'突然很急幾乎憋不住',a:'storage'},
+  {t:'排尿需等一下才尿得出來（hesitancy）',a:'voiding'},
+  {t:'白天每小時就想跑廁所',a:'storage'},
+  {t:'尿完還覺得沒尿乾淨',a:'voiding'},
+  {t:'尿一半中斷又繼續（intermittency）',a:'voiding'},
+  {t:'急到來不及跑廁所漏尿',a:'storage'}
+];
+let symState={done:0,ok:0};
+const symList=document.getElementById('sym-list');
+symptoms.forEach((s,i)=>{
+  const item=document.createElement('div');
+  item.className='sym-item';
+  item.innerHTML=`<span class="label">${i+1}. ${s.t}</span>
+    <div class="sym-btns">
+      <button class="sym-btn" data-pick="voiding" data-i="${i}">阻塞性 Voiding</button>
+      <button class="sym-btn" data-pick="storage" data-i="${i}">刺激性 Storage</button>
+    </div>`;
+  symList.appendChild(item);
+});
+symList.addEventListener('click',e=>{
+  if(!e.target.matches('.sym-btn'))return;
+  const i=parseInt(e.target.dataset.i);
+  const pick=e.target.dataset.pick;
+  const ans=symptoms[i].a;
+  const btns=e.target.parentElement.querySelectorAll('.sym-btn');
+  if(btns[0].classList.contains('picked-correct')||btns[0].classList.contains('picked-wrong')||
+     btns[1].classList.contains('picked-correct')||btns[1].classList.contains('picked-wrong'))return;
+  symState.done++;
+  if(pick===ans){e.target.classList.add('picked-correct');symState.ok++;}
+  else{e.target.classList.add('picked-wrong');
+    btns.forEach(b=>{if(b.dataset.pick===ans)b.classList.add('picked-correct');});
+  }
+  const rate=symState.done?Math.round(symState.ok/symState.done*100):0;
+  document.getElementById('sym-score').textContent=`進度 ${symState.done} / ${symptoms.length} · 正確率 ${rate}%`;
+});
+
+/* ========== Surgery Tabs ========== */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('p-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ========== EAU LUTS Decision Tree ========== */
+const decTree={
+  start:{
+    q:'病患是否有困擾的症狀？',
+    qen:'Bothersome symptoms?',
+    opts:[
+      {label:'否 No',ans:'無困擾',next:'r-watchful'},
+      {label:'是 Yes',ans:'有困擾',next:'q-nocturia'}
+    ]
+  },
+  'q-nocturia':{
+    q:'夜間多尿症（nocturnal polyuria）是否為主要症狀？',
+    qen:'Nocturnal polyuria predominant?',
+    opts:[
+      {label:'是 Yes',ans:'夜間多尿為主',next:'r-desmo'},
+      {label:'否 No',ans:'非夜間多尿',next:'q-storage'}
+    ]
+  },
+  'q-storage':{
+    q:'儲尿症狀（storage symptoms）是否為主要？',
+    qen:'Storage symptoms predominant?',
+    opts:[
+      {label:'是 Yes',ans:'儲尿為主',next:'r-storage'},
+      {label:'否 No',ans:'非儲尿',next:'q-size'}
+    ]
+  },
+  'q-size':{
+    q:'攝護腺體積是否 &gt; 40 mL？',
+    qen:'Prostate volume > 40 mL?',
+    opts:[
+      {label:'否 No',ans:'≤ 40 mL',next:'r-alpha'},
+      {label:'是 Yes',ans:'&gt; 40 mL',next:'q-longterm'}
+    ]
+  },
+  'q-longterm':{
+    q:'是否需要長期治療？',
+    qen:'Long-term treatment?',
+    opts:[
+      {label:'否 No',ans:'短期',next:'r-alpha'},
+      {label:'是 Yes',ans:'長期',next:'r-5ari'}
+    ]
+  }
+};
+const decResults={
+  'r-watchful':{
+    badge:'TERMINAL · WATCHFUL WAITING',
+    title:'Watchful Waiting 觀察追蹤',
+    body:'症狀不困擾、對生活品質影響小 → 單純觀察追蹤即可。',
+    drugs:'<b>處置</b>：衛教 + 生活型態建議（夜間限水、減咖啡因/酒精、規律運動、膀胱訓練）。定期回診追蹤症狀演變。'
+  },
+  'r-desmo':{
+    badge:'TERMINAL · VASOPRESSIN ANALOGUE',
+    title:'合成抗利尿激素 Desmopressin',
+    body:'夜間多尿症（睡眠時夜尿量 &gt; 800 mL 或 &gt; 日總尿量 1/3）→ 投予 desmopressin 減少夜間尿量。',
+    drugs:'<b>代表藥</b>：Desmopressin（Minirin）。<br><b>注意</b>：&lt; 65 歲需明確多尿證據；&gt; 65 歲用低劑量 + 治療後第 7 天、1 個月、3 個月監測血鈉（TUA 2024 強建議）。'
+  },
+  'r-storage':{
+    badge:'TERMINAL · STORAGE-TARGETED',
+    title:'Antimuscarinic 或 β3-Agonist',
+    body:'儲尿症狀（頻尿、尿急、急迫性失禁）為主 → 作用於膀胱的藥物。',
+    drugs:'<b>Antimuscarinic</b>：Solifenacin 5–10 mg、Tolterodine、Fesoterodine、Darifenacin。<br><b>β3-agonist</b>：Mirabegron 25–50 mg、Vibegron 75 mg。<br><b>⚠️ 警告</b>：PVR &gt; 150 mL 禁用 antimuscarinic（TUA 2024）。'
+  },
+  'r-alpha':{
+    badge:'TERMINAL · α1 / PDE5I',
+    title:'α1-Blocker 或 PDE5 抑制劑',
+    body:'攝護腺不大（≤ 40 mL）或不需要長期治療 → 作用於平滑肌的快效藥物。',
+    drugs:'<b>α1-blocker</b>：Tamsulosin 0.2–0.4 mg、Silodosin 4 mg bid、Alfuzosin 10 mg。<br><b>PDE5I</b>：Tadalafil 5 mg/day。起效數天內。<br><b>合併 ED 時</b>：PDE5I 為一石二鳥選擇（TUA 2024 強建議：不論有無 ED 皆可用低劑量 PDE5I）。'
+  },
+  'r-5ari':{
+    badge:'TERMINAL · LONG-TERM 5ARI ± α1/PDE5I',
+    title:'5α-Reductase Inhibitor ± α1-Blocker / PDE5I',
+    body:'攝護腺 &gt; 40 mL 且需長期治療 → 5ARI 縮小腺體 + α1-blocker 快速症狀改善（CombAT 黃金組合）。',
+    drugs:'<b>5ARI</b>：Finasteride 5 mg 或 Dutasteride 0.5 mg（需 <b>3–6 個月</b>起效）。<br><b>＋ α1-blocker</b>：Tamsulosin 0.4 mg 加速症狀改善。<br><b>PSA 注意</b>：5ARI 使 PSA 下降約 50%，以服藥 <b>6 個月後 PSA 作為新基準</b>（TUA 2024）。<br><b>若仍有殘餘儲尿症狀</b> → 加 antimuscarinic 或 β3-agonist。'
+  }
+};
+let decPath=[];
+function renderDec(stepId){
+  const body=document.getElementById('d-body');
+  if(!body)return;
+  if(decTree[stepId]){
+    const s=decTree[stepId];
+    body.innerHTML=`<div class="decision-card">
+      <div class="decision-q">${s.q}</div>
+      <div class="decision-qen">${s.qen}</div>
+      <div class="decision-opts">
+        ${s.opts.map(o=>`<button class="dec-btn" data-next="${o.next}" data-ans-text="${o.ans}">${o.label}</button>`).join('')}
+      </div>
+    </div>`;
+  }else if(decResults[stepId]){
+    const r=decResults[stepId];
+    body.innerHTML=`<div class="decision-result">
+      <span class="result-badge">${r.badge}</span>
+      <div class="result-title">${r.title}</div>
+      <div class="result-body">${r.body}</div>
+      <div class="result-drugs">${r.drugs}</div>
+      <button class="decision-reset" id="dec-reset">🔄 重新決策</button>
+    </div>`;
+  }
+  renderDecPath();
+}
+function renderDecPath(){
+  const ctr=document.getElementById('d-path');
+  if(!ctr)return;
+  if(decPath.length===0){
+    ctr.innerHTML='<span class="path-chip prompt">👇 開始回答問題</span>';
+    return;
+  }
+  ctr.innerHTML=decPath.map((p,i)=>
+    `<span class="path-chip">Q${i+1}: <span class="v">${p}</span></span>`+(i<decPath.length-1?'<span class="path-arrow">→</span>':'')
+  ).join('');
+}
+function initDec(){decPath=[];renderDec('start');}
+document.addEventListener('click',e=>{
+  if(e.target.matches('.dec-btn')){
+    decPath.push(e.target.dataset.ansText);
+    renderDec(e.target.dataset.next);
+  }else if(e.target.matches('#dec-reset')){
+    initDec();
+  }
+});
+initDec();
+
+/* ========== Quiz ========== */
+const quiz=[
+  {q:'夜尿（nocturia）的原因為？',type:'multi',
+   opts:['年紀的變化','心臟衰竭','失眠','攝護腺肥大','睡前過量攝取水分或酒精'],
+   ans:[0,1,2,3,4],
+   ex:'五個選項皆為常見原因。夜尿鑑別診斷框架：多尿（polyuria）、膀胱儲存量下降（OAB/BPH）、睡眠障礙、藥物（利尿劑）等。'},
+  {q:'下列哪項屬於 irritative（刺激性/儲尿期）症狀？',type:'single',
+   opts:['急尿 urgency','尿柱變細','解尿時需等待','解尿用力','無法完全排空'],
+   ans:[0],
+   ex:'Urgency 屬儲尿期症狀。其他四項均為阻塞性/排尿期症狀。'},
+  {q:'攝護腺肥大之病患，刺激性（irritative）排尿症狀有哪些？',type:'multi',
+   opts:['尿柱弱','頻尿 frequency','腹部用力排尿','不完全排空','夜尿 nocturia'],
+   ans:[1,4],
+   ex:'刺激性＝儲尿期：頻尿、夜尿、尿急、急迫性失禁。其餘為阻塞性。'},
+  {q:'關於攝護腺肥大，以下何者正確？',type:'multi',
+   opts:['主因為雄性素與細胞因子對細胞增長/凋亡調控失衡',
+         'T 細胞衍生之細胞因子可導致老年攝護腺上皮發炎與基質增長',
+         '阻塞造成逼尿肌功能異常、老年神經老化都會造成 LUTS',
+         '已有明確基因遺傳傾向證據',
+         '經尿道攝護腺切開（TUIP）無助改善尿流速因體積未減小'],
+   ans:[0,1,2],
+   ex:'A、B、C 為現行共識。D 錯：遺傳傾向證據尚不明確。E 錯：TUIP 可藉切開膀胱頸改善出口阻塞，不需減小體積亦可提升 Qmax。'},
+  {q:'下列何者治療 BPH 藥物抑制 5α-reductase 使攝護腺縮小？',type:'single',
+   opts:['Finasteride','Phenoxybenzamine','Prazosin','Terazosin','Tamsulosin'],
+   ans:[0],
+   ex:'Finasteride（type 2）、Dutasteride（type 1+2）為 5ARI。其餘皆為 α-blocker。'},
+  {q:'長期服用 Finasteride 治療 BPH，PSA 最多會下降？',type:'single',
+   opts:['5%','10%','35%','50%','75%'],
+   ans:[3],
+   ex:'5ARI 使 PSA 約下降 50%。臨床判讀時應將 PSA 值 × 2 當作原始值；若服藥後 PSA 未下降或反升，高度警覺攝護腺癌。'},
+  {q:'關於 BPH 合併 LUTS 的非手術治療，下列何者正確？',type:'multi',
+   opts:['肉眼血尿、反覆 UTI、PSA 上升、神經性疾病者不適合保守治療',
+         '生活及飲食調整可包括液體規劃、減咖啡因/酒精',
+         'α-blocker + 5ARI 雖降 AUR，但不降 BPH 手術風險',
+         'OAB 合併 BPH 且無明顯阻塞時可用 antimuscarinic 或 β3-agonist',
+         '攝護腺 < 40 mL 有 LUTS 可考慮 α-blocker + PDE5i'],
+   ans:[0,1,3,4],
+   ex:'C 錯：CombAT 試驗證實 α+5ARI 同時降 AUR 與手術風險，不僅降 AUR。其他皆正確。'},
+  {q:'下列何者不是手術治療 BPH 的適應症？',type:'single',
+   opts:['急性尿瀦留','反復性泌尿道感染','反復出血','頻尿夜尿','腎水腫'],
+   ans:[3],
+   ex:'頻尿夜尿為「相對」適應症，通常藥物治療即可。絕對手術適應症：AUR、反覆 UTI、反覆血尿、膀胱結石、腎功能缺損合併腎水腫、大量 PVR 保守治療失敗。'},
+  {q:'關於攝護腺手術，下列何者正確？',type:'multi',
+   opts:['手術適應症包括反覆 AUR、UTI、肉眼血尿、膀胱結石、雙側腎水腫伴腎功能下降',
+         '組織穿孔併發症常見受傷處為攝護腺外膜、膀胱攝護腺交界、膀胱；液體外滲通常為 intraperitoneal',
+         '單極 TURP syndrome 好發於攝護腺 > 45 g 及手術 > 90 分鐘者',
+         '手術最常見出血位置為 Apex 及 posterior-lateral（攝護腺血液支配進入點）',
+         'TURP 檢體若為惡性，臨床可能考慮再切片（個案考量，非指引常規建議）'],
+   ans:[0,2,3,4],
+   ex:'A ✅ 手術絕對適應症。<br>B ❌ 液體外滲通常為 <b>extraperitoneal</b>（腹膜後型），非 intraperitoneal。<br>C ✅ 單極 TURP syndrome 的兩大危險因子。<br>D ✅ Apex 與後外側為攝護腺主要血管進入處。<br>E ⚠️ <b>注意臨床實況</b>：<b>指引並未「常規建議」</b>所有 TURP 惡性檢體再切片。臨床上僅在下列<b>個案情境</b>考慮：<br>(1) TURP 僅見極少量癌灶（incidental microfoci）且 PSA 與 MRI 不吻合，想排除較大 volume / 更高分級病灶；<br>(2) 欲評估是否適合 <b>active surveillance</b>，但 TURP 樣本資訊不足時。<br>原始國考題答案將此列為正確，但嚴格臨床不是 guideline-level 的「所有 T1b 或高 Gleason 都要再切」。'},
+  {q:'73 歲男性，頻尿夜尿，IPSS 18，Qmax 12 mL/s（尿量 250 cc），PSA 2.1，Cr 2.0，3 個月內 2 次 UTI，其他健康狀況良好。最佳治療？',type:'single',
+   opts:['密切觀察','藥物治療','TURP','膀胱鏡檢查','IVU'],
+   ans:[2],
+   ex:'此病患已出現手術絕對適應症（反覆 UTI ≥ 2 次 / 3 個月）＋合併腎功能受損（Cr 2.0），符合手術介入條件。IPSS 18 屬中度，但併發症已存在。'},
+
+  /* === 醫師國考 BPH 題目（民國 110–113 年） === */
+  {q:'下列有關良性前列腺增生（BPH）的藥物治療，何者最不恰當？',
+   src:'醫師國考 110-67',type:'single',
+   opts:['IPSS 輕微（0–7 分）者，通常建議觀察即可，不須給藥',
+         'α1-腎上腺素受體阻斷劑可有效改善 BPH 病人主觀和客觀的下泌尿道症狀',
+         '選擇性 α1-腎上腺素受體阻斷劑主要作用在 α1d 受體',
+         'α1-blocker 可能副作用包括姿態性低血壓、頭暈、疲倦、逆行性射精、鼻炎和頭痛'],
+   ans:[2],
+   ex:'C 錯誤：選擇性 α1-blocker（如 Tamsulosin、Silodosin）主要作用於 <b>α1A 受體</b>（攝護腺上最多表現），而非 α1d。α1A 選擇性高 → 血壓副作用較少，但射精異常（特別是逆行性射精）相對較常見。A/B/D 皆正確。'},
+
+  {q:'下列何者不是良性前列腺增生（BPH）的手術絕對適應症？',
+   src:'醫師國考 112-67',type:'single',
+   opts:['因 BPH 導致反覆性肉眼可見血尿',
+         '前列腺體積超過 50 mL，且 IPSS 超過 20 分',
+         '因 BPH 導致反覆性尿路感染',
+         '因 BPH 導致腎功能缺損'],
+   ans:[1],
+   ex:'B 為<b>相對</b>適應症：症狀嚴重 + 大攝護腺通常先嘗試合併藥物（α+5ARI，CombAT）。絕對適應症為反覆 AUR、反覆 UTI（C）、反覆肉眼血尿（A）、膀胱結石、腎功能缺損（D）、大量 PVR 保守治療失敗。'},
+
+  {q:'下列有關經尿道前列腺切除手術（TURP）的敘述，何者正確？',
+   src:'醫師國考 112-68',type:'single',
+   opts:['針對尿流速的改善，TURP 比其他微創療法效果更好且更持久',
+         'TURP 與其他微創療法的住院時間長短相當',
+         '目前設備及手術技巧進步，TURP 後不會造成尿失禁',
+         'TUR syndrome 的症狀包括噁心、嘔吐、神智不清及心跳加速'],
+   ans:[0],
+   ex:'A ✅ TURP 仍是 BPH 手術黃金標準，IPSS/Qmax 改善幅度與持久性優於 MIST。<br>B ❌ TURP 住院 2–4 天 vs Rezūm/UroLift 為門診手術。<br>C ❌ TURP 仍可能造成暫時性尿失禁（尤其 HoLEP 更常見，~5–10%）。<br>D ❌ TUR syndrome（低鈉血症）典型為<b>高血壓＋反射性心跳變慢（bradycardia）</b>，非心跳加速。'},
+
+  {q:'用攝護腺特定抗原（PSA）檢驗輔助攝護腺癌診斷，下列何者較不會影響其數值？',
+   src:'醫師國考 113-66',type:'single',
+   opts:['導尿管置放',
+         '泌尿道感染',
+         '長期使用 5α-reductase inhibitor（5-ARI）',
+         '前晚食用高脂肪類食物'],
+   ans:[3],
+   ex:'D ✅ 飲食不直接影響 PSA。其餘皆會：<br>A 導尿管置放或器械操作會暫時升高 PSA。<br>B UTI／攝護腺炎會顯著升高 PSA。<br>C <b>5-ARI 使 PSA 下降約 50%</b>（TUA 2024 強建議：以服藥 6 個月後 PSA 為新基準，日後再升高須進一步檢查）。'},
+
+  {q:'經尿道前列腺切除手術時，由尿道口起依序會看到哪些組織？',
+   src:'醫師國考 113-68',type:'single',
+   opts:['尿道外括約肌 → 精阜 → 肥大的前列腺組織 → 膀胱頸',
+         '精阜 → 肥大的前列腺組織 → 尿道外括約肌 → 尿道內括約肌',
+         '陰莖段尿道 → 肥大的前列腺組織 → 尿道外括約肌 → 尿道內括約肌',
+         '陰莖段尿道 → 尿道外括約肌 → 膀胱頸 → 肥大的前列腺組織'],
+   ans:[0],
+   ex:'A ✅ 由 urethral meatus 往膀胱方向的解剖順序：陰莖部尿道 → <b>尿道外括約肌（membranous urethra）→ 精阜（verumontanum，重要地標）→ 肥大的攝護腺組織（TZ）→ 膀胱頸</b>。<b>精阜是 TURP 時切除範圍的遠端界線</b> — 不可越過，否則會傷及外括約肌造成永久失禁。'}
+];
+const qc=document.getElementById('quiz-container');
+quiz.forEach((item,idx)=>{
+  const type=item.type==='multi'?'checkbox':'radio';
+  const div=document.createElement('div');
+  div.className='quiz-item';
+  div.innerHTML=`
+    <div class="qn">Q${(idx+1).toString().padStart(2,'0')} <span class="qtype">${item.type==='multi'?'複選':'單選'}</span>${item.src?`<span class="qsrc">${item.src}</span>`:''}</div>
+    <div class="qt">${item.q}</div>
+    <div class="quiz-opts">
+      ${item.opts.map((o,i)=>`<label><input type="${type}" name="q${idx}" value="${i}"> ${String.fromCharCode(65+i)}. ${o}</label>`).join('')}
+    </div>
+    <button class="quiz-check" data-idx="${idx}">檢查答案</button>
+    <div class="quiz-explain" id="ex-${idx}"></div>
+  `;
+  qc.appendChild(div);
+});
+let quizScore=new Array(quiz.length).fill(null);
+qc.addEventListener('click',e=>{
+  if(!e.target.matches('.quiz-check'))return;
+  const idx=parseInt(e.target.dataset.idx);
+  const item=quiz[idx];
+  const inputs=document.querySelectorAll(`input[name="q${idx}"]`);
+  const chosen=Array.from(inputs).filter(i=>i.checked).map(i=>parseInt(i.value)).sort();
+  const correct=[...item.ans].sort();
+  const isOk=JSON.stringify(chosen)===JSON.stringify(correct);
+  quizScore[idx]=isOk?1:0;
+
+  // color labels
+  inputs.forEach((inp,i)=>{
+    const lbl=inp.parentElement;
+    lbl.classList.remove('correct','wrong');
+    if(correct.includes(i))lbl.classList.add('correct');
+    if(chosen.includes(i) && !correct.includes(i))lbl.classList.add('wrong');
+  });
+
+  const ex=document.getElementById('ex-'+idx);
+  ex.classList.add('show');
+  ex.innerHTML=`<div class="verdict ${isOk?'ok':'no'}">${isOk?'✓ 答對了':'✗ 答錯'}</div>
+    <div><b>正解：</b>${correct.map(i=>String.fromCharCode(65+i)).join('、')}</div>
+    <div style="margin-top:6px"><b>解析：</b>${item.ex}</div>`;
+
+  // update total
+  const done=quizScore.filter(x=>x!==null).length;
+  const got=quizScore.filter(x=>x===1).length;
+  document.getElementById('quiz-summary').style.display='block';
+  document.getElementById('quiz-total').textContent=`${got} / ${quiz.length}（已作答 ${done}）`;
+});
+
+/* ========== McNeal 互動分區 ========== */
+const zoneData={
+  pz:{title:'Peripheral Zone（PZ）周邊區',sub:'~70% 腺體體積',color:'#D97757',body:'<b>攝護腺癌（~70% PCa）好發</b>。DRE 可直接觸診 — 這就是為什麼 DRE 對 PCa 篩檢有臨床意義。若摸到硬結、不對稱，須懷疑 PCa。'},
+  cz:{title:'Central Zone（CZ）中央區',sub:'~25% 腺體體積',color:'#708F5A',body:'<b>射精管通過</b>此區注入尿道。BPH 與 PCa 都<b>相對少見</b>於此區（~5% PCa 源於 CZ）。'},
+  tz:{title:'Transition Zone（TZ）移行區',sub:'~5% 腺體體積（年輕時）',color:'#D97757',body:'<b>BPH 專屬發生部位</b>！增生結節幾乎全部起源於此 → 壓迫尿道導致 BOO。TZ 體積會因 BPH 增生大幅擴大，50 歲後可能占攝護腺大半。TURP / TULEP 主要切除此區。'},
+  afs:{title:'Anterior Fibromuscular Stroma（AFS）前纖維肌肉基質',sub:'無腺體',color:'#87867F',body:'位於攝護腺前方的纖維肌肉層，<b>無腺體組織</b>，純粹提供結構支撐。不發生 BPH 也不發生 PCa。'}
+};
+document.querySelectorAll('.mcneal-svg-wrap .zone').forEach(z=>{
+  z.addEventListener('click',()=>{
+    document.querySelectorAll('.mcneal-svg-wrap .zone').forEach(e=>e.classList.remove('active'));
+    z.classList.add('active');
+    const k=z.dataset.zone;const d=zoneData[k];
+    const el=document.getElementById('zone-info');
+    el.classList.remove('placeholder');
+    el.innerHTML=`<div class="zi-head">
+      <div class="zi-swatch" style="background:${d.color}"></div>
+      <div>
+        <div class="zi-title">${d.title}</div>
+        <div class="zi-sub">${d.sub}</div>
+      </div>
+    </div>
+    <div class="zi-body">${d.body}</div>`;
+  });
+});
+
+/* ========== AUR 4 年風險預測器 ========== */
+function aurPoints(age,psa,ipss,vol){
+  let p=0;
+  if(age>=70)p+=2;else if(age>=60)p+=1;
+  if(psa>1.4)p+=2;else if(psa>=0.5)p+=1;
+  if(ipss>=20)p+=3;else if(ipss>=8)p+=1;
+  if(vol>=40)p+=2;else if(vol>=30)p+=1;
+  return p;
+}
+function updateAUR(){
+  const age=parseInt(document.getElementById('ri-age').value);
+  const psa=parseFloat(document.getElementById('ri-psa').value);
+  const ipss=parseInt(document.getElementById('ri-ipss').value);
+  const vol=parseInt(document.getElementById('ri-vol').value);
+  document.getElementById('ri-age-val').textContent=age+' 歲';
+  document.getElementById('ri-psa-val').textContent=psa.toFixed(1)+' ng/mL';
+  document.getElementById('ri-ipss-val').textContent=ipss+' 分';
+  document.getElementById('ri-vol-val').textContent=vol+' mL';
+  const pts=aurPoints(age,psa,ipss,vol);
+  // Map points (0–9) to % estimate (MTOPS 4-yr AUR ~ 2–13% placebo)
+  let pct,tier,rec;
+  if(pts<=2){pct='1–3%';tier='low';rec='低風險。單純觀察追蹤、生活型態建議即可（EAU：無明顯困擾建議 watchful waiting）。'}
+  else if(pts<=5){pct='4–7%';tier='mid';rec='中風險。建議 α-blocker 起手藥物。若攝護腺 &gt; 30 mL 考慮合併 5ARI（CombAT 可同時降 AUR 與手術風險）。'}
+  else if(pts<=7){pct='8–12%';tier='mid';rec='中高風險。建議 α-blocker + 5ARI 合併治療；定期追蹤 Qmax 與 PVR。'}
+  else{pct='&gt; 12%';tier='high';rec='高風險。合併治療 + 警覺併發症；若已出現絕對適應症（反覆 AUR/UTI/血尿/腎功能受損）應考慮手術介入。'}
+  const vEl=document.getElementById('ri-pct');
+  const lEl=document.getElementById('ri-label');
+  vEl.innerHTML=pct;
+  vEl.className='risk-value '+tier;
+  lEl.className='risk-label '+tier;
+  lEl.textContent={low:'低風險 Low',mid:'中風險 Moderate',high:'高風險 High'}[tier];
+  document.getElementById('ri-rec').innerHTML=rec+' <span style="color:var(--muted);font-size:.82em">(風險分 '+pts+'/9)</span>';
+}
+['ri-age','ri-psa','ri-ipss','ri-vol'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.addEventListener('input',updateAUR);
+});
+updateAUR();
+
+/* ========== 併發症配對 mini-quiz ========== */
+const matchData=[
+  {t:'60 歲男性，突發性無法排尿 + 下腹劇烈脹痛',a:'acute'},
+  {t:'70 歲男性，無症狀但 bladder scan PVR = 620 mL',a:'chronic'},
+  {t:'75 歲男性，Cr 由 1.1 升至 2.4，超音波見雙側水腎',a:'ckd'},
+  {t:'68 歲男性，3 個月內反覆發燒寒顫 + 膿尿',a:'uti'},
+  {t:'55 歲男性，尿路超音波見膀胱內 1.2 cm 結石影',a:'stone'},
+  {t:'85 歲男性 TURP 術後 Qmax 未顯著改善、仍有大量殘尿',a:'decomp'}
+];
+const matchChoices={
+  acute:'急性尿滯留（AUR）',
+  chronic:'慢性尿滯留',
+  ckd:'阻塞性腎病變 / 腎衰竭',
+  uti:'反覆 UTI / urosepsis',
+  stone:'膀胱結石',
+  decomp:'逼尿肌失代償'
+};
+function renderMatch(){
+  const list=document.getElementById('match-list');
+  if(!list)return;
+  list.innerHTML=matchData.map((m,i)=>`<div class="match-item" data-idx="${i}">
+    <div class="mt-text">${i+1}. ${m.t}</div>
+    <select data-idx="${i}">
+      <option value="">— 請選擇 —</option>
+      ${Object.entries(matchChoices).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}
+    </select>
+  </div>`).join('');
+}
+renderMatch();
+const mcBtn=document.getElementById('match-check');
+if(mcBtn)mcBtn.addEventListener('click',()=>{
+  let ok=0;
+  document.querySelectorAll('.match-item').forEach((item,i)=>{
+    item.classList.remove('correct','wrong');
+    const sel=item.querySelector('select');
+    const picked=sel.value;
+    if(picked===matchData[i].a){item.classList.add('correct');ok++;}
+    else if(picked){item.classList.add('wrong');}
+  });
+  document.getElementById('match-score').textContent=`已檢查 · 答對 ${ok} / ${matchData.length}`;
+});
+
+/* ========== Flashcard 翻卡模式 + 標籤篩選 ========== */
+let fcState={tag:'all',mode:'cards',idx:0,flipped:false,order:[]};
+function getFilteredCards(){
+  const cards=Array.from(document.querySelectorAll('#sum-cards .summary-card'));
+  return cards.filter(c=>fcState.tag==='all'||c.dataset.tag===fcState.tag).map(c=>({
+    tag:c.dataset.tag,
+    h:c.querySelector('.h').textContent,
+    b:c.querySelector('.b').textContent
+  }));
+}
+function applyFilter(){
+  const container=document.getElementById('sum-cards');
+  if(container)container.setAttribute('data-filter',fcState.tag);
+  document.querySelectorAll('#sum-cards .summary-card').forEach(c=>{
+    c.style.display=(fcState.tag==='all'||c.dataset.tag===fcState.tag)?'':'none';
+  });
+}
+function renderFlash(){
+  const cards=fcState.order.length?fcState.order:getFilteredCards();
+  fcState.order=cards;
+  if(!cards.length)return;
+  if(fcState.idx>=cards.length)fcState.idx=0;
+  if(fcState.idx<0)fcState.idx=cards.length-1;
+  const c=cards[fcState.idx];
+  const fc=document.getElementById('flashcard');
+  if(!fc)return;
+  const tagLabel=c.tag==='tua'?'TUA 指引':'高頻考點';
+  if(fcState.flipped){
+    fc.innerHTML=`<span class="fc-badge ${c.tag}">${tagLabel} · 答案</span>
+      <div class="fc-back">${c.b}</div>
+      <div class="fc-hint">再點一次回到題目</div>`;
+  }else{
+    fc.innerHTML=`<span class="fc-badge ${c.tag}">${tagLabel} · 題目</span>
+      <div class="fc-front">${c.h}</div>
+      <div class="fc-hint">👆 點卡片翻轉看答案</div>`;
+  }
+  document.getElementById('fc-progress').textContent=`${fcState.idx+1} / ${cards.length}`;
+}
+const fcEl=document.getElementById('flashcard');
+if(fcEl)fcEl.addEventListener('click',()=>{fcState.flipped=!fcState.flipped;renderFlash();});
+const fcNext=document.getElementById('fc-next');
+if(fcNext)fcNext.addEventListener('click',()=>{fcState.idx++;fcState.flipped=false;renderFlash();});
+const fcPrev=document.getElementById('fc-prev');
+if(fcPrev)fcPrev.addEventListener('click',()=>{fcState.idx--;fcState.flipped=false;renderFlash();});
+const fcShuf=document.getElementById('fc-shuffle');
+if(fcShuf)fcShuf.addEventListener('click',()=>{
+  fcState.order=getFilteredCards().sort(()=>Math.random()-0.5);
+  fcState.idx=0;fcState.flipped=false;renderFlash();
+});
+document.querySelectorAll('.flash-tag-btn[data-tag]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.flash-tag-btn[data-tag]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    fcState.tag=b.dataset.tag;
+    fcState.order=getFilteredCards();
+    fcState.idx=0;fcState.flipped=false;
+    applyFilter();
+    if(fcState.mode==='flash')renderFlash();
+  });
+});
+const modeBtn=document.getElementById('toggle-mode');
+if(modeBtn)modeBtn.addEventListener('click',()=>{
+  fcState.mode=fcState.mode==='cards'?'flash':'cards';
+  modeBtn.classList.toggle('active',fcState.mode==='flash');
+  modeBtn.textContent=fcState.mode==='flash'?'📇 切回卡片檢視':'🎴 切到翻卡模式';
+  document.getElementById('sum-cards').style.display=fcState.mode==='cards'?'':'none';
+  document.getElementById('flash-mode').style.display=fcState.mode==='flash'?'':'none';
+  if(fcState.mode==='flash'){
+    fcState.order=getFilteredCards();
+    fcState.idx=0;fcState.flipped=false;
+    renderFlash();
+  }
+});
+applyFilter();
+
+/* ========== 段落內 Mini-Quiz 分散題 ========== */
+const miniQuizzes={
+  'mq-path':{
+    q:'關於攝護腺肥大（BPH）的機轉，下列何者正確？',
+    src:'外專 111',type:'multi',
+    opts:[
+      '主因為雄性素與細胞因子對細胞增長/凋亡調控失衡',
+      'T 細胞衍生的細胞因子可導致老年攝護腺上皮細胞發炎與基質增長',
+      '阻塞造成逼尿肌功能異常、老年神經老化皆可造成 LUTS',
+      '已有明確基因遺傳傾向證據',
+      'TUIP 無助改善尿流速，因攝護腺體積未減小'
+    ],
+    ans:[0,1,2],
+    ex:'A/B/C 為現行共識。D 錯（遺傳傾向證據尚不明確）。E 錯（<b>TUIP 切開膀胱頸可改善出口阻塞，不需減小體積亦可提升 Qmax</b>）。'
+  },
+  'mq-dx':{
+    q:'用 PSA 輔助攝護腺癌診斷，下列何者較<b>不會</b>影響其數值？',
+    src:'醫師國考 113-66',type:'single',
+    opts:['導尿管置放','泌尿道感染','長期使用 5α-reductase inhibitor（5-ARI）','前晚食用高脂肪類食物'],
+    ans:[3],
+    ex:'D ✅ 飲食不直接影響 PSA。其餘皆會：A 導尿管或器械操作暫時升高；B UTI/攝護腺炎顯著升高；C <b>5-ARI 使 PSA 下降約 50%</b>（服藥 6 個月後為新基準）。'
+  },
+  'mq-drug':{
+    q:'下列有關 BPH 的藥物治療，何者<b>最不恰當</b>？',
+    src:'醫師國考 110-67',type:'single',
+    opts:[
+      'IPSS 輕微（0–7 分）者通常建議觀察即可',
+      'α1-腎上腺素受體阻斷劑有效改善 BPH 主觀與客觀 LUTS',
+      '選擇性 α1-腎上腺素受體阻斷劑主要作用在 α1d 受體',
+      'α1-blocker 副作用包括姿態性低血壓、頭暈、疲倦、逆行性射精、鼻炎、頭痛'
+    ],
+    ans:[2],
+    ex:'C 錯誤：選擇性 α1-blocker（Tamsulosin、Silodosin）主要作用於 <b>α1A 受體</b>（攝護腺表現最多），非 α1d。選擇性高 → 血壓副作用少、射精異常相對常見（尤其 Silodosin）。'
+  },
+  'mq-surg':{
+    q:'下列何者<b>不是</b> BPH 的手術絕對適應症？',
+    src:'醫師國考 112-67',type:'single',
+    opts:[
+      '因 BPH 導致反覆性肉眼可見血尿',
+      '前列腺體積 &gt; 50 mL 且 IPSS &gt; 20 分',
+      '因 BPH 導致反覆性尿路感染',
+      '因 BPH 導致腎功能缺損'
+    ],
+    ans:[1],
+    ex:'B 為<b>相對</b>適應症（大攝護腺＋嚴重症狀通常先嘗試合併藥物治療 α+5ARI）。絕對適應症為反覆 AUR、反覆 UTI（C）、反覆肉眼血尿（A）、膀胱結石、腎功能缺損（D）、大量 PVR 保守治療失敗。'
+  }
+};
+function renderMiniQuiz(container){
+  const key=container.dataset.mq;
+  const q=miniQuizzes[key];
+  if(!q)return;
+  const type=q.type==='multi'?'checkbox':'radio';
+  container.innerHTML=`
+    <div class="mq-head">🎯 這段小試身手 · ${q.type==='multi'?'複選':'單選'}</div>
+    <div class="mq-q">${q.q}${q.src?`<span class="mq-src">${q.src}</span>`:''}</div>
+    <div class="mq-opts">
+      ${q.opts.map((o,i)=>`<label><input type="${type}" name="${key}" value="${i}"> ${String.fromCharCode(65+i)}. ${o}</label>`).join('')}
+    </div>
+    <button class="mq-check" data-mq="${key}">檢查答案</button>
+    <div class="mq-explain" id="ex-${key}"></div>
+  `;
+}
+document.querySelectorAll('.mini-quiz[data-mq]').forEach(renderMiniQuiz);
+document.addEventListener('click',e=>{
+  if(!e.target.matches('.mq-check'))return;
+  const key=e.target.dataset.mq;
+  const q=miniQuizzes[key];
+  const inputs=document.querySelectorAll(`input[name="${key}"]`);
+  const chosen=Array.from(inputs).filter(i=>i.checked).map(i=>parseInt(i.value)).sort();
+  const correct=[...q.ans].sort();
+  const isOk=JSON.stringify(chosen)===JSON.stringify(correct);
+  inputs.forEach((inp,i)=>{
+    const lbl=inp.parentElement;
+    lbl.classList.remove('correct','wrong');
+    if(correct.includes(i))lbl.classList.add('correct');
+    if(chosen.includes(i)&&!correct.includes(i))lbl.classList.add('wrong');
+  });
+  const ex=document.getElementById('ex-'+key);
+  ex.classList.add('show');
+  ex.innerHTML=`<div class="vd ${isOk?'ok':'no'}">${isOk?'✓ 答對了':'✗ 答錯'}</div>
+    <div><b>正解：</b>${correct.map(i=>String.fromCharCode(65+i)).join('、')}</div>
+    <div style="margin-top:4px"><b>解析：</b>${q.ex}</div>`;
+});
+</script>
+</body>
+</html>
