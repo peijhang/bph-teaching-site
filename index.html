@@ -771,6 +771,30 @@ footer a{color:var(--coral-soft)}
 .pill-weak{background:var(--info-bg);color:var(--info)}
 .pill-warn{background:var(--error-bg);color:var(--error)}
 .kw{color:var(--coral-dark);font-weight:600}
+/* TUA 2026 additions */
+.tref{display:inline-block;font-size:.72rem;font-weight:600;color:var(--info);background:var(--info-bg);border-radius:4px;padding:0 6px;margin-left:4px;white-space:nowrap;vertical-align:middle;font-family:"SF Mono",ui-monospace,Consolas,monospace}
+.fig-note{color:var(--muted);font-size:.84rem;margin:6px 0 0}
+.rec-table td:nth-child(3),.rec-table td:nth-child(4){white-space:nowrap}
+.flow{margin:14px 0 6px}
+.flow-step{background:var(--paper);border:1px solid var(--hair);border-left:4px solid var(--coral);border-radius:10px;padding:10px 14px;max-width:720px;margin:0 auto;font-size:.92rem;text-align:center}
+.flow-step.note{border-left-color:var(--info);background:var(--info-bg)}
+.flow-arrow{text-align:center;color:var(--coral);font-size:1rem;line-height:1.6}
+.flow-branches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.flow-branch{background:var(--cream-warm);border:1px solid var(--hair);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.flow-branch .cond{display:block;font-weight:700;color:var(--coral-dark);margin-bottom:4px}
+@media (max-width:700px){.flow-branches{grid-template-columns:1fr}}
+.chip-cloud{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{padding:4px 12px;border-radius:999px;background:var(--cream-warm);border:1px solid var(--hair);font-size:.86rem}
+.chip.main{background:var(--coral);color:#fff;border-color:var(--coral)}
+.fu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0}
+.fu-card{background:var(--paper);border:1px solid var(--hair);border-top:4px solid var(--coral);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.fu-card .when{font-weight:700;color:var(--coral-dark);font-size:1.02rem;margin-bottom:4px}
+.fu-card.alt{border-top-color:var(--info)}
+.drug-inputs input[type=range]{width:100%}
+.drug-inputs select:disabled{opacity:.45}
+#rec-filters .flash-tag-btn{font-size:.82rem}
+.refs{text-align:left;max-width:900px;margin:0 auto 14px;font-size:.84rem;line-height:1.6}
+.refs ol{margin:6px 0 0;padding-left:20px}
 ul.clean{padding-left:20px}
 ul.clean li{margin:4px 0}
 
@@ -979,12 +1003,12 @@ ul.clean li{margin:4px 0}
   <div class="hero-inner">
     <span class="eyebrow">UROLOGY · INTERN TEACHING MODULE</span>
     <h1>良性攝護腺肥大 <span class="accent">BPH</span><br>完整互動教學</h1>
-    <p class="subtitle">Benign Prostatic Hyperplasia — 從組織病理學到手術選擇，整合 TUA 2024 指引、EAU／AUA 最新建議與近五年專科考題，為實習醫師打造的縱貫式學習模組。</p>
+    <p class="subtitle">Benign Prostatic Hyperplasia — 從組織病理學到手術選擇，以 <b>TUA 2026 泌尿科治療指引（第 7 章）</b>為主軸，對照 EAU 2026／AUA 2026 建議與近五年專科考題，為實習醫師打造的縱貫式學習模組。</p>
     <div class="meta">
       <span>三軍總醫院 泌尿科 Urology</span>
       <span>整理：Chiang Pei-Jhang</span>
-      <span>更新：2026-04-23</span>
-      <span>完成時間約 45 分鐘</span>
+      <span>更新：2026-12-07（TUA 2026 版）</span>
+      <span>完成時間約 60 分鐘</span>
     </div>
   </div>
 </header>
@@ -1007,6 +1031,9 @@ ul.clean li{margin:4px 0}
     <li><a href="#treatment">藥物治療</a></li>
     <li><a href="#surgery">手術治療</a></li>
     <li><a href="#complications-postop">術後併發症</a></li>
+    <li><a href="#nocturia">夜尿與共照</a></li>
+    <li><a href="#followup">治療後追蹤</a></li>
+    <li><a href="#tua-recs">TUA 2026 總表</a></li>
     <li><a href="#videos">教學影片</a></li>
     <li><a href="#quiz">互動題庫</a></li>
     <li><a href="#summary">速記 + 指引卡</a></li>
@@ -1040,6 +1067,8 @@ ul.clean li{margin:4px 0}
     <li>使用 <span class="kw">IPSS</span> 對病患症狀嚴重度做分級，並正確解讀 QoL 分數</li>
     <li>根據攝護腺體積、症狀、合併症挑選合適的藥物組合</li>
     <li>依攝護腺大小、中葉與否、保留射精功能需求決定手術術式（TURP / ThuLEP / Rezūm / UroLift）</li>
+    <li>說出 <span class="kw">TUA 2026</span> 指引中各項評估與治療的建議強度（強／弱），並比較與 EAU／AUA 2026 的差異（例如 5ARI 的體積門檻）</li>
+    <li>運用 TUA 圖 4，依手術風險、麻醉、抗凝血與攝護腺容量選擇術式；並以排尿日誌鑑別夜間多尿</li>
     <li>辨識需要緊急手術的絕對適應症（AUR、反覆 UTI、肉眼血尿、膀胱結石、腎水腫合併腎功能缺損）</li>
   </ul>
 </section>
@@ -1398,7 +1427,7 @@ ul.clean li{margin:4px 0}
         <td><span class="kw">夜間多尿</span></td>
         <td>Nocturnal Polyuria</td>
         <td>夜間<b>尿量</b>過多（尿次可能不多）</td>
-        <td>&lt; 65 歲：&gt; 20% 日總量<br>≥ 65 歲：&gt; 33% 日總量<br>TUA：&gt; 800 mL 或 &gt; 1/3 總量</td>
+        <td>&lt; 65 歲：&gt; 20% 日總量<br>≥ 65 歲：&gt; 33% 日總量<br>TUA 2026：&gt; 800 mL／夜 或 &gt; 1/3 總量（p.129）</td>
         <td>ADH 日夜分泌失調、循環重分布（CHF、腎功能異常）、利尿劑服用時間不當、OSA</td>
       </tr>
       <tr>
@@ -1437,7 +1466,7 @@ ul.clean li{margin:4px 0}
     <ol class="clean" style="margin-top:6px;padding-left:22px">
       <li><b>「次數」vs「尿量」是兩個完全獨立的維度</b>。頻尿/夜尿算次數、多尿/夜間多尿算尿量；病患可能只有其中一個，也可能並存。</li>
       <li><b>夜尿 ≠ 夜間多尿</b>。夜尿是「<b>結果症狀</b>」、夜間多尿是「<b>其中一個原因</b>」。夜間多尿會造成夜尿，但夜尿不一定源於夜間多尿（也可能是儲尿量下降、OAB、失眠）。這也是為什麼 EAU 演算法第二題先問「夜間多尿為主」— 它決定是否用 desmopressin。</li>
-      <li><b>排尿日誌（voiding diary）是唯一鑑別工具</b>。同步記錄每次時間＋尿量 → 可算出頻率、夜間尿量、24 小時總量。這就是 TUA 2024 強建議排尿日誌 ≥ 3 天的理由。</li>
+      <li><b>排尿日誌（voiding diary）是唯一鑑別工具</b>。同步記錄每次時間＋尿量 → 可算出頻率、夜間尿量、24 小時總量。這就是 TUA 2026 強建議排尿日誌 ≥ 3 天的理由（p.116）。</li>
     </ol>
   </div>
 
@@ -1509,30 +1538,54 @@ ul.clean li{margin:4px 0}
 <!-- §9 Diagnosis -->
 <section id="diagnosis">
   <h2><span class="num">10</span>診斷評估 <span class="en">Diagnostic Work-up</span></h2>
-  <p class="lede">分為 <b>必要（Mandatory）</b>／<b>建議（Recommended）</b>／<b>選擇性（Optional）</b>三個層次（依 TUA 2024 指引）。</p>
+  <p class="lede">依 <b>TUA 2026 泌尿科治療指引第 7 章（p.116–119）</b>整理。TUA 把每項建議評為 <span class="pill pill-strong">強</span> 或 <span class="pill pill-weak">弱</span>；下表依臨床流程排列，右欄為原書頁碼，方便對照原文。</p>
 
-  <h3>必要評估</h3>
-  <ul class="clean">
-    <li><b>病史詢問</b> — 症狀、持續時間、藥物史（抗膽鹼藥、擬交感神經藥會加重 LUTS）、性功能</li>
-    <li><b>IPSS + QoL 問卷</b>（§8 已示範）</li>
-    <li><b>排尿日誌</b> — 以儲尿或夜尿為主時必做，<span class="kw">至少 3 天</span></li>
-    <li><b>身體檢查</b>（含 <span class="kw">DRE</span>）— 健康攝護腺 15–25 mL ≈ 高爾夫球大小</li>
-    <li><b>尿液檢查</b> — 排除 UTI、血尿</li>
-    <li><b>PSA</b> — 當診斷攝護腺癌會改變治療決策；或需評估 BPH 惡化風險時</li>
-    <li><b>腎功能</b> — 有腎受損跡象、腎水腫、或考慮手術時</li>
-  </ul>
+  <h3>TUA 2026 評估建議一覽</h3>
+  <table class="rec-table">
+    <thead><tr><th>項目</th><th>TUA 2026 建議重點</th><th>強度</th><th>頁</th></tr></thead>
+    <tbody>
+      <tr><td><b>病史</b></td><td>包含內科病史（合併症；用藥如抗膽鹼藥、擬交感神經藥、利尿劑；性功能）</td><td><span class="pill pill-strong">強</span></td><td>p.116</td></tr>
+      <tr><td><b>症狀問卷</b></td><td>首次評估及治療中再評估，皆使用有信度的症狀問卷與生活品質問卷（如 IPSS + QoL，見 §9）</td><td><span class="pill pill-strong">強</span></td><td>p.116</td></tr>
+      <tr><td><b>排尿日誌</b></td><td>以儲尿或夜尿為主者必做，<span class="kw">至少 3 天</span></td><td><span class="pill pill-strong">強</span></td><td>p.116</td></tr>
+      <tr><td><b>身體檢查</b></td><td>包含 <span class="kw">DRE</span>（健康攝護腺約 15–25 mL ≈ 高爾夫球大小）</td><td><span class="pill pill-strong">強</span></td><td>p.116</td></tr>
+      <tr><td><b>尿液檢查</b></td><td>排除 UTI、血尿</td><td><span class="pill pill-strong">強</span></td><td>p.116</td></tr>
+      <tr><td><b>PSA</b></td><td>僅在「確診攝護腺癌會改變治療方針」或「PSA 有助評估 BPH 惡化風險」時檢測</td><td><span class="pill pill-strong">強</span></td><td>p.116</td></tr>
+      <tr><td><b>腎功能</b></td><td>疑似腎受損時：病史或理學檢查異常、腎水腫、或考慮手術治療</td><td><span class="pill pill-strong">強</span></td><td>p.116</td></tr>
+      <tr><td><b>殘餘尿量 PVR</b></td><td>列為常規檢查</td><td><span class="pill pill-strong">強</span></td><td>p.117</td></tr>
+      <tr><td><b>尿流速 Qmax</b></td><td>初步評估時施行 → 弱；<b>接受任何藥物或侵入性治療前</b>施行 → 強</td><td><span class="pill pill-weak">弱</span> <span class="pill pill-strong">強</span></td><td>p.117</td></tr>
+      <tr><td><b>上泌尿道超音波</b></td><td>建議施行</td><td><span class="pill pill-weak">弱</span></td><td>p.117</td></tr>
+      <tr><td><b>攝護腺影像</b></td><td>藥物治療前（以利選藥，例如決定是否加 5ARI）→ 弱；<b>考慮手術時</b> → 強</td><td><span class="pill pill-weak">弱</span> <span class="pill pill-strong">強</span></td><td>p.117</td></tr>
+      <tr><td><b>尿道膀胱鏡</b></td><td>微創或手術前，若結果可能改變治療方式</td><td><span class="pill pill-weak">弱</span></td><td>p.117</td></tr>
+      <tr><td><b>膀胱壓力流速檢查</b></td><td>評估 BOO 時<b>不要以非侵入性檢查取代</b>壓力流速檢查；曾治療失敗或接受過侵入性治療者應施行</td><td><span class="pill pill-weak">弱</span></td><td>p.117</td></tr>
+    </tbody>
+  </table>
+  <p class="fig-note">💡 考點：同一項檢查會因「時機」而有不同強度。尿流速在<b>初評</b>是弱建議，但在<b>任何治療前</b>是強建議；攝護腺影像在<b>藥物前</b>是弱，<b>手術前</b>是強。</p>
+
+  <h3>📋 TUA 2026 圖 2：評估流程（男性 ≥ 40 歲）<span class="tref">p.119</span></h3>
+  <div class="flow">
+    <div class="flow-step"><b>初步評估</b><br>病史（含性功能）· 症狀量表 · 尿液分析 · 身體檢查（含 DRE）· PSA（若確診攝護腺癌會改變治療）· 殘餘尿量</div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-branches">
+      <div class="flow-branch"><span class="cond">① DRE 異常／疑神經性疾病／PSA 高／尿液分析異常</span>依相關指引深入評估 → 針對主要病因治療</div>
+      <div class="flow-branch"><span class="cond">② 殘餘尿量過高</span>腎臟超音波 ± 腎功能評估 → 接續排尿日誌等檢查</div>
+      <div class="flow-branch"><span class="cond">③ 症狀是否造成困擾？</span>否 → 直接看「治療」流程（圖 3，§11）<br>是 → 排尿日誌（尤其儲尿／夜尿為主者）、攝護腺超音波、尿流速</div>
+    </div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><b>擬定 BPH／膀胱治療計畫</b><br>藥物 → 依圖 3（§11 互動決策器）　｜　手術 → 依圖 4（§12 術式選擇器）</div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step note">準備手術時：若結果會改變術式 → <b>內視鏡（膀胱鏡）</b>；<b>壓力流速檢查</b>依下方 6 種情境安排</div>
+  </div>
+  <p class="fig-note">依 TUA 2026 原書圖 2 重新排版為文字流程；節點內容照原圖，版面為本站整理。</p>
 
   <figure class="fig">
     <img src="images/dre-illustration.png" alt="Digital Rectal Examination illustration" loading="lazy">
-    <figcaption><span class="ftag">FIGURE · DRE</span>肛門指診（Digital Rectal Examination）操作示意：病患側臥或彎腰，食指經直腸觸診攝護腺後葉（屬 Peripheral Zone）。評估大小、對稱性、硬度與結節。DRE 是 BPH 與 PCa 初步鑑別的必要檢查。</figcaption>
+    <figcaption><span class="ftag">FIGURE · DRE</span>肛門指診（Digital Rectal Examination）操作示意：病患側臥或彎腰，食指經直腸觸診攝護腺後葉（屬 Peripheral Zone）。評估大小、對稱性、硬度與結節。DRE 是 BPH 與 PCa 初步鑑別的必要檢查（TUA 2026 強建議，p.116）。</figcaption>
   </figure>
 
-  <h3>建議評估</h3>
+  <h3>臨床判讀補充</h3>
   <ul class="clean">
-    <li><b>PVR</b>（post-void residual）— 常規檢查；PVR 無絕對切點：<b>&gt; 150 mL</b> 為 antimuscarinic 禁忌（TUA 2024）；<b>&gt; 200 mL</b> 建議進一步評估；<b>持續 &gt; 300 mL</b> 為慢性尿滯留高風險（AUA/SUFU 2017 共識），與腎功能惡化相關</li>
-    <li><b>Qmax / 尿流速</b> — 需排尿量 &gt; 150 mL 才具參考；<span class="kw">Qmax &lt; 10 mL/s 提示 BOO 可能</span>；<b>任何侵入性治療前強烈建議</b></li>
-    <li><b>上泌尿道超音波</b>、<b>攝護腺影像（TRUS）</b></li>
-    <li><b>尿道膀胱鏡</b> — 當結果會改變治療方針</li>
+    <li><b>PVR</b> 無絕對切點：<b>&gt; 150 mL</b> 時勿用 antimuscarinic（TUA 2026 p.120，弱）；<b>&gt; 300 mL</b> 列入術前壓力流速檢查情境（p.118）；<b>持續 &gt; 300 mL</b> 為慢性尿滯留高風險（AUA/SUFU 2017 共識），與腎功能惡化相關</li>
+    <li><b>Qmax / 尿流速</b> — 需排尿量 &gt; 150 mL 才具參考；<span class="kw">Qmax &lt; 10 mL/s 提示 BOO 可能</span>；Qmax &lt; 15 mL/s 是 TUA 使用 5ARI 及 α + PDE5i 合併治療的條件之一（p.120–121）</li>
   </ul>
 
   <h3>選擇性評估（尿動力學 UDS）</h3>
@@ -1541,17 +1594,22 @@ ul.clean li{margin:4px 0}
     <code>BOOI = pdet,Qmax − 2 × Qmax</code>　　<b>BOOI &gt; 40</b> = 阻塞；<b>&lt; 20</b> = 未阻塞
   </div>
 
-  <h4>TUA 建議 UDS 的 6 大情境（手術前）</h4>
+  <h4>TUA 2026 建議膀胱壓力流速檢查的 6 大情境 <span class="tref">p.118</span> <span class="pill pill-weak">弱</span></h4>
   <ol class="clean">
-    <li>特殊考量、需評估機轉</li>
-    <li>治療後無改善</li>
-    <li>Qmax &lt; 10 ml/s（以排尿為主症狀）</li>
-    <li>解尿量 ≤ 150 mL</li>
-    <li>PVR &gt; 300 mL</li>
-    <li>年齡 &gt; 80 歲 或 &lt; 50 歲</li>
+    <li>特殊考量的病人在手術前，或有必要評估 LUTS 的病理生理機轉</li>
+    <li>接受 LUTS 相關治療（包括侵入性治療）後無改善</li>
+    <li>即將手術改善「排尿」症狀，且 <b>Qmax &lt; 10 mL/s</b></li>
+    <li>即將手術，<b>解尿量 ≤ 150 mL</b></li>
+    <li>即將手術改善「排尿」症狀，<b>PVR &gt; 300 mL</b></li>
+    <li>即將手術改善「排尿」症狀，<b>年齡 &gt; 80 歲或 &lt; 50 歲</b></li>
   </ol>
 
   <h3>🔍 鑑別診斷</h3>
+  <h4>TUA 2026 圖 1：男性 LUTS ≠ 攝護腺阻塞 <span class="tref">p.115</span></h4>
+  <p style="font-size:.92rem;margin:4px 0">TUA 以放射狀圖列出 12 種男性 LUTS 成因，提醒評估時須逐一鑑別：</p>
+  <div class="chip-cloud">
+    <span class="chip main">攝護腺阻塞 BPO</span><span class="chip">膀胱過動症／逼尿肌過動</span><span class="chip">逼尿肌功能低下</span><span class="chip">夜間多尿</span><span class="chip">尿道狹窄</span><span class="chip">膀胱癌</span><span class="chip">下段輸尿管結石</span><span class="chip">異物</span><span class="chip">泌尿道感染</span><span class="chip">神經性膀胱功能異常</span><span class="chip">慢性骨盆疼痛症候群</span><span class="chip">其他</span>
+  </div>
   <table>
     <thead><tr><th>疾病</th><th>關鍵鑑別點</th></tr></thead>
     <tbody>
@@ -1561,6 +1619,9 @@ ul.clean li{margin:4px 0}
       <tr><td>尿道狹窄</td><td>年輕男性；外傷/感染史；尿道攝影確診</td></tr>
       <tr><td>膀胱癌</td><td>血尿；膀胱鏡/尿液細胞學</td></tr>
       <tr><td>UTI</td><td>發燒、排尿灼熱；尿液分析/培養</td></tr>
+      <tr><td>逼尿肌功能低下 DU</td><td>Qmax 低、PVR 高，與 BOO 表現相似；只有壓力流速檢查能區分（pdet 低 vs 高）</td></tr>
+      <tr><td>夜間多尿 NP</td><td>夜尿為主但每次尿量正常；排尿日誌夜間尿量 &gt; 1/3 全日（或 &gt; 800 mL）</td></tr>
+      <tr><td>下段輸尿管結石</td><td>腰痛、血尿合併頻尿急尿；超音波／KUB／CT</td></tr>
     </tbody>
   </table>
 
@@ -1570,7 +1631,9 @@ ul.clean li{margin:4px 0}
 <!-- §10 Drug treatment -->
 <section id="treatment">
   <h2><span class="num">11</span>藥物治療 <span class="en">Medical Therapy</span></h2>
-  <p class="lede">五大類藥物 + 四種合併方案。<b>起手式是 α-blocker</b>；大腺體要加 5ARI；儲尿症狀加 antimuscarinic 或 β3；合併 ED 用 PDE5i。</p>
+  <p class="lede">依 TUA 2026（p.120–122）：五大類藥物 + 四種合併方案。<b>中重度 LUTS 起手式是 α-blocker</b>（強）；攝護腺 &gt; 30 mL 加 5ARI；儲尿症狀加 antimuscarinic 或 β3；PDE5i 不論有無 ED 皆可用（強）。</p>
+
+  <div class="callout tip"><strong>保守治療先行 <span class="tref">p.120</span></strong>：輕／中度症狀且困擾極少 → <b>只需觀察追蹤</b>（強）；任何治療前或同時，都應提供<b>生活方式改善建議</b>（強）。常見內容如睡前限水、減少咖啡因與酒精、膀胱訓練、雙重排尿、檢視會加重 LUTS 的用藥（衛教內容為本站整理）。</div>
 
   <figure class="fig">
     <img src="images/luts-efferent-pathway.jpg" alt="Efferent pathways of the lower urinary tract" loading="lazy">
@@ -1584,36 +1647,36 @@ ul.clean li{margin:4px 0}
         <td><span class="kw">α1-blocker</span></td>
         <td>Tamsulosin, Silodosin, Doxazosin, Alfuzosin</td>
         <td>鬆弛攝護腺/膀胱頸平滑肌</td>
-        <td>中重度 LUTS 起手式；起效數天</td>
+        <td>中重度 LUTS 起手式；起效數天 <span class="tref">TUA 強 · p.120</span></td>
         <td>姿態性低血壓；白內障手術前停藥（IFIS）</td>
       </tr>
       <tr>
         <td><span class="kw">5α-RI</span></td>
         <td>Finasteride, Dutasteride</td>
         <td>抑制 DHT 生成，攝護腺縮小 ~25%</td>
-        <td>攝護腺 <b>&gt; 30–40 mL</b></td>
-        <td>起效 <b>3–6 個月</b>；PSA ↓ 50%；性功能副作用</td>
+        <td>攝護腺 <b>&gt; 30 mL</b> 或 Qmax &lt; 15 mL/s 的中重度 LUTS <span class="tref">TUA 強 · p.120</span><br><span style="color:var(--muted);font-size:.85em">EAU 以 &gt; 40 mL 為例；AUA 2026：&gt; 30 cc 及／或 PSA &gt; 1.5</span></td>
+        <td>起效 <b>3–6 個月</b>（須告知病人）；PSA ↓ ~50%；性功能副作用</td>
       </tr>
       <tr>
         <td><span class="kw">Antimuscarinic</span></td>
         <td>Solifenacin, Tolterodine</td>
         <td>抑制膀胱逼尿肌收縮</td>
-        <td>儲尿症狀為主</td>
-        <td><b>PVR &gt; 150 mL 禁用</b>；口乾、便秘</td>
+        <td>中重度、儲尿症狀為主 <span class="tref">TUA 強 · p.120</span></td>
+        <td><b>PVR &gt; 150 mL 勿用</b>（TUA 弱）；口乾、便秘、認知副作用</td>
       </tr>
       <tr>
         <td><span class="kw">β3-agonist</span></td>
         <td>Mirabegron</td>
         <td>鬆弛逼尿肌，儲尿容量 ↑</td>
-        <td>OAB 症狀；不能耐受 antimuscarinic</td>
+        <td>儲尿症狀為主的中重度 LUTS <span class="tref">TUA 弱 · p.120</span>；不耐受 antimuscarinic</td>
         <td>血壓升高</td>
       </tr>
       <tr>
         <td><span class="kw">PDE5i</span></td>
         <td>Tadalafil 5 mg/day</td>
         <td>鬆弛攝護腺/膀胱頸/尿道平滑肌</td>
-        <td>LUTS ± ED 皆可</td>
-        <td>與 α-blocker 併用需監測血壓</td>
+        <td>中重度 LUTS，不論有無 ED <span class="tref">TUA 強 · p.121</span></td>
+        <td>與 α-blocker 併用需監測血壓；<b>不建議用於夜尿</b>（TUA 弱，p.129）；禁與 nitrates 併用</td>
       </tr>
     </tbody>
   </table>
@@ -1636,7 +1699,8 @@ ul.clean li{margin:4px 0}
   </table>
   <p style="color:var(--muted);font-size:.88rem;margin-top:4px"><b>臨床意義</b>：<b>非選擇性</b>對三個亞型都作用 → 血壓副作用（姿態性低血壓）明顯。<b>選擇性 α1A</b>主要作用於攝護腺 α1A → 血壓副作用較少，但射精異常相對常見（尤其 Silodosin，選擇性最高 → 逆行性射精率最高）。</p>
 
-  <h4>表：BPH 藥物分類 × 劑量 × 副作用（依 TUA 2024）</h4>
+  <h4>表：BPH 藥物分類 × 劑量 × 副作用</h4>
+  <p class="fig-note" style="margin-bottom:6px">TUA 2026 第 7 章只列藥物「類別」與適應條件，未列個別藥名與劑量；本表為臨床常用劑量整理，處方前請以仿單為準。</p>
   <table>
     <thead>
       <tr><th>分類</th><th>藥物</th><th>每日建議劑量</th><th>一般副作用（5–10%）</th></tr>
@@ -1691,12 +1755,12 @@ ul.clean li{margin:4px 0}
 
   <h3>合併療法</h3>
   <table>
-    <thead><tr><th>組合</th><th>適應</th><th>實證</th><th>強度</th></tr></thead>
+    <thead><tr><th>組合</th><th>TUA 2026 適應條件</th><th>實證／重點</th><th>強度</th></tr></thead>
     <tbody>
-      <tr><td><b>α-blocker + 5ARI</b></td><td>攝護腺 &gt; 30 mL + 中重度 LUTS</td><td><b>CombAT / MTOPS</b> — 同時降低 AUR 與手術風險</td><td><span class="pill pill-strong">強</span></td></tr>
-      <tr><td><b>α-blocker + Antimuscarinic</b></td><td>單藥對儲尿症狀不足</td><td>改善急迫症狀；注意 PVR &gt; 150 禁用</td><td><span class="pill pill-strong">強</span></td></tr>
-      <tr><td><b>α-blocker + β3-agonist</b></td><td>儲尿症狀優於單藥</td><td>SYMPHONY 等試驗</td><td><span class="pill pill-weak">弱</span></td></tr>
-      <tr><td><b>α-blocker + PDE5i</b></td><td>單藥療效不足、合併 ED</td><td>雙效合一</td><td><span class="pill pill-weak">弱</span></td></tr>
+      <tr><td><b>α-blocker + 5ARI</b></td><td>中重度 LUTS 且有惡化風險（攝護腺 &gt; 30 mL）<span class="tref">p.121</span></td><td><b>CombAT / MTOPS</b> — 同時降低 AUR 與手術風險</td><td><span class="pill pill-strong">強</span></td></tr>
+      <tr><td><b>α-blocker + Antimuscarinic</b></td><td>單一藥物不足以改善儲尿症狀 <span class="tref">p.121</span></td><td>改善急迫症狀；併用時<b>特別注意 PVR 是否 &gt; 150 mL</b>（弱）</td><td><span class="pill pill-strong">強</span></td></tr>
+      <tr><td><b>α-blocker + β3-agonist</b></td><td>針對「儲尿」症狀，效果優於單一治療 <span class="tref">p.121</span></td><td>原書此條末有「*」號，未見對應註腳</td><td><span class="pill pill-weak">弱</span></td></tr>
+      <tr><td><b>α-blocker + PDE5i</b></td><td>中重度且可能惡化（攝護腺 &gt; 30 mL 或 Qmax &lt; 15 mL/s）<span class="tref">p.121</span></td><td>AUA 2026 對 tadalafil 合併治療僅為 Conditional（Grade C）</td><td><span class="pill pill-strong">強</span></td></tr>
     </tbody>
   </table>
 
@@ -1766,10 +1830,19 @@ ul.clean li{margin:4px 0}
   </table>
   <p style="color:var(--muted);font-size:.82rem;margin-top:4px">
     <b>縮寫</b>：IR = immediate release（速效型）；ER = extended release（緩釋型）；SR = sustained release（持續釋放型）。Qd = 每日一次；Bid = 每日兩次；Tid = 每日三次；Qid = 每日四次。<br>
-    <b>⚠️ 警告</b>：合併 BPH 使用 antimuscarinic 時，<span class="kw">PVR &gt; 150 mL 為禁忌</span>（TUA 2024 強建議）。PVR 安全時才考慮 Solifenacin / Tolterodine 等；無法使用或失敗時改 β3-agonist（Mirabegron、Vibegron）。
+    <b>⚠️ 警告</b>：合併 BPH 使用 antimuscarinic 時，<span class="kw">PVR &gt; 150 mL 勿使用</span>（TUA 2026 p.120，弱建議）。PVR 安全時才考慮 Solifenacin / Tolterodine 等；無法使用或失敗時改 β3-agonist（Mirabegron、Vibegron）。
   </p>
 
-  <h3>🧪 互動：LUTS 治療決策器（EAU 演算法）</h3>
+  <h3>🧭 互動：TUA 2026 圖 3 藥物及保守治療流程 <span class="tref">p.122</span></h3>
+  <p style="color:var(--muted);font-size:.9rem">依 TUA 2026 圖 3 逐題回答。與下方 EAU 版本最大的差異：<b>TUA 以攝護腺 &gt; 30 mL</b> 作為加入 5ARI 的分界，<b>EAU 以 &gt; 40 mL</b>。</p>
+  <div class="decision-tool">
+    <div class="decision-path" id="t-path"></div>
+    <div id="t-body"></div>
+  </div>
+
+  <div class="callout info"><strong>三套指引的 5ARI 門檻</strong>：<b>TUA 2026</b>：攝護腺 &gt; 30 mL 或 Qmax &lt; 15 mL/s（強，p.120）　｜　<b>EAU 2026</b>：以 &gt; 40 mL 作為「進展風險增加」的例子（Strong）　｜　<b>AUA 2026</b>：估計體積 &gt; 30 cc 及／或 PSA &gt; 1.5 ng/mL。考試作答時，先看題目依據哪一套指引。</div>
+
+  <h3>🧪 對照：EAU 演算法決策器</h3>
   <p style="color:var(--muted);font-size:.9rem">依 EAU Figure 3 逐題回答，即時顯示治療建議與代表藥物。</p>
 
   <figure class="fig">
@@ -1797,6 +1870,7 @@ ul.clean li{margin:4px 0}
     <li>腎功能惡化（阻塞性腎病變）</li>
     <li>大量殘尿（PVR &gt; 300 mL）且保守治療失敗</li>
   </ul>
+  <p class="fig-note">TUA 2026 第 7 章未另列「手術絕對適應症」；本清單依教科書與 AUA 2026 Part III（腎功能不全、難治性尿滯留、反覆 UTI、反覆結石或肉眼血尿、難治性症狀）整理。</p>
 
   <div class="mini-quiz" data-mq="mq-surg"></div>
 
@@ -1813,7 +1887,7 @@ ul.clean li{margin:4px 0}
       <h4>TURP — 經尿道攝護腺切除術（Transurethral Resection）</h4>
       <p>金標準。以電刀環形刀片切除增生組織，分為單極（蒸餾水灌洗，1–2% TUR syndrome 風險）與<span class="kw">雙極（生理食鹽水灌洗，無 TUR syndrome，已取代單極成為主流）</span>。</p>
       <ul class="clean">
-        <li><b>適用體積</b>：30–80 mL</li>
+        <li><b>適用體積</b>：30–80 mL（TUA 2026：雙極或單極 TURP 皆為強建議，p.123）</li>
         <li><b>麻醉</b>：脊椎 / 全身；<b>住院 2–4 天</b>；導尿管 2–3 天</li>
         <li><b>IPSS 改善</b>：−14 ~ −17 分；<b>Qmax +9–12 mL/s</b></li>
         <li><b>逆行射精率</b>：60–90%</li>
@@ -1862,7 +1936,7 @@ ul.clean li{margin:4px 0}
           </tr>
         </tbody>
       </table>
-      <p style="color:var(--muted);font-size:.88rem;margin-top:4px"><b>核心機轉</b>：低鈉血症（hyponatremia）+ 低滲透壓 + 快速體液吸收。<b>單極 TURP</b> 使用甘胺酸（glycine）灌洗液時風險最高（~1–2%），甘胺酸代謝生成氨（ammonia）與草酸（oxalate）造成多系統毒性。<b>雙極 TURP 用生理食鹽水</b>（NS）灌洗 → 幾乎可完全避免 TUR syndrome（TUA 2024 主流選擇）。</p>
+      <p style="color:var(--muted);font-size:.88rem;margin-top:4px"><b>核心機轉</b>：低鈉血症（hyponatremia）+ 低滲透壓 + 快速體液吸收。<b>單極 TURP</b> 使用甘胺酸（glycine）灌洗液時風險最高（~1–2%），甘胺酸代謝生成氨（ammonia）與草酸（oxalate）造成多系統毒性。<b>雙極 TURP 用生理食鹽水</b>（NS）灌洗 → 幾乎可完全避免 TUR syndrome。TUA 2026 對單極與雙極 TURP 同列強建議（p.123），雙極因安全性已成臨床主流。</p>
 
       <figure class="fig">
         <img src="images/foley-traction.jpg" alt="Postoperative bleeding — Foley catheter traction" loading="lazy">
@@ -1879,6 +1953,7 @@ ul.clean li{margin:4px 0}
         <li><b>IPSS 改善</b>：&gt; 95%（28.7 → 1.3）；<b>Qmax: 2.7 → 23.1 mL/s</b> <span style="color:var(--muted);font-size:.82em">(2025 單篇前瞻研究 n=92；大型 meta-analysis 平均改善幅度約 70–80%)</span></li>
         <li><b>攝護腺體積</b>縮小 &gt; 50%</li>
         <li><b>學習曲線</b>陡峭；需 morcellator 設備</li>
+        <li><b>TUA 2026</b>：Tm:YAG 雷射切除結果與 TURP 相當（弱，p.124），且可用於服用抗凝血劑或高心血管風險者（弱）；Ho:YAG（HoLEP）可取代 TURP 或開放手術（強，p.123）</li>
       </ul>
       <div class="pros-cons">
         <div class="pros"><h5>✓ 優點</h5><ul><li>大體積也能做（取代開放手術）</li><li>療效最持久</li><li>出血少</li></ul></div>
@@ -1890,7 +1965,7 @@ ul.clean li{margin:4px 0}
       <h4>Rezūm — 水蒸氣熱消融（Water Vapor Thermal Therapy）</h4>
       <p>射頻能量將水轉成 104°C 水蒸氣，以 23G 針注入攝護腺，蒸氣冷凝釋熱→凝固性壞死→4–8 週被吸收、體積縮小。</p>
       <ul class="clean">
-        <li><b>適用體積</b>：30–80 mL（&gt; 80 mL 亦有研究支持）；<span class="kw">有中葉可做</span></li>
+        <li><b>適用體積</b>：30–80 mL（TUA 2026 強建議，p.124；&gt; 80 mL 亦有研究支持）；<span class="kw">有中葉可做</span></li>
         <li><b>麻醉</b>：局部 + 口服鎮靜；<b>門診手術</b></li>
         <li><b>術後導尿管</b>：<span class="kw">7–14 天（主要缺點）</span></li>
         <li><b>IPSS 改善</b>：≥ 50%；<b>5 年再手術率 4–5%</b></li>
@@ -1906,7 +1981,7 @@ ul.clean li{margin:4px 0}
       <h4>UroLift — 攝護腺尿道拉提（Prostatic Urethral Lift）</h4>
       <p>純機械撐開：以鎳鈦合金（nitinol）錨定器穿越側葉以縫線拉開，<b>不破壞任何組織</b>，製造更大尿道腔。每次放 2–6 顆。</p>
       <ul class="clean">
-        <li><b>適用體積</b>：30–80 mL；<span class="kw">無中葉者最理想</span>（有中葉屬相對禁忌，新世代技術如 <b>MedLift / Advanced Tissue Control</b> 已可處理特定中葉，但需經驗豐富術者謹慎評估）</li>
+        <li><b>適用條件</b>：TUA 2026：<b>&lt; 80 mL</b>、無顯著中葉、想保有射精功能（強，p.124）；AUA 2026：30–80 cc、無阻塞性中葉。<span class="kw">無中葉者最理想</span>（有中葉屬相對禁忌，新世代技術如 <b>MedLift / Advanced Tissue Control</b> 已可處理特定中葉，但需經驗豐富術者謹慎評估）</li>
         <li><b>麻醉</b>：局部；門診 30 分鐘內完成</li>
         <li><b>術後導尿管</b>：無或極短</li>
         <li><b>IPSS 改善</b>：~44–48%（低於其他三者）</li>
@@ -1920,19 +1995,68 @@ ul.clean li{margin:4px 0}
     </div>
   </div>
 
-  <h3>依攝護腺體積選術（TUA 2024）</h3>
-  <table>
-    <thead><tr><th>體積</th><th>建議術式</th></tr></thead>
+  <h3>TUA 2026 手術建議一覽 <span class="tref">p.123–125</span></h3>
+  <table class="rec-table">
+    <thead><tr><th>情境／攝護腺體積</th><th>TUA 2026 建議</th><th>強度</th><th>頁</th></tr></thead>
     <tbody>
-      <tr><td>&lt; 30 mL</td><td><b>TUIP</b>（經尿道攝護腺切開），無中葉時</td></tr>
-      <tr><td>30–80 mL</td><td><b>TURP（雙極）</b>、雙極氣化、Rezūm、HoLEP/ThuLEP、UroLift（無中葉）</td></tr>
-      <tr><td>&gt; 80 mL</td><td><b>HoLEP / ThuLEP（首選）</b>、Robotic/Open simple prostatectomy</td></tr>
-      <tr><td>30–150 mL</td><td>Aquablation（水刀）</td></tr>
+      <tr><td>&lt; 30 mL、無中葉、中重度 LUTS</td><td><b>TUIP</b>（經尿道攝護腺切開）為手術首選</td><td><span class="pill pill-strong">強</span></td><td>p.123</td></tr>
+      <tr><td rowspan="6">30–80 mL、中重度 LUTS</td><td>雙極或單極 <b>TURP</b></td><td><span class="pill pill-strong">強</span></td><td>p.123</td></tr>
+      <tr><td>經尿道攝護腺<b>雙極氣化</b></td><td><span class="pill pill-strong">強</span></td><td>p.123</td></tr>
+      <tr><td>80 W KTP、120 W／180 W LBO <b>雷射汽化（PVP）</b>，結果與 TURP 相當</td><td><span class="pill pill-strong">強</span></td><td>p.124</td></tr>
+      <tr><td><b>Rezūm</b> 水蒸氣消融術</td><td><span class="pill pill-strong">強</span></td><td>p.124</td></tr>
+      <tr><td><b>Aquablation</b> 水刀切除術</td><td><span class="pill pill-weak">弱</span></td><td>p.125</td></tr>
+      <tr><td>↳ 須告知 Aquablation 的<b>出血風險</b>與<b>缺乏長期追蹤數據</b></td><td><span class="pill pill-strong">強</span></td><td>p.125</td></tr>
+      <tr><td>&lt; 80 mL、無顯著中葉、想保留射精</td><td><b>UroLift</b> 攝護腺拉開術</td><td><span class="pill pill-strong">強</span></td><td>p.124</td></tr>
+      <tr><td rowspan="2">&gt; 80 mL、中重度 LUTS</td><td><b>內視鏡攝護腺剜除</b>或經尿道雷射攝護腺切（剜）除術</td><td><span class="pill pill-strong">強</span></td><td>p.123</td></tr>
+      <tr><td>無法施行內視鏡剜除時：<b>開放式攝護腺摘除術</b>或機械手臂輔助腹腔鏡腺瘤切除術</td><td><span class="pill pill-strong">強</span></td><td>p.123</td></tr>
+      <tr><td rowspan="2">不限體積</td><td><b>Ho:YAG（HoLEP）</b>可取代 TURP 或開放式攝護腺切除</td><td><span class="pill pill-strong">強</span></td><td>p.123</td></tr>
+      <tr><td><b>Tm:YAG</b> 雷射切除，結果與 TURP 相當</td><td><span class="pill pill-weak">弱</span></td><td>p.124</td></tr>
+      <tr><td rowspan="2">服用抗凝血劑／高心血管風險</td><td>80 W KTP、120／180 W LBO 雷射（攝護腺 &lt; 80 mL）</td><td><span class="pill pill-weak">弱</span></td><td>p.124</td></tr>
+      <tr><td>Tm:YAG 雷射</td><td><span class="pill pill-weak">弱</span></td><td>p.124</td></tr>
+      <tr><td rowspan="2">希望微創，且接受效果較 TURP 差</td><td><b>PAE</b> 攝護腺動脈栓塞術</td><td><span class="pill pill-weak">弱</span></td><td>p.125</td></tr>
+      <tr><td>↳ PAE 須由泌尿科醫師與受過訓練的介入性放射科醫師共同篩選與追蹤</td><td><span class="pill pill-strong">強</span></td><td>p.125</td></tr>
+      <tr class="highlight-row"><td>非能量治療</td><td><b>勿</b>以肉毒桿菌素注射攝護腺治療 LUTS</td><td><span class="pill pill-warn">強（反對）</span></td><td>p.125</td></tr>
     </tbody>
   </table>
+  <p class="fig-note">註：TUA 2026 第 7 章的 MIST 一節僅列 UroLift 與 Rezūm，未提及 iTind（TIND）。常見誤區：「Aquablation 30–150 mL」來自 AUA，不是 TUA 的建議。</p>
+
+  <h3>🛠️ 互動：TUA 2026 圖 4 手術術式選擇器 <span class="tref">p.126</span></h3>
+  <p style="color:var(--muted);font-size:.9rem">先依圖 4 的三個分流問題（手術風險 → 能否麻醉 → 能否停抗凝血），再依攝護腺容量列出術式；同時套用 p.123–125 文字建議中的「中葉」與「保留射精」條件提醒。</p>
+  <div class="drug-tool" id="surg-tool">
+    <div class="drug-inputs">
+      <div><label for="st-risk">病人手術風險</label><select id="st-risk"><option value="low">低風險</option><option value="high">高風險</option></select></div>
+      <div><label for="st-anes">手術時能否麻醉？</label><select id="st-anes"><option value="yes">能</option><option value="no">不能</option></select></div>
+      <div><label for="st-ac">能否停止抗凝血／抗血小板？</label><select id="st-ac"><option value="yes">能停</option><option value="no">不能停</option></select></div>
+      <div><label for="st-vol">攝護腺容量：<span id="st-vol-val">50 mL</span></label><input type="range" id="st-vol" min="15" max="200" value="50"></div>
+      <div><label for="st-ml">顯著中葉肥大？</label><select id="st-ml"><option value="no">無</option><option value="yes">有</option></select></div>
+      <div><label for="st-ej">希望保留射精功能？</label><select id="st-ej"><option value="no">不在意</option><option value="yes">希望保留</option></select></div>
+    </div>
+    <div class="drug-output" id="st-out"></div>
+  </div>
+
+  <div class="mini-quiz" data-mq="mq-tua-surg"></div>
+
+  <h4>TUA 2026 × AUA 2026 手術建議對照</h4>
+  <table>
+    <thead><tr><th>術式</th><th>TUA 2026</th><th>AUA 2026</th></tr></thead>
+    <tbody>
+      <tr><td><b>TUIP</b></td><td>&lt; 30 mL、無中葉 → 首選（強）</td><td>&lt; 30 cc、無中葉</td></tr>
+      <tr><td><b>TURP</b>（單極／雙極）</td><td>30–80 mL（強）</td><td>Strong（Grade A）</td></tr>
+      <tr><td><b>HoLEP／ThuLEP</b></td><td>HoLEP 可取代 TURP／開放手術（強）；Tm:YAG 切除與 TURP 相當（弱）</td><td>HoLEP、ThuLEP 皆 Strong（Grade A）</td></tr>
+      <tr><td><b>PVP</b></td><td>30–80 mL 與 TURP 相當（強）；抗凝血者 &lt; 80 mL（弱）</td><td>Strong（Grade B）</td></tr>
+      <tr><td><b>UroLift</b>（PUL）</td><td>&lt; 80 mL、無顯著中葉、想保留射精（強）</td><td>30–80 cc、無阻塞性中葉（Moderate, B）</td></tr>
+      <tr><td><b>Rezūm</b>（WVTT）</td><td>30–80 mL（強）</td><td>30–80 cc（Moderate, B）</td></tr>
+      <tr><td><b>Aquablation</b>（RWT）</td><td>30–80 mL（弱）；告知出血風險與缺乏長期資料（強）</td><td>30–80 cc（Moderate, B）；80–150 cc（Expert Opinion）</td></tr>
+      <tr><td><b>單純攝護腺切除</b>（開放／腹腔鏡／機械手臂）</td><td>&gt; 80 mL 且無法施行內視鏡剜除時（強）</td><td>&gt; 80 cc（Moderate, B）</td></tr>
+      <tr><td><b>PAE</b></td><td>可考慮（弱）；需泌尿科與介入放射科協同（強）</td><td>≥ 50 cc，Conditional（Grade B）</td></tr>
+      <tr><td><b>iTind</b>（TIPD）</td><td>未提及</td><td>25–75 cc、無阻塞性中葉（Expert Opinion）</td></tr>
+      <tr><td><b>抗凝血／出血風險</b></td><td>KTP／LBO（&lt; 80 mL）或 Tm:YAG（弱）；圖 4：雷射汽化或雷射切除</td><td>可選 HoLEP、ThuLEP、PVP 或 PAE</td></tr>
+    </tbody>
+  </table>
+  <p class="fig-note">AUA 2026 依據：Goueli R, et al. J Urol 2026;216(2):161–170（Part III, <a href="https://doi.org/10.1097/JU.0000000000005099" target="_blank" rel="noopener">DOI</a>）；強度為 AUA 自身分級，與 TUA「強／弱」不可直接等同。</p>
 
   <div class="callout warn">
-    <strong>禁忌</strong>：TUA 2024 明確建議「<b>勿使用肉毒桿菌素注射攝護腺治療 LUTS</b>」（強建議）。
+    <strong>禁忌</strong>：TUA 2026 明確建議「<b>勿使用肉毒桿菌素注射攝護腺治療 LUTS</b>」（強建議，p.125）。
   </div>
 </section>
 
@@ -1987,9 +2111,107 @@ ul.clean li{margin:4px 0}
   </figure>
 </section>
 
-<!-- §14 Videos -->
+<!-- §14 Nocturia (TUA 2026) -->
+<section id="nocturia">
+  <h2><span class="num">14</span>夜尿與共同照護 <span class="en">Nocturia · TUA 2026</span></h2>
+  <p class="lede">夜尿常不只是攝護腺的問題。TUA 2026（p.127–130）為男性 LUTS 合併夜尿另立評估流程與共照表，關鍵是用<b>排尿日誌</b>區分「多尿／夜間多尿」與「下泌尿道儲尿問題」。</p>
+
+  <h3>TUA 2026 圖 5：非神經性男性 LUTS 的夜尿評估 <span class="tref">p.127</span></h3>
+  <div class="flow">
+    <div class="flow-step"><b>初步評估（與圖 2 相同）</b><br>病史（含性功能）與症狀量表 · 尿液分析 · 身體檢查 · PSA（確診攝護腺癌會改變治療時）· 殘餘尿量</div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-branches">
+      <div class="flow-branch"><span class="cond">① DRE 異常／PSA 過高／血尿／慢性骨盆疼痛</span>依相關指引評估；依基本狀況或睡眠障礙提供共同照護</div>
+      <div class="flow-branch"><span class="cond">② 殘餘尿量過高</span>腎臟超音波 ± 肝腎功能評估 → 排尿日誌</div>
+      <div class="flow-branch"><span class="cond">③ 夜尿是否擾人？</span>是 → 攝護腺超音波 + 尿流速 → 排尿日誌<br>否 → 直接排尿日誌</div>
+    </div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-step"><b>排尿日誌（≥ 3 天）</b>— 判讀為三型</div>
+    <div class="flow-arrow">▼</div>
+    <div class="flow-branches">
+      <div class="flow-branch"><span class="cond">多尿症或夜間多尿（&gt; 800 mL／夜）</span>內科治療／睡眠障礙照護 → 行為治療 + 夜間多尿藥物（合成抗利尿激素 Desmopressin），共同照護</div>
+      <div class="flow-branch"><span class="cond">下泌尿道症狀</span>攝護腺／膀胱良性疾病 → 行為治療 + LUTS 藥物，或介入性治療</div>
+      <div class="flow-branch"><span class="cond">綜合型</span>兩條路徑同時處理</div>
+    </div>
+  </div>
+  <p class="fig-note">依 TUA 2026 原書圖 5 重新排版。原圖此處寫「肝腎功能評估」，圖 2 寫「腎功能評估」，照錄。</p>
+
+  <h3>夜尿的共同照護模式 <span class="tref">p.128</span></h3>
+  <p style="font-size:.92rem;margin:4px 0">TUA 強調：處理複雜病人時，針對致病原因詢問專家是必要的。</p>
+  <table>
+    <thead><tr><th>泌尿科</th><th>共同照護</th><th>內科</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>LUTS 的診斷</b><br>• 泌尿／LUTS 症狀評估<br>• 夜尿症狀指數<br>• 排尿日誌<br><br><b>保守治療</b><br>• 飲水與睡眠習慣建議（行為治療）<br>• 儲尿症狀藥物<br>• 排尿症狀藥物<br>• 自我間歇性導尿<br><br><b>介入治療</b><br>• 頑固性儲尿症狀<br>• 頑固性排尿症狀</td>
+        <td><b>保守治療</b><br>• 幫助睡眠的藥物<br>• 合成抗利尿激素（Desmopressin）</td>
+        <td><b>導致夜尿狀況的診斷</b><br>• 病人已知的疾病<br>• 睡眠障礙<br>• 多尿症的潛在因素<br><br><b>治療</b>：新診斷的初始治療、已知病情的適當治療<br><br><b>多尿相關疾病</b><br>• 腎臟：腎小管、腎絲球功能障礙<br>• 心血管：心臟、血管疾病<br>• 內分泌：尿崩症／糖尿病、影響排尿及尿鈉排泄的賀爾蒙<br>• 神經：腦下垂體與腎神經分布、自律神經失調<br>• 呼吸：阻塞型睡眠呼吸中止症<br>• 生化：血液滲透壓改變</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>TUA 2026 夜尿治療建議 <span class="tref">p.129</span></h3>
+  <table class="rec-table">
+    <thead><tr><th>項目</th><th>建議</th><th>強度</th><th>頁</th></tr></thead>
+    <tbody>
+      <tr><td>病因</td><td>治療需處理潛在因素：行為、全身狀況、睡眠障礙、下泌尿道功能異常或相關因素</td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+      <tr><td>生活型態</td><td>改變生活型態以減少夜尿量與次數、改善睡眠品質</td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+      <tr><td>Desmopressin（&lt; 65 歲）</td><td>明顯夜間多尿（睡眠時尿量 &gt; 800 mL／夜或 &gt; 全日 1/3）</td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+      <tr><td>Desmopressin（&gt; 65 歲）</td><td>夜間多尿導致夜尿 ≥ 2 次 → <b>低劑量</b></td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+      <tr><td>低血鈉篩檢</td><td>開始後第 3、7 天、1 個月，之後週期性篩檢，尤其 &gt; 65 歲或高風險者</td><td><span class="pill pill-strong">強</span></td><td>p.129</td></tr>
+      <tr><td>知情討論</td><td>與病人討論 Desmopressin 的好處與風險，尤其 &gt; 65 歲</td><td><span class="pill pill-strong">強</span></td><td>p.129</td></tr>
+      <tr><td>α-blocker</td><td>可用於 LUTS 合併夜尿</td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+      <tr><td>Antimuscarinic</td><td>可用於夜尿合併膀胱過動症</td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+      <tr><td>5ARI</td><td>可用於夜尿合併中重度 LUTS 且攝護腺 <b>&gt; 40 mL</b></td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+      <tr class="highlight-row"><td>PDE5i</td><td><b>不建議</b>用於治療夜尿</td><td><span class="pill pill-weak">弱</span></td><td>p.129</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info"><strong>年齡 65 歲分水嶺</strong>：&lt; 65 歲且明顯夜間多尿 → Desmopressin（弱）；&gt; 65 歲且夜間多尿致夜尿 ≥ 2 次 → <b>低劑量</b> Desmopressin（弱），並且<b>必須先討論好處與風險</b>（強）。注意：夜尿章節的 5ARI 門檻是 <b>&gt; 40 mL</b>，與藥物治療章節的 &gt; 30 mL 不同。</div>
+  <div class="callout warn"><strong>Desmopressin 低血鈉監測</strong>：p.129（強）寫「開始後第 <b>3、7 天</b>、<b>1 個月</b>及治療期間週期性篩檢」；p.130 寫「服用後 <b>1 星期、1 個月、3 個月內</b>評估血鈉，正常則定期複檢，<b>加量時重複</b>」。兩處時程不完全一致；教學上建議記較密集的組合（第 3、7 天 + 1 個月 + 3 個月），加量後重新計時（此整合為本站建議）。</div>
+
+  <div class="mini-quiz" data-mq="mq-noct"></div>
+</section>
+
+<!-- §15 Follow-up (TUA 2026) -->
+<section id="followup">
+  <h2><span class="num">15</span>治療後追蹤 <span class="en">Follow-up · TUA 2026</span></h2>
+  <p class="lede">TUA 2026 p.130「藥物治療效果評估」：開藥不是終點，要在固定時間點用 <b>IPSS、尿流速、殘尿量</b>評估療效與惡化。</p>
+  <div class="fu-grid">
+    <div class="fu-card"><div class="when">3 個月內</div>評估任何藥物的療效：IPSS · Qmax · PVR</div>
+    <div class="fu-card"><div class="when">6 個月</div>確認症狀沒有惡化、沒有出現需要手術的併發症<br><b>5ARI</b>：以此時的 PSA 作為新基準值</div>
+    <div class="fu-card"><div class="when">每年</div>持續確認無惡化／無手術適應症<br><b>5ARI 且餘命 &gt; 10 年</b>：定期 PSA，自新基準再升高 → 進一步檢查</div>
+    <div class="fu-card alt"><div class="when">Desmopressin</div>服用後 1 週、1 個月、3 個月內驗血鈉；正常則定期複檢；<b>加量時重複</b>（另見 §14）</div>
+  </div>
+  <div class="callout info"><strong>對照 AUA 2026</strong>：開始藥物後 <b>6 個月內</b>以標準化症狀分數與副作用再評估；手術後至少追蹤 <b>1 年</b>，PVR 與尿流速為選擇性檢查。</div>
+  <div class="callout tip"><strong>臨床判讀</strong>：5ARI 服藥約 6 個月後 PSA 約降一半。若之後 PSA 從最低點持續上升，或服藥後 PSA 未如預期下降，應懷疑攝護腺癌並進一步檢查（本站整理）。</div>
+</section>
+
+<!-- §16 TUA 2026 recommendation table -->
+<section id="tua-recs">
+  <h2><span class="num">16</span>TUA 2026 建議總表 <span class="en">All Recommendations · Chapter 7</span></h2>
+  <p class="lede">第 7 章 p.116–129 全部 <b id="rec-count">—</b> 條建議，可依主題與強度篩選。適合考前快速瀏覽，或查房時對照頁碼。</p>
+  <div class="flash-controls" id="rec-filters">
+    <button class="flash-tag-btn active" data-rf="all">全部</button>
+    <button class="flash-tag-btn" data-rf="eval">評估</button>
+    <button class="flash-tag-btn" data-rf="cons">保守</button>
+    <button class="flash-tag-btn" data-rf="drug">藥物</button>
+    <button class="flash-tag-btn" data-rf="surg">手術</button>
+    <button class="flash-tag-btn" data-rf="noct">夜尿</button>
+    <span style="flex:1"></span>
+    <button class="flash-tag-btn active" data-rs="all">強＋弱</button>
+    <button class="flash-tag-btn" data-rs="強">只看強</button>
+    <button class="flash-tag-btn" data-rs="弱">只看弱</button>
+  </div>
+  <table class="rec-table">
+    <thead><tr><th>主題</th><th>建議（本站精簡）</th><th>強度</th><th>頁</th></tr></thead>
+    <tbody id="rec-tbody"></tbody>
+  </table>
+  <p class="fig-note">出處：台灣泌尿科醫學會《泌尿科治療指引》2026 年版，第 7 章「非神經性男性下泌尿道症狀，包含良性攝護腺阻塞」，原書 p.115–130。建議文字為本站精簡，引用時請以原書為準。</p>
+</section>
+
+<!-- §17 Videos -->
 <section id="videos">
-  <h2><span class="num">14</span>教學影片 <span class="en">Surgical Video Library</span></h2>
+  <h2><span class="num">17</span>教學影片 <span class="en">Surgical Video Library</span></h2>
   <p class="lede">四支手術示範影片（來自臨床筆記 Notion 頁面）。概論影片已置於 §1 最上方。手術影片建議順序：TURP → TULEP → UroLift → Rezūm。</p>
 
   <div class="video-grid">
@@ -2059,8 +2281,8 @@ ul.clean li{margin:4px 0}
 
 <!-- §15 Quiz -->
 <section id="quiz">
-  <h2><span class="num">15</span>互動題庫 <span class="en">Self-Assessment</span></h2>
-  <p class="lede">15 題 BPH 相關考題：<b>10 題</b>來自近五年外科專科醫師考題（Q1–Q10），<b>5 題</b>來自近五年醫師國考泌尿科（Q11–Q15，右側藍色標籤標示年度題號）。選完按「檢查」即時看到正解與解析。</p>
+  <h2><span class="num">18</span>互動題庫 <span class="en">Self-Assessment</span></h2>
+  <p class="lede">25 題 BPH 相關考題：<b>10 題</b>來自近五年外科專科醫師考題（Q1–Q10），<b>5 題</b>來自近五年醫師國考泌尿科（Q11–Q15，右側藍色標籤標示年度題號），<b>10 題</b>依 TUA 2026 指引命題（Q16–Q25，標籤標示原書頁碼）。選完按「檢查」即時看到正解與解析。</p>
   <div id="quiz-container"></div>
   <div id="quiz-summary" style="margin-top:20px;padding:18px;background:var(--cream-warm);border-radius:10px;display:none;text-align:center">
     <div style="font-size:.88rem;color:var(--muted)">總成績</div>
@@ -2070,34 +2292,42 @@ ul.clean li{margin:4px 0}
 
 <!-- §16 Summary -->
 <section id="summary">
-  <h2><span class="num">16</span>速記 & 指引卡片 <span class="en">Guidelines + High-Yield Review</span></h2>
-  <p class="lede">30 張卡片整合 <b>TUA 2024 指引</b>（藍標）與 <b>高頻考點</b>（橘標）。切換「翻卡模式」可逐張記憶測試：先看題目，<b>點擊卡片</b>才顯示答案，強迫主動回想。</p>
+  <h2><span class="num">19</span>速記 & 指引卡片 <span class="en">Guidelines + High-Yield Review</span></h2>
+  <p class="lede">38 張卡片整合 <b>TUA 2026 指引</b>（藍標，附原書頁碼）與 <b>高頻考點</b>（橘標）。切換「翻卡模式」可逐張記憶測試：先看題目，<b>點擊卡片</b>才顯示答案，強迫主動回想。</p>
 
   <div class="flash-controls">
-    <button class="flash-tag-btn active" data-tag="all">全部 (30)</button>
-    <button class="flash-tag-btn" data-tag="tua">TUA 指引 (15)</button>
+    <button class="flash-tag-btn active" data-tag="all">全部 (38)</button>
+    <button class="flash-tag-btn" data-tag="tua">TUA 2026 (23)</button>
     <button class="flash-tag-btn" data-tag="hy">高頻考點 (15)</button>
     <button class="flash-tag-btn" id="toggle-mode" data-mode="cards" style="margin-left:auto">🎴 切到翻卡模式</button>
   </div>
 
   <!-- Mode A：靜態卡片檢視 -->
   <div class="summary-cards" id="sum-cards" data-filter="all">
-    <!-- TUA 指引 15 張 -->
-    <div class="summary-card" data-tag="tua"><div class="h">DRE ＋ 尿液 ＋ 病史</div><div class="b">首次評估三項必做 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">排尿日誌 ≥ 3 天</div><div class="b">儲尿/夜尿為主者必做 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">PSA</div><div class="b">診斷會改變治療時測 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">Qmax</div><div class="b">任何侵入性治療前 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">5ARI &gt; 30 mL</div><div class="b">作用起始 3–6 個月 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">Antimuscarinic + PVR</div><div class="b">PVR &gt; 150 mL 勿使用 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">PDE5i 低劑量</div><div class="b">不論有無 ED 皆可 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">α + 5ARI</div><div class="b">&gt; 30 mL 風險等級 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">UroLift</div><div class="b">&lt; 80 mL 無中葉保射精 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">Rezūm</div><div class="b">30–80 mL 強建議 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">Aquablation</div><div class="b">30–150 mL 強建議 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">攝護腺肉毒桿菌</div><div class="b">勿使用 <span class="pill pill-warn">TUA 強（反對）</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">Desmopressin 年齡 65 分水嶺</div><div class="b">&lt; 65 需多尿證據；&gt; 65 低劑量 <span class="pill pill-weak">TUA 弱</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">Na 監測</div><div class="b">Desmopressin 第 7 天 / 1 月 / 3 月 <span class="pill pill-strong">TUA 強</span></div></div>
-    <div class="summary-card" data-tag="tua"><div class="h">5ARI 後 PSA 新基準</div><div class="b">以服藥 6 個月後 PSA 為新基線 <span class="pill pill-strong">TUA 強</span></div></div>
+    <!-- TUA 2026 指引 23 張 -->
+    <div class="summary-card" data-tag="tua"><div class="h">DRE ＋ 尿液 ＋ 病史</div><div class="b">首次評估皆需包含 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.116</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">排尿日誌</div><div class="b">儲尿／夜尿為主者，至少 3 天 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.116</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">PSA 何時驗？</div><div class="b">PCa 診斷會改變治療，或可評估惡化風險時 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.116</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">尿流速 Qmax</div><div class="b">初評為弱；任何藥物或侵入性治療前為強 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.117</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">5ARI 門檻</div><div class="b">攝護腺 &gt; 30 mL 或 Qmax &lt; 15；告知 3–6 個月起效 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.120</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Antimuscarinic + PVR</div><div class="b">PVR &gt; 150 mL 勿使用 <span class="pill pill-weak">TUA 弱</span> <span class="tref">p.120</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">PDE5i</div><div class="b">中重度 LUTS 不論有無 ED 皆可 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.121</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">α + 5ARI</div><div class="b">中重度且攝護腺 &gt; 30 mL <span class="pill pill-strong">TUA 強</span> <span class="tref">p.121</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">α + PDE5i</div><div class="b">中重度且 &gt; 30 mL 或 Qmax &lt; 15 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.121</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">TUIP</div><div class="b">&lt; 30 mL、無中葉：手術首選 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.123</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">&gt; 80 mL 選術</div><div class="b">內視鏡剜除；無法剜除才開放／機械手臂 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.123</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">UroLift</div><div class="b">&lt; 80 mL、無顯著中葉、想保留射精 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.124</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Rezūm</div><div class="b">30–80 mL 中重度 LUTS <span class="pill pill-strong">TUA 強</span> <span class="tref">p.124</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Aquablation</div><div class="b">30–80 mL（弱）；須告知出血風險（強） <span class="pill pill-weak">TUA 弱</span> <span class="tref">p.125</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">PAE</div><div class="b">可考慮；須泌尿科＋介入放射科協同 <span class="pill pill-weak">TUA 弱</span> <span class="tref">p.125</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">攝護腺肉毒桿菌</div><div class="b">勿使用 <span class="pill pill-warn">TUA 強（反對）</span> <span class="tref">p.125</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">抗凝血／高心血管風險</div><div class="b">KTP／LBO 雷射（&lt; 80 mL）或 Tm:YAG <span class="pill pill-weak">TUA 弱</span> <span class="tref">p.124</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">高風險且無法麻醉</div><div class="b">攝護腺拉開術或支架置放術 <span class="pill pill-weak">TUA 圖 4</span> <span class="tref">p.126</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Desmopressin 65 歲分水嶺</div><div class="b">&lt; 65：夜間多尿 &gt; 800 mL 或 &gt; 1/3；&gt; 65：低劑量 <span class="pill pill-weak">TUA 弱</span> <span class="tref">p.129</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">Desmopressin 血鈉監測</div><div class="b">第 3、7 天＋1 個月＋定期 <span class="pill pill-strong">TUA 強</span> <span class="tref">p.129</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">夜尿不用 PDE5i</div><div class="b">不建議用於治療夜尿 <span class="pill pill-weak">TUA 弱</span> <span class="tref">p.129</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">藥物療效追蹤</div><div class="b">3 個月內評估；6 個月及每年追蹤（IPSS／Qmax／PVR） <span class="pill pill-weak">TUA 追蹤</span> <span class="tref">p.130</span></div></div>
+    <div class="summary-card" data-tag="tua"><div class="h">5ARI 後 PSA 新基準</div><div class="b">服藥 6 個月後 PSA；餘命 &gt; 10 年者定期追蹤 <span class="pill pill-weak">TUA 追蹤</span> <span class="tref">p.130</span></div></div>
 
     <!-- 高頻考點 15 張 -->
     <div class="summary-card" data-tag="hy"><div class="h">BPH 起源</div><div class="b">Transition Zone（TZ）</div></div>
@@ -2133,8 +2363,15 @@ ul.clean li{margin:4px 0}
 </div>
 
 <footer>
-  <div class="disclaimer">本教學內容整合 2024 TUA Guideline、EAU、AUA Guideline 及近五年台灣外科專科醫師考題。內容僅供醫學教育使用，實際臨床決策請依現行指引與個案情況判斷。</div>
-  <div>三軍總醫院 泌尿科 Urology · Chiang Pei-Jhang · 2026-04-23</div>
+  <div class="refs"><b>主要參考資料</b>
+    <ol>
+      <li>台灣泌尿科醫學會。《泌尿科治療指引》2026 年版，第 7 章：非神經性男性下泌尿道症狀，包含良性攝護腺阻塞（Management of Non-neurogenic Male LUTS, incl. BPO），p.115–130。</li>
+      <li>Goueli R, et al. Management of Lower Urinary Tract Symptoms Attributed to Benign Prostatic Hyperplasia: AUA Guideline (2026) Part I–III. J Urol. 2026;216(2):143–170. <a href="https://doi.org/10.1097/JU.0000000000005097" target="_blank" rel="noopener">Part I</a> · <a href="https://doi.org/10.1097/JU.0000000000005098" target="_blank" rel="noopener">Part II</a> · <a href="https://doi.org/10.1097/JU.0000000000005099" target="_blank" rel="noopener">Part III</a></li>
+      <li>EAU Guidelines on the Management of Non-neurogenic Male LUTS, 2026 edition. <a href="https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts" target="_blank" rel="noopener">uroweb.org</a></li>
+    </ol>
+  </div>
+  <div class="disclaimer">本教學內容以 TUA 2026 泌尿科治療指引為主軸，整合 EAU 2026、AUA 2026 Guideline 及近五年台灣外科專科醫師考題。內容僅供醫學教育使用，實際臨床決策請依現行指引與個案情況判斷。</div>
+  <div>三軍總醫院 泌尿科 Urology · Chiang Pei-Jhang · 2026-12-07</div>
 </footer>
 
 <script>
@@ -2307,25 +2544,25 @@ const decResults={
     badge:'TERMINAL · VASOPRESSIN ANALOGUE',
     title:'合成抗利尿激素 Desmopressin',
     body:'夜間多尿症（睡眠時夜尿量 &gt; 800 mL 或 &gt; 日總尿量 1/3）→ 投予 desmopressin 減少夜間尿量。',
-    drugs:'<b>代表藥</b>：Desmopressin（Minirin）。<br><b>注意</b>：&lt; 65 歲需明確多尿證據；&gt; 65 歲用低劑量 + 治療後第 7 天、1 個月、3 個月監測血鈉（TUA 2024 強建議）。'
+    drugs:'<b>代表藥</b>：Desmopressin（Minirin）。<br><b>注意</b>：&lt; 65 歲且明顯夜間多尿可用；&gt; 65 歲用低劑量。TUA 2026 強建議開始後第 3、7 天及 1 個月篩檢低血鈉，之後定期追蹤（p.129）。'
   },
   'r-storage':{
     badge:'TERMINAL · STORAGE-TARGETED',
     title:'Antimuscarinic 或 β3-Agonist',
     body:'儲尿症狀（頻尿、尿急、急迫性失禁）為主 → 作用於膀胱的藥物。',
-    drugs:'<b>Antimuscarinic</b>：Solifenacin 5–10 mg、Tolterodine、Fesoterodine、Darifenacin。<br><b>β3-agonist</b>：Mirabegron 25–50 mg、Vibegron 75 mg。<br><b>⚠️ 警告</b>：PVR &gt; 150 mL 禁用 antimuscarinic（TUA 2024）。'
+    drugs:'<b>Antimuscarinic</b>：Solifenacin 5–10 mg、Tolterodine、Fesoterodine、Darifenacin。<br><b>β3-agonist</b>：Mirabegron 25–50 mg、Vibegron 75 mg。<br><b>⚠️ 警告</b>：PVR &gt; 150 mL 勿用 antimuscarinic（TUA 2026 p.120，弱）。'
   },
   'r-alpha':{
     badge:'TERMINAL · α1 / PDE5I',
     title:'α1-Blocker 或 PDE5 抑制劑',
     body:'攝護腺不大（≤ 40 mL）或不需要長期治療 → 作用於平滑肌的快效藥物。',
-    drugs:'<b>α1-blocker</b>：Tamsulosin 0.2–0.4 mg、Silodosin 4 mg bid、Alfuzosin 10 mg。<br><b>PDE5I</b>：Tadalafil 5 mg/day。起效數天內。<br><b>合併 ED 時</b>：PDE5I 為一石二鳥選擇（TUA 2024 強建議：不論有無 ED 皆可用低劑量 PDE5I）。'
+    drugs:'<b>α1-blocker</b>：Tamsulosin 0.2–0.4 mg、Silodosin 4 mg bid、Alfuzosin 10 mg。<br><b>PDE5I</b>：Tadalafil 5 mg/day。起效數天內。<br><b>合併 ED 時</b>：PDE5I 為一石二鳥選擇（TUA 2026 強建議：中重度 LUTS 不論有無 ED 皆可使用 PDE5 抑制劑，p.121）。'
   },
   'r-5ari':{
     badge:'TERMINAL · LONG-TERM 5ARI ± α1/PDE5I',
     title:'5α-Reductase Inhibitor ± α1-Blocker / PDE5I',
     body:'攝護腺 &gt; 40 mL 且需長期治療 → 5ARI 縮小腺體 + α1-blocker 快速症狀改善（CombAT 黃金組合）。',
-    drugs:'<b>5ARI</b>：Finasteride 5 mg 或 Dutasteride 0.5 mg（需 <b>3–6 個月</b>起效）。<br><b>＋ α1-blocker</b>：Tamsulosin 0.4 mg 加速症狀改善。<br><b>PSA 注意</b>：5ARI 使 PSA 下降約 50%，以服藥 <b>6 個月後 PSA 作為新基準</b>（TUA 2024）。<br><b>若仍有殘餘儲尿症狀</b> → 加 antimuscarinic 或 β3-agonist。'
+    drugs:'<b>5ARI</b>：Finasteride 5 mg 或 Dutasteride 0.5 mg（需 <b>3–6 個月</b>起效）。<br><b>＋ α1-blocker</b>：Tamsulosin 0.4 mg 加速症狀改善。<br><b>PSA 注意</b>：5ARI 使 PSA 下降約 50%，以服藥 <b>6 個月後 PSA 作為新基準</b>（TUA 2026 p.130）。<br><b>若仍有殘餘儲尿症狀</b> → 加 antimuscarinic 或 β3-agonist。'
   }
 };
 let decPath=[];
@@ -2366,7 +2603,7 @@ function renderDecPath(){
 }
 function initDec(){decPath=[];renderDec('start');}
 document.addEventListener('click',e=>{
-  if(e.target.matches('.dec-btn')){
+  if(e.target.matches('.dec-btn:not(.tdec)')){
     decPath.push(e.target.dataset.ansText);
     renderDec(e.target.dataset.next);
   }else if(e.target.matches('#dec-reset')){
@@ -2465,7 +2702,7 @@ const quiz=[
          '長期使用 5α-reductase inhibitor（5-ARI）',
          '前晚食用高脂肪類食物'],
    ans:[3],
-   ex:'D ✅ 飲食不直接影響 PSA。其餘皆會：<br>A 導尿管置放或器械操作會暫時升高 PSA。<br>B UTI／攝護腺炎會顯著升高 PSA。<br>C <b>5-ARI 使 PSA 下降約 50%</b>（TUA 2024 強建議：以服藥 6 個月後 PSA 為新基準，日後再升高須進一步檢查）。'},
+   ex:'D ✅ 飲食不直接影響 PSA。其餘皆會：<br>A 導尿管置放或器械操作會暫時升高 PSA。<br>B UTI／攝護腺炎會顯著升高 PSA。<br>C <b>5-ARI 使 PSA 下降約 50%</b>（TUA 2026 p.130：以服藥 6 個月後 PSA 為新基準，日後再升高須進一步檢查）。'},
 
   {q:'經尿道前列腺切除手術時，由尿道口起依序會看到哪些組織？',
    src:'醫師國考 113-68',type:'single',
@@ -2474,7 +2711,58 @@ const quiz=[
          '陰莖段尿道 → 肥大的前列腺組織 → 尿道外括約肌 → 尿道內括約肌',
          '陰莖段尿道 → 尿道外括約肌 → 膀胱頸 → 肥大的前列腺組織'],
    ans:[0],
-   ex:'A ✅ 由 urethral meatus 往膀胱方向的解剖順序：陰莖部尿道 → <b>尿道外括約肌（membranous urethra）→ 精阜（verumontanum，重要地標）→ 肥大的攝護腺組織（TZ）→ 膀胱頸</b>。<b>精阜是 TURP 時切除範圍的遠端界線</b> — 不可越過，否則會傷及外括約肌造成永久失禁。'}
+   ex:'A ✅ 由 urethral meatus 往膀胱方向的解剖順序：陰莖部尿道 → <b>尿道外括約肌（membranous urethra）→ 精阜（verumontanum，重要地標）→ 肥大的攝護腺組織（TZ）→ 膀胱頸</b>。<b>精阜是 TURP 時切除範圍的遠端界線</b> — 不可越過，否則會傷及外括約肌造成永久失禁。'},
+  /* === TUA 2026 指引題（第 7 章 p.115–130） === */
+  {q:'68 歲男性，IPSS 19 分，以頻尿、急尿為主，PVR 180 mL。依 TUA 2026，下列處置何者<b>最不恰當</b>？',
+   src:'TUA 2026 p.120',type:'single',
+   opts:['安排至少 3 天的排尿日誌','單獨開立 antimuscarinic 改善儲尿症狀','考慮 β3-agonist（如 Mirabegron）','開始藥物治療前先做尿流速檢查'],
+   ans:[1],
+   ex:'B ❌ TUA p.120：殘尿量 &gt; 150 mL 勿使用抗膽鹼藥物（弱）。<br>A ✅ 儲尿為主者建議排尿日誌 ≥ 3 天（強，p.116）。<br>C ✅ 儲尿為主的中重度 LUTS 可用 β3-agonist（弱，p.120）；TUA 未以 PVR 限制 β3，但仍須追蹤殘尿。<br>D ✅ 接受任何藥物或侵入性治療前施行尿流速（強，p.117）。'},
+  {q:'62 歲男性，中重度 LUTS 藥物治療無效。經直腸超音波攝護腺 24 mL，膀胱鏡無中葉。依 TUA 2026，手術首選為何？',
+   src:'TUA 2026 p.123',type:'single',
+   opts:['經尿道攝護腺切開術（TUIP）','HoLEP','開放式攝護腺摘除術','Aquablation','PAE'],
+   ans:[0],
+   ex:'TUA p.123（強）：攝護腺 &lt; 30 mL、無中葉肥大、中重度 LUTS → <b>TUIP 為手術首選</b>。切開膀胱頸即可解除出口阻塞，不需減少體積；逆行射精率也低於 TURP。'},
+  {q:'依 TUA 2026，下列哪些評估屬於「強」建議？',
+   src:'TUA 2026 p.116–117',type:'multi',
+   opts:['常規測量殘餘尿量','初步評估時施行尿流速','接受任何藥物或侵入性治療前施行尿流速','上泌尿道超音波','考慮手術治療時安排攝護腺影像檢查'],
+   ans:[0,2,4],
+   ex:'A 強；B 弱；C 強；D 弱；E 強（藥物治療前的攝護腺影像僅為弱）。<br>重點：同一項檢查（尿流速、攝護腺影像）會因「時機」不同而有不同強度。'},
+  {q:'80 歲男性，嚴重主動脈瓣狹窄（高手術風險），可接受麻醉，但因冠狀動脈支架無法停用雙重抗血小板。攝護腺 55 mL，反覆尿滯留。依 TUA 2026 圖 4，較適合的術式是？',
+   src:'TUA 2026 p.124、126',type:'single',
+   opts:['單極 TURP','開放式攝護腺摘除術','雷射汽化術（PVP）或雷射切除術','Aquablation','TUIP'],
+   ans:[2],
+   ex:'圖 4：高風險、能麻醉、但<b>無法停止抗凝血／抗血小板</b> → 雷射汽化術、雷射切除術。p.124 也建議 80 W KTP、120／180 W LBO（&lt; 80 mL）及 Tm:YAG 可用於服用抗凝血劑或高心血管風險者（弱）。Aquablation 須告知出血風險（強），不適合此情境。'},
+  {q:'88 歲男性，嚴重 COPD 無法接受麻醉，因 BPH 長期留置導尿管。依 TUA 2026 圖 4，可考慮哪一組術式？',
+   src:'TUA 2026 p.126',type:'single',
+   opts:['HoLEP','攝護腺拉開術（UroLift）或支架置放術','雙極 TURP','機械手臂攝護腺腺瘤切除術'],
+   ans:[1],
+   ex:'圖 4：高風險且<b>手術時無法麻醉</b> → 攝護腺拉開術、支架置放術。UroLift 可在局部麻醉下完成，但仍須符合 TUA p.124 的條件（&lt; 80 mL、無顯著中葉）；慢性尿滯留者的效果證據有限，須個別評估。'},
+  {q:'72 歲男性，每晚夜尿 3 次。3 天排尿日誌顯示夜間尿量占全日 42%，血鈉正常。依 TUA 2026，下列何者正確？',
+   src:'TUA 2026 p.128–129',type:'multi',
+   opts:['可考慮低劑量 Desmopressin（弱建議）','使用前應與病人討論好處與風險（強建議）','開始後第 3、7 天及 1 個月須篩檢低血鈉（強建議）','PDE5 抑制劑是夜尿的建議用藥','應同時評估睡眠障礙、心衰竭等多尿潛在因素'],
+   ans:[0,1,2,4],
+   ex:'D ❌ TUA p.129 不建議以 PDE5 抑制劑治療夜尿（弱）。<br>E ✅ 夜尿共照模式（p.128）：內科評估睡眠障礙與多尿的潛在因素（心血管、內分泌、腎臟、OSA…）。<br>&gt; 65 歲夜間多尿致夜尿 ≥ 2 次 → 低劑量 Desmopressin（弱）＋討論風險（強）＋血鈉監測（強）。'},
+  {q:'65 歲男性，攝護腺 60 mL，開始 Dutasteride + Tamsulosin，預期餘命 &gt; 10 年。依 TUA 2026，PSA 應如何追蹤？',
+   src:'TUA 2026 p.130',type:'single',
+   opts:['停藥後才需要檢查 PSA','以服藥 6 個月後的 PSA 為新基準值，之後定期追蹤，再升高須進一步檢查','服藥後 PSA 不需校正，直接以 4 ng/mL 為切點','服用 5ARI 者不建議再驗 PSA'],
+   ans:[1],
+   ex:'TUA p.130：5ARI 使用者若餘命 &gt; 10 年，建議定期 PSA，並以<b>服藥 6 個月後</b>的 PSA 作為新基準值；日後再升高須進一步檢查。5ARI 約使 PSA 下降一半，不能直接套用未服藥者的切點。'},
+  {q:'關於 TUA 2026 對 Aquablation（水刀切除術）的建議，何者正確？',
+   src:'TUA 2026 p.125',type:'single',
+   opts:['30–150 mL 強建議','30–80 mL 弱建議，且須告知出血風險與缺乏長期追蹤數據（強）','僅限攝護腺 &gt; 80 mL','不建議使用'],
+   ans:[1],
+   ex:'TUA p.125：30–80 mL 中重度 LUTS 可提供 Aquablation（弱）；並須告知病人流血風險與缺乏長期追蹤數據（強）。<br>注意：「30–150 mL」是 AUA 的範圍（30–80 cc Moderate；80–150 cc Expert Opinion），不是 TUA 的建議。'},
+  {q:'依 TUA 2026，下列哪一位即將接受手術的病人<b>不屬於</b>建議術前做膀胱壓力流速檢查的情境？',
+   src:'TUA 2026 p.118',type:'single',
+   opts:['以排尿症狀為主，Qmax 8 mL/s','解尿量 140 mL','以排尿症狀為主，殘餘尿量 350 mL','76 歲，Qmax 12 mL/s、解尿量 250 mL、PVR 80 mL，過去未接受治療','46 歲，以排尿症狀為主'],
+   ans:[3],
+   ex:'TUA p.118 六大情境（弱）：① 特殊考量需評估機轉 ② LUTS 治療（含侵入性）後無改善 ③ Qmax &lt; 10 mL/s ④ 解尿量 ≤ 150 mL ⑤ PVR &gt; 300 mL ⑥ 年齡 &gt; 80 或 &lt; 50 歲。D 皆不符合。'},
+  {q:'依 TUA 2026，下列何者是「強烈反對」的治療？',
+   src:'TUA 2026 p.121–125',type:'single',
+   opts:['攝護腺動脈栓塞術（PAE）','肉毒桿菌素注射攝護腺','Tm:YAG 雷射切除','α-blocker + β3-agonist 合併治療'],
+   ans:[1],
+   ex:'B ✅ 勿使用肉毒桿菌素注射攝護腺治療 LUTS（強，p.125）。<br>A PAE：可考慮（弱），且須泌尿科與介入放射科協同（強）。<br>C Tm:YAG：與 TURP 相當（弱）。<br>D α + β3：儲尿症狀效果優於單一治療（弱，p.121）。'}
 ];
 const qc=document.getElementById('quiz-container');
 quiz.forEach((item,idx)=>{
@@ -2739,6 +3027,20 @@ const miniQuizzes={
     ans:[2],
     ex:'C 錯誤：選擇性 α1-blocker（Tamsulosin、Silodosin）主要作用於 <b>α1A 受體</b>（攝護腺表現最多），非 α1d。選擇性高 → 血壓副作用少、射精異常相對常見（尤其 Silodosin）。'
   },
+  'mq-noct':{
+    q:'依 TUA 2026，下列哪一類藥物<b>不建議</b>用於治療夜尿？',
+    src:'TUA 2026 p.129',type:'single',
+    opts:['α-blocker（LUTS 合併夜尿）','Antimuscarinic（夜尿合併膀胱過動症）','5ARI（中重度 LUTS 且攝護腺 &gt; 40 mL）','PDE5 抑制劑'],
+    ans:[3],
+    ex:'TUA p.129：A、B、C 皆為「可用」（弱）；<b>PDE5 抑制劑不建議用於治療夜尿</b>（弱）。另外注意夜尿章節的 5ARI 門檻是 &gt; 40 mL，與一般 LUTS 的 &gt; 30 mL 不同。'
+  },
+  'mq-tua-surg':{
+    q:'攝護腺 110 mL、中重度 LUTS，醫院<b>無法</b>施行內視鏡攝護腺剜除術。依 TUA 2026，建議？',
+    src:'TUA 2026 p.123',type:'single',
+    opts:['單極 TURP','開放式攝護腺摘除術或機械手臂輔助腹腔鏡腺瘤切除術','UroLift','TUIP'],
+    ans:[1],
+    ex:'TUA p.123（強）：&gt; 80 mL 首先提供內視鏡剜除或經尿道雷射切（剜）除；<b>欠缺內視鏡剜除時</b>，提供開放式攝護腺摘除術或機械手臂輔助腹腔鏡腺瘤切除術。UroLift 限 &lt; 80 mL；TUIP 用於 &lt; 30 mL。'
+  },
   'mq-surg':{
     q:'下列何者<b>不是</b> BPH 的手術絕對適應症？',
     src:'醫師國考 112-67',type:'single',
@@ -2788,6 +3090,192 @@ document.addEventListener('click',e=>{
     <div><b>正解：</b>${correct.map(i=>String.fromCharCode(65+i)).join('、')}</div>
     <div style="margin-top:4px"><b>解析：</b>${q.ex}</div>`;
 });
+
+/* ========== TUA 2026 圖 3 決策器 ========== */
+const tuaTree={
+  start:{q:'症狀是否擾人？',qen:'Bothersome symptoms?',opts:[{label:'否 No',ans:'不擾人',next:'t-obs'},{label:'是 Yes',ans:'擾人',next:'q-np'}]},
+  'q-np':{q:'是否以夜間多尿為主？',qen:'Predominant nocturnal polyuria?',opts:[{label:'是 Yes',ans:'夜間多尿',next:'t-np'},{label:'否 No',ans:'非夜間多尿',next:'q-stor'}]},
+  'q-stor':{q:'是否以儲尿症狀為主？',qen:'Predominant storage symptoms?',opts:[{label:'是 Yes',ans:'儲尿為主',next:'t-stor'},{label:'否 No',ans:'非儲尿為主',next:'q-vol'}]},
+  'q-vol':{q:'攝護腺是否 &gt; 30 mL？',qen:'Prostate volume > 30 mL?（EAU 用 40 mL）',opts:[{label:'否 No',ans:'≤ 30 mL',next:'t-alpha'},{label:'是 Yes',ans:'&gt; 30 mL',next:'q-long'}]},
+  'q-long':{q:'是否需要長期治療？',qen:'Long-term treatment?',opts:[{label:'是 Yes',ans:'長期',next:'t-5ari'},{label:'否 No',ans:'短期',next:'t-short'}]}
+};
+const tuaRes={
+  't-obs':{badge:'TUA 圖 3 · 觀察',title:'觀察 ± 衛教 ± 生活方式改善',body:'輕／中度症狀且困擾極少 → 只需觀察追蹤（強，p.120）。',drugs:'<b>處置</b>：1. 觀察　2. ± 衛教　3. ± 生活方式改善。生活方式建議應在任何治療前或同時提供（強，p.120）。'},
+  't-np':{badge:'TUA 圖 3 · 夜間多尿',title:'衛教 + 生活方式改善 ± 合成抗利尿激素',body:'以夜間多尿為主：先衛教與生活方式改善。',drugs:'<b>夜尿量 &gt; 800 mL／夜或 &gt; 全天尿量 1/3</b> → 可考慮 vasopressin analog（<b>Desmopressin</b>）。<br>&lt; 65 歲（弱）；&gt; 65 歲用低劑量（弱），須先討論風險（強），並於第 3、7 天及 1 個月篩檢低血鈉（強，p.129）。詳見 §14。'},
+  't-stor':{badge:'TUA 圖 3 · 儲尿為主',title:'衛教 + 生活方式 ± Antimuscarinic／β3-agonist',body:'以頻尿、急尿、急迫性失禁等儲尿症狀為主。',drugs:'<b>Antimuscarinic</b>（Solifenacin、Tolterodine、Fesoterodine…）：中重度儲尿為主（強，p.120）；<b>PVR &gt; 150 mL 勿用</b>（弱）。<br><b>β3-agonist</b>（Mirabegron、Vibegron）：儲尿為主的中重度 LUTS（弱，p.120）。<br>單藥不足 → 可合併 α-blocker（p.121），注意殘尿。'},
+  't-alpha':{badge:'TUA 圖 3 · ≤ 30 mL',title:'衛教 + 生活方式 ± α-blocker ± PDE5i',body:'攝護腺不大（≤ 30 mL）、以排尿症狀為主。',drugs:'<b>α1-blocker</b>（Tamsulosin、Silodosin、Alfuzosin、Doxazosin）：中重度 LUTS（強，p.120）。<br><b>PDE5i</b>（Tadalafil 5 mg/day）：不論有無 ED（強，p.121）。<br><b>仍有殘餘症狀</b> → 加上 antimuscarinic 或 β3-agonist（圖 3）。'},
+  't-short':{badge:'本站補充 · 原圖未畫此分支',title:'可比照 ≤ 30 mL 路徑：α-blocker ± PDE5i',body:'TUA 圖 3 在「長期治療」只畫出「是」的分支。不打算長期服藥者，可比照左側路徑，以起效快的 α-blocker ± PDE5i 為主。',drugs:'⚠️ 此結果為本站依臨床邏輯補充，非 TUA 原圖內容。5ARI 須 3–6 個月才起效（p.120），短期使用意義有限。'},
+  't-5ari':{badge:'TUA 圖 3 · &gt; 30 mL 長期',title:'± 5ARI ± α-blocker ± PDE5i',body:'攝護腺 &gt; 30 mL 且需長期治療。',drugs:'<b>5ARI</b>（Finasteride 5 mg、Dutasteride 0.5 mg）：&gt; 30 mL 或 Qmax &lt; 15 mL/s（強）；告知起效需 3–6 個月。<br><b>α + 5ARI</b>：中重度且 &gt; 30 mL（強，p.121）。<br><b>α + PDE5i</b>：&gt; 30 mL 或 Qmax &lt; 15 mL/s（強，p.121）。<br><b>PSA</b>：以服藥 6 個月後為新基準（p.130）。'}
+};
+function makeTree(tree,res,pathId,bodyId){
+  const body=document.getElementById(bodyId);
+  const ctr=document.getElementById(pathId);
+  if(!body||!ctr)return;
+  let path=[];
+  function render(id){
+    if(tree[id]){
+      const s=tree[id];
+      body.innerHTML=`<div class="decision-card"><div class="decision-q">${s.q}</div><div class="decision-qen">${s.qen}</div><div class="decision-opts">${s.opts.map(o=>`<button class="dec-btn tdec" data-next="${o.next}" data-ans-text="${o.ans}">${o.label}</button>`).join('')}</div></div>`;
+    }else if(res[id]){
+      const r=res[id];
+      body.innerHTML=`<div class="decision-result"><span class="result-badge">${r.badge}</span><div class="result-title">${r.title}</div><div class="result-body">${r.body}</div><div class="result-drugs">${r.drugs}</div><button class="decision-reset tdec-reset">🔄 重新決策</button></div>`;
+    }
+    ctr.innerHTML=path.length?path.map((p,i)=>`<span class="path-chip">Q${i+1}: <span class="v">${p}</span></span>`+(i<path.length-1?'<span class="path-arrow">→</span>':'')).join(''):'<span class="path-chip prompt">👇 開始回答問題</span>';
+  }
+  body.addEventListener('click',e=>{
+    const b=e.target.closest('.tdec');
+    if(b){path.push(b.dataset.ansText);render(b.dataset.next);return;}
+    if(e.target.closest('.tdec-reset')){path=[];render('start');}
+  });
+  render('start');
+}
+makeTree(tuaTree,tuaRes,'t-path','t-body');
+
+/* ========== TUA 2026 圖 4 手術選擇器 ========== */
+const surgP={
+  tuip:{n:'經尿道攝護腺切開術（TUIP）',t:'&lt; 30 mL、無中葉 → 手術首選（強，p.123）'},
+  turp:{n:'經尿道攝護腺刮除術（TURP，單極／雙極）',t:'30–80 mL（強，p.123）'},
+  laserres:{n:'雷射切除／剜除術（如 HoLEP、ThuLEP）',t:'Ho:YAG 可取代 TURP／開放手術（強，p.123）；Tm:YAG 與 TURP 相當（弱，p.124）'},
+  bipolar:{n:'雙極切除術／雙極氣化',t:'30–80 mL 雙極氣化（強，p.123）'},
+  pvp:{n:'雷射汽化術（PVP：80 W KTP、120／180 W LBO）',t:'30–80 mL 與 TURP 相當（強，p.124）'},
+  pul:{n:'攝護腺拉開術（UroLift）',t:'&lt; 80 mL、無顯著中葉、想保留射精（強，p.124）'},
+  rezum:{n:'水蒸氣消融術（Rezūm）',t:'30–80 mL（強，p.124）'},
+  aqua:{n:'水刀切除術（Aquablation）',t:'30–80 mL（弱）；須告知出血風險與缺乏長期數據（強，p.125）'},
+  simple:{n:'開放式或機械手臂攝護腺腺瘤切除術',t:'&gt; 80 mL 且無法施行內視鏡剜除時（強，p.123）'},
+  holep:{n:'HoLEP（鈥雷射攝護腺剜除）',t:'&gt; 80 mL 首先考慮內視鏡剜除（強，p.123）'},
+  thu:{n:'銩雷射切除術（Tm:YAG）',t:'結果與 TURP 相當（弱，p.124）'},
+  stent:{n:'攝護腺支架置放術',t:'僅見於圖 4「高風險、無法麻醉」分支；第 7 章文字未另列建議'}
+};
+const surgLists={lt30:['tuip','turp'],mid:['turp','laserres','bipolar','pvp','pul','rezum','aqua'],gt80:['simple','holep','pvp','thu','turp','aqua'],ac:['pvp','laserres'],noanes:['pul','stent']};
+function surgSel(){
+  const g=id=>document.getElementById(id);
+  if(!g('st-out'))return;
+  const risk=g('st-risk').value,anes=g('st-anes').value,ac=g('st-ac').value,vol=+g('st-vol').value,ml=g('st-ml').value,ej=g('st-ej').value;
+  g('st-vol-val').textContent=vol+' mL';
+  g('st-anes').disabled=risk==='low';
+  g('st-ac').disabled=risk==='low'||anes==='no';
+  const path=[risk==='low'?'低風險':'高風險'];
+  let key=null;
+  if(risk==='high'){
+    path.push(anes==='yes'?'能麻醉':'無法麻醉');
+    if(anes==='no')key='noanes';
+    else{path.push(ac==='yes'?'可停抗凝／抗血小板':'無法停抗凝／抗血小板');if(ac==='no')key='ac';}
+  }
+  if(!key){key=vol<30?'lt30':(vol<=80?'mid':'gt80');path.push(vol<30?'&lt; 30 mL':(vol<=80?'30–80 mL':'&gt; 80 mL'));}
+  const bad=s=>`<span class="pill pill-warn">${s}</span>`,good=s=>`<span class="pill pill-strong">${s}</span>`,info=s=>`<span class="pill pill-weak">${s}</span>`;
+  const items=surgLists[key].map(k=>{
+    const p=surgP[k],f=[];
+    if(k==='pul'){if(ml==='yes')f.push(bad('有顯著中葉：不符 TUA 條件'));if(vol>=80)f.push(bad('≥ 80 mL：超出 TUA 條件'));if(ej==='yes')f.push(good('保留射精'));}
+    if(k==='tuip'&&ml==='yes')f.push(bad('有中葉：非首選條件'));
+    if(k==='pvp'&&key==='ac'&&vol>=80)f.push(bad('抗凝者 KTP／LBO 限 &lt; 80 mL；可考慮 Tm:YAG（弱）'));
+    if(k==='pvp'&&key==='gt80')f.push(info('圖 4 列於 &gt; 80 mL；文字建議涵蓋 30–80 mL'));
+    if(k==='aqua'&&key==='gt80')f.push(info('圖 4 列於 &gt; 80 mL；文字建議僅涵蓋 30–80 mL'));
+    if((k==='rezum'||k==='aqua')&&ej==='yes')f.push(good('射精保留較佳*'));
+    if(['turp','holep','laserres','thu','simple'].includes(k)&&ej==='yes')f.push(bad('逆行射精常見'));
+    return `<li><b>${p.n}</b> ${f.join(' ')}<br><span style="color:var(--muted);font-size:.86em">TUA：${p.t}</span></li>`;
+  }).join('');
+  const notes=[];
+  if(key==='ac')notes.push('p.124：服用抗凝血劑或高心血管風險者，可用 80 W KTP、120／180 W LBO（攝護腺 &lt; 80 mL，弱）或 Tm:YAG（弱）。AUA 2026：可選 HoLEP、ThuLEP、PVP 或 PAE。');
+  if(key==='noanes')notes.push('UroLift 可在局部麻醉下完成，但仍須符合 &lt; 80 mL、無顯著中葉；長期導尿者效果證據有限，須個別評估（本站補充）。');
+  if(key==='lt30'&&ml==='no')notes.push('&lt; 30 mL 且無中葉：TUIP 為 TUA 強建議的手術首選。');
+  notes.push('圖 4 未列 <b>PAE</b>：TUA p.125 對希望微創、可接受效果較 TURP 差者可考慮（弱），並須由泌尿科與介入放射科共同評估（強）。');
+  if(ej==='yes')notes.push('* 射精保留的比較為本站依文獻整理，非 TUA 原文；TUA 文字中只有 UroLift 明確以「想保有射精功能」為適應條件。');
+  const chips=path.map((p,i)=>`<span class="path-chip">${i===0?'':'→ '}<span class="v">${p}</span></span>`).join(' ');
+  g('st-out').innerHTML=`<div style="margin-bottom:8px">${chips}</div><div class="rec">TUA 圖 4 建議術式</div><ul class="clean">${items}</ul><div style="font-size:.86rem;color:var(--slate);margin-top:8px">${notes.map(n=>'• '+n).join('<br>')}</div>`;
+}
+['st-risk','st-anes','st-ac','st-vol','st-ml','st-ej'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){el.addEventListener('input',surgSel);el.addEventListener('change',surgSel);}
+});
+surgSel();
+
+/* ========== TUA 2026 建議總表 ========== */
+const tuaRecs=[
+  ['eval','病史：包含內科病史的詢問','強','116'],
+  ['eval','首次評估或治療中再評估：使用有信度的症狀問卷及生活品質問卷','強','116'],
+  ['eval','以儲尿或夜尿為主者：包含排尿日誌','強','116'],
+  ['eval','排尿日誌至少記錄 3 天','強','116'],
+  ['eval','身體檢查（包括肛診 DRE）','強','116'],
+  ['eval','尿液檢查','強','116'],
+  ['eval','PSA：攝護腺癌診斷會改變治療，或有助評估 BPH 惡化風險時','強','116'],
+  ['eval','疑似腎受損（病史／理學檢查、腎水腫、考慮手術）時評估腎功能','強','116'],
+  ['eval','殘餘尿量列為常規檢查','強','117'],
+  ['eval','初步評估時施行尿流速','弱','117'],
+  ['eval','接受任何藥物或侵入性治療前施行尿流速','強','117'],
+  ['eval','上泌尿道超音波','弱','117'],
+  ['eval','藥物治療前安排攝護腺影像，以利選藥','弱','117'],
+  ['eval','考慮手術時安排攝護腺影像','強','117'],
+  ['eval','微創或手術前，若結果可能改變治療：尿道膀胱鏡','弱','117'],
+  ['eval','評估 BOO 時，不要以非侵入性檢查取代壓力流速檢查','弱','117'],
+  ['eval','曾治療失敗或接受侵入性治療者：壓力流速檢查','弱','117'],
+  ['eval','術前壓力流速檢查六情境：特殊考量、治療無效、Qmax &lt; 10、解尿量 ≤ 150 mL、PVR &gt; 300 mL、年齡 &gt; 80 或 &lt; 50','弱','118'],
+  ['cons','輕／中度症狀且困擾極少：只需觀察追蹤','強','120'],
+  ['cons','治療前或同時提供生活方式改善建議','強','120'],
+  ['drug','α-blocker 改善中重度 LUTS','強','120'],
+  ['drug','5ARI：攝護腺 &gt; 30 mL 或 Qmax &lt; 15 mL/s；告知 3–6 個月起效','強','120'],
+  ['drug','Antimuscarinic：中重度、儲尿症狀為主','強','120'],
+  ['drug','殘尿量 &gt; 150 mL 勿使用 antimuscarinic','弱','120'],
+  ['drug','β3-agonist：儲尿症狀為主的中重度 LUTS','弱','120'],
+  ['drug','PDE5i：中重度 LUTS，不論有無 ED','強','121'],
+  ['drug','α + 5ARI：中重度且攝護腺 &gt; 30 mL','強','121'],
+  ['drug','α + antimuscarinic：單藥不足以改善儲尿症狀','強','121'],
+  ['drug','α + antimuscarinic 時須注意殘尿是否 &gt; 150 mL','弱','121'],
+  ['drug','α + β3：針對儲尿症狀，效果優於單一治療','弱','121'],
+  ['drug','α + PDE5i：中重度且 &gt; 30 mL 或 Qmax &lt; 15 mL/s','強','121'],
+  ['surg','&lt; 30 mL、無中葉、中重度 LUTS：TUIP 為手術首選','強','123'],
+  ['surg','30–80 mL：雙極或單極 TURP','強','123'],
+  ['surg','30–80 mL：經尿道攝護腺雙極氣化','強','123'],
+  ['surg','&gt; 80 mL：內視鏡攝護腺剜除或經尿道雷射切（剜）除','強','123'],
+  ['surg','&gt; 80 mL 且欠缺內視鏡剜除：開放式或機械手臂輔助腹腔鏡腺瘤切除','強','123'],
+  ['surg','Ho:YAG 雷射切除可取代 TURP 或開放式切除','強','123'],
+  ['surg','80 W KTP 雷射汽化（30–80 mL）與 TURP 相當','強','124'],
+  ['surg','120 W LBO 雷射汽化（30–80 mL）與 TURP 相當','強','124'],
+  ['surg','180 W LBO 雷射汽化（30–80 mL）與 TURP 相當','強','124'],
+  ['surg','服用抗凝血劑或高心血管風險、&lt; 80 mL：80 W KTP、120／180 W LBO','弱','124'],
+  ['surg','服用抗凝血劑或高心血管風險：Tm:YAG 雷射','弱','124'],
+  ['surg','Tm:YAG 雷射切除結果與 TURP 相當','弱','124'],
+  ['surg','UroLift：&lt; 80 mL、無顯著中葉、想保留射精','強','124'],
+  ['surg','Rezūm：30–80 mL 中重度 LUTS','強','124'],
+  ['surg','Aquablation：30–80 mL 中重度 LUTS','弱','125'],
+  ['surg','告知 Aquablation 流血風險與缺乏長期追蹤數據','強','125'],
+  ['surg','PAE：希望微創、接受效果較 TURP 差者可考慮','弱','125'],
+  ['surg','PAE 須泌尿科醫師與受訓介入放射科醫師共同篩選與追蹤','強','125'],
+  ['surg','勿以肉毒桿菌素注射攝護腺治療 LUTS','強','125'],
+  ['noct','處理潛在因素：行為、全身狀況、睡眠障礙、下泌尿道功能異常','弱','129'],
+  ['noct','改變生活型態以減少夜尿量與次數、改善睡眠','弱','129'],
+  ['noct','Desmopressin：&lt; 65 歲且明顯夜間多尿（&gt; 800 mL／夜或 &gt; 全日 1/3）','弱','129'],
+  ['noct','低劑量 Desmopressin：&gt; 65 歲、夜間多尿致夜尿 ≥ 2 次','弱','129'],
+  ['noct','Desmopressin 開始後第 3、7 天、1 個月及週期性篩檢低血鈉','強','129'],
+  ['noct','與病人討論 Desmopressin 的好處與風險（尤其 &gt; 65 歲）','強','129'],
+  ['noct','α-blocker 可用於 LUTS 合併夜尿','弱','129'],
+  ['noct','Antimuscarinic 可用於夜尿合併膀胱過動症','弱','129'],
+  ['noct','5ARI 可用於夜尿合併中重度 LUTS 且攝護腺 &gt; 40 mL','弱','129'],
+  ['noct','不建議以 PDE5 抑制劑治療夜尿','弱','129']
+];
+const recCat={eval:'評估',cons:'保守',drug:'藥物',surg:'手術',noct:'夜尿'};
+let recF={c:'all',s:'all'};
+function renderRecs(){
+  const tb=document.getElementById('rec-tbody');
+  if(!tb)return;
+  const rows=tuaRecs.filter(r=>(recF.c==='all'||r[0]===recF.c)&&(recF.s==='all'||r[2]===recF.s));
+  tb.innerHTML=rows.map(r=>{
+    const neg=/^勿|^不建議/.test(r[1]);
+    const pill=r[2]==='強'?(neg?'<span class="pill pill-warn">強（反對）</span>':'<span class="pill pill-strong">強</span>'):'<span class="pill pill-weak">弱</span>';
+    return `<tr><td>${recCat[r[0]]}</td><td>${r[1]}</td><td>${pill}</td><td>p.${r[3]}</td></tr>`;
+  }).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">沒有符合的建議</td></tr>';
+  const cnt=document.getElementById('rec-count');
+  if(cnt)cnt.textContent=tuaRecs.length;
+}
+document.querySelectorAll('#rec-filters [data-rf],#rec-filters [data-rs]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const isC=b.hasAttribute('data-rf');
+    document.querySelectorAll(isC?'#rec-filters [data-rf]':'#rec-filters [data-rs]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    if(isC)recF.c=b.dataset.rf;else recF.s=b.dataset.rs;
+    renderRecs();
+  });
+});
+renderRecs();
 </script>
 </body>
 </html>
